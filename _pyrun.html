@@ -1,0 +1,235 @@
+<!-- Live Python for STAT 112 pages: Pyodide in the browser.
+     Turns every Quarto code cell into an editable, runnable cell and powers .py-ex practice boxes. -->
+<style>
+.pyc-bar { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: -.35rem 0 .6rem; }
+.pyc-bar .btn { padding: .12rem .55rem; font-size: .8rem; }
+.pyc-hint { font-size: .78rem; color: #6c757d; }
+.pyc-verdict { font-size: .82rem; font-weight: 600; }
+.pyc-verdict.err { color: #b42318; } .pyc-verdict.run { color: #6c757d; }
+textarea.pyc-edit { display: block; width: 100%; resize: vertical; font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .875em; line-height: 1.45; tab-size: 4; padding: .6rem .8rem; margin: 0 0 .6rem; color: #1f2937; background: #fff; border: 1px solid #b9c9df; border-left: 4px solid #4e79a7; border-radius: 6px; white-space: pre; overflow-x: auto; }
+textarea.pyc-edit:focus { outline: none; box-shadow: 0 0 0 3px rgba(78,121,167,.2); }
+div.cell.pyc-on div.sourceCode pre { cursor: text; }
+div.cell.pyc-on div.sourceCode:hover { box-shadow: 0 0 0 2px rgba(78,121,167,.25); border-radius: 6px; }
+.cell-output.pyc-live pre { border-left: 4px solid #0f7c74; padding-left: .7rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cell-output.pyc-live.pyc-err pre { border-left-color: #d9534f; background: #fff6f6; color: #8a1c1c; }
+.cell-output.pyc-live .pyc-tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .03em; color: #0f7c74; margin-bottom: .1rem; }
+.pyc-pill { position: fixed; left: 14px; bottom: 14px; z-index: 1040; display: flex; align-items: center; gap: .5rem; max-width: calc(100vw - 120px); padding: .4rem .75rem; border-radius: 999px; font-size: .82rem; background: #fff; border: 1px solid #d5dbe5; box-shadow: 0 6px 20px rgba(20,34,63,.15); }
+.pyc-pill.loading { background: #fff8e6; border-color: #f3d38a; }
+.pyc-pill.ready { background: #eef8f4; border-color: #9fd7c2; }
+.pyc-pill.error { background: #fdeeee; border-color: #eba3a3; }
+.pyc-pill button { border: 0; background: transparent; color: var(--bs-primary, #2780e3); font-weight: 700; font-size: .8rem; padding: 0 .2rem; cursor: pointer; }
+.pyc-pill .pyc-msg { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media print { .pyc-bar, .pyc-pill { display: none !important; } }
+</style>
+<script>
+(function () {
+  if (window.R8Py) return;
+  var BASE = window.R8_PYODIDE_BASE || "https://cdn.jsdelivr.net/pyodide/v0.27.5/full/";
+  var PKGS = window.R8_PACKAGES || ["numpy"];
+  var DATA = window.R8_DATA_FILES || ["files/recitation8/r8_dorms.csv"];
+  var py = null, booting = null, listeners = [];
+
+  /* ---------- status pill ---------- */
+  var pill = document.createElement("div");
+  pill.className = "pyc-pill"; pill.setAttribute("role", "status"); pill.setAttribute("aria-live", "polite");
+  pill.innerHTML = '<span class="pyc-msg">🐍 Python is off</span><button type="button" data-pyc-pill="start">▶ Start</button>';
+  document.body.appendChild(pill);
+  function setPill(kind, msg, btn) {
+    pill.className = "pyc-pill " + kind;
+    pill.innerHTML = '<span class="pyc-msg">' + msg + "</span>" + (btn ? '<button type="button" data-pyc-pill="' + btn[0] + '">' + btn[1] + "</button>" : "");
+  }
+  pill.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pyc-pill]"); if (!b) return;
+    if (b.getAttribute("data-pyc-pill") === "start") boot().catch(function () {});
+    else restart();
+  });
+
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement("script"); s.src = src; s.onload = res;
+      s.onerror = function () { rej(new Error("could not download Python")); }; document.head.appendChild(s);
+    });
+  }
+  var HELPER = [
+    "import ast, sys, io, traceback",
+    "try:",
+    "    import numpy as np",
+    "except ImportError:",
+    "    np = None",
+    "def _r8_fresh():",
+    "    return {'np': np, '__name__': '__main__'}",
+    "_r8_ns = _r8_fresh()",
+    "def _r8_run(src):",
+    "    buf = io.StringIO(); old = sys.stdout, sys.stderr",
+    "    sys.stdout = sys.stderr = buf",
+    "    ok = True",
+    "    try:",
+    "        tree = ast.parse(src, '<cell>', 'exec')",
+    "        last = None",
+    "        if tree.body and isinstance(tree.body[-1], ast.Expr):",
+    "            last = ast.Expression(tree.body.pop().value)",
+    "        exec(compile(tree, '<cell>', 'exec'), _r8_ns)",
+    "        if last is not None:",
+    "            v = eval(compile(last, '<cell>', 'eval'), _r8_ns)",
+    "            if v is not None:",
+    "                print(repr(v))",
+    "    except Exception as e:",
+    "        ok = False",
+    "        if isinstance(e, SyntaxError):",
+    "            print(f'SyntaxError (line {e.lineno}): {e.msg}')",
+    "        else:",
+    "            lines = [f.lineno for f in traceback.extract_tb(e.__traceback__) if f.filename == '<cell>']",
+    "            where = f' (line {lines[-1]})' if lines else ''",
+    "            print(f'{type(e).__name__}{where}: {e}')",
+    "    finally:",
+    "        sys.stdout, sys.stderr = old",
+    "    return [ok, buf.getvalue()]",
+    "def _r8_check(expr):",
+    "    try:",
+    "        return bool(eval(expr, _r8_ns))",
+    "    except Exception:",
+    "        return False",
+    "def _r8_restart():",
+    "    _r8_ns.clear(); _r8_ns.update(_r8_fresh())"
+  ].join("\n");
+
+  function boot() {
+    if (booting) return booting;
+    setPill("loading", "⏳ Starting Python… (first time 10–30 s)");
+    booting = loadScript(BASE + "pyodide.js").then(function () {
+      return loadPyodide({ indexURL: BASE });
+    }).then(function (p) {
+      py = p;
+      if (!PKGS.length) return;
+      setPill("loading", "⏳ Loading NumPy…");
+      return py.loadPackage(PKGS);
+    }).then(function () {
+      return Promise.all(DATA.map(function (url) {
+        return fetch(url).then(function (r) { return r.ok ? r.text() : null; })
+          .then(function (t) { if (t) py.FS.writeFile(url.split("/").pop(), t); }).catch(function () {});
+      }));
+    }).then(function () {
+      py.runPython(HELPER);
+      var v = py.runPython("np.__version__ if np else 'not loaded'");
+      setPill("ready", "🐍 Python ready · NumPy " + v, ["restart", "↺ Restart"]);
+      listeners.forEach(function (f) { try { f(); } catch (e) {} });
+      return py;
+    }).catch(function (err) {
+      booting = null; py = null;
+      setPill("error", "⚠️ Python could not start (" + err.message + ")", ["start", "Try again"]);
+      throw err;
+    });
+    return booting;
+  }
+  function run(src) {
+    return boot().then(function () {
+      var res = py.globals.get("_r8_run")(src), arr = res.toJs(); res.destroy();
+      return { ok: !!arr[0], text: arr[1] };
+    });
+  }
+  function check(expr) { return py ? !!py.globals.get("_r8_check")(expr) : false; }
+  function restart() {
+    if (!py) { boot().catch(function () {}); return; }
+    py.runPython("_r8_restart()");
+    setPill("ready", "🐍 Restarted: variables cleared", ["restart", "↺ Restart"]);
+  }
+  window.R8Py = { boot: boot, run: run, check: check, restart: restart, onReady: function (f) { listeners.push(f); } };
+
+  /* ---------- helpers ---------- */
+  function grow(ta) { ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 4) + "px"; }
+  function keys(ta, runFn) {
+    ta.addEventListener("input", function () { grow(ta); });
+    ta.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); runFn(); return; }
+      if (e.key === "Tab" && !e.shiftKey) {
+        e.preventDefault(); var s = ta.selectionStart, en = ta.selectionEnd;
+        ta.value = ta.value.slice(0, s) + "    " + ta.value.slice(en); ta.selectionStart = ta.selectionEnd = s + 4;
+      }
+    });
+  }
+  window.R8Py.grow = grow; window.R8Py.keys = keys;
+
+  /* ---------- live Quarto cells ---------- */
+  function bar(isNew) {
+    var d = document.createElement("div"); d.className = "pyc-bar";
+    d.innerHTML = '<button type="button" class="btn btn-sm btn-primary" data-pyc="run">▶ Run</button>' +
+      (isNew ? '<button type="button" class="btn btn-sm btn-outline-secondary" data-pyc="del">✕ Delete cell</button>'
+             : '<button type="button" class="btn btn-sm btn-outline-secondary" data-pyc="edit">✏️ Edit</button>' +
+               '<button type="button" class="btn btn-sm btn-outline-secondary" data-pyc="reset">↺ Reset</button>') +
+      '<button type="button" class="btn btn-sm btn-outline-secondary" data-pyc="new">＋ New cell</button>' +
+      '<span class="pyc-verdict"></span>';
+    return d;
+  }
+  function codeBlock(cell) { var c = cell.querySelector("div.sourceCode pre code"); return c ? c.closest(".code-copy-outer-scaffold") || c.closest("div.sourceCode") : null; }
+  function enhance(cell) {
+    if (cell.classList.contains("pyc-on")) return;
+    var blk = codeBlock(cell); if (!blk) return;
+    if (!/python/.test(cell.querySelector("pre").className + " " + cell.querySelector("code").className)) return;
+    cell.classList.add("pyc-on");
+    blk.insertAdjacentElement("afterend", bar(false));
+  }
+  function editor(cell) { return cell.querySelector(":scope > textarea.pyc-edit"); }
+  function startEdit(cell, focus) {
+    var ta = editor(cell);
+    if (!ta) {
+      var blk = codeBlock(cell);
+      ta = document.createElement("textarea"); ta.className = "pyc-edit"; ta.spellcheck = false;
+      ta.setAttribute("autocapitalize", "off"); ta.setAttribute("aria-label", "Python code");
+      ta.value = blk.querySelector("pre code").textContent.replace(/\n$/, "");
+      blk.hidden = true; blk.insertAdjacentElement("afterend", ta);
+      keys(ta, function () { runCell(cell); }); grow(ta);
+    }
+    if (focus) ta.focus();
+    return ta;
+  }
+  function runCell(cell) {
+    var ta = editor(cell), blk = codeBlock(cell);
+    var src = ta ? ta.value : blk.querySelector("pre code").textContent;
+    var v = cell.querySelector(".pyc-verdict");
+    v.className = "pyc-verdict run"; v.textContent = py ? "Running…" : "Starting Python…";
+    run(src).then(function (r) {
+      Array.prototype.forEach.call(cell.querySelectorAll(":scope > .cell-output:not(.pyc-live)"), function (o) { o.hidden = true; });
+      var out = cell.querySelector(":scope > .cell-output.pyc-live");
+      if (!out) { out = document.createElement("div"); out.className = "cell-output pyc-live"; out.innerHTML = '<span class="pyc-tag">LIVE OUTPUT</span><pre><code></code></pre>'; cell.appendChild(out); }
+      out.classList.toggle("pyc-err", !r.ok);
+      out.querySelector("code").textContent = r.text || "(no output: use print() to see a value)";
+      v.className = "pyc-verdict" + (r.ok ? "" : " err"); v.textContent = r.ok ? "" : "✗ Error: read the message below";
+    }).catch(function () { v.className = "pyc-verdict err"; v.textContent = "Python is not available"; });
+  }
+  function resetCell(cell) {
+    var ta = editor(cell); if (ta) ta.remove();
+    var blk = codeBlock(cell); if (blk) blk.hidden = false;
+    var live = cell.querySelector(":scope > .cell-output.pyc-live"); if (live) live.remove();
+    Array.prototype.forEach.call(cell.querySelectorAll(":scope > .cell-output"), function (o) { o.hidden = false; });
+    var v = cell.querySelector(".pyc-verdict"); if (v) { v.className = "pyc-verdict"; v.textContent = ""; }
+  }
+  function newCell(after) {
+    var c = document.createElement("div"); c.className = "cell pyc-on pyc-new";
+    var ta = document.createElement("textarea"); ta.className = "pyc-edit"; ta.spellcheck = false;
+    ta.setAttribute("autocapitalize", "off"); ta.placeholder = "# Type Python here, then Ctrl/⌘ + Enter"; ta.setAttribute("aria-label", "New Python cell");
+    c.appendChild(ta); c.appendChild(bar(true));
+    after.insertAdjacentElement("afterend", c);
+    keys(ta, function () { runCell(c); }); grow(ta); ta.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pyc]");
+    if (b) {
+      var cell = b.closest("div.cell"); if (!cell) return;
+      var a = b.getAttribute("data-pyc");
+      if (a === "run") runCell(cell);
+      else if (a === "edit") startEdit(cell, true);
+      else if (a === "reset") resetCell(cell);
+      else if (a === "new") newCell(cell);
+      else if (a === "del") cell.remove();
+      return;
+    }
+    if (e.target.closest(".code-copy-button")) return;
+    var pre = e.target.closest("div.cell.pyc-on div.sourceCode pre");
+    if (pre && !window.getSelection().toString()) startEdit(pre.closest("div.cell"), true);
+  });
+  function scan() { Array.prototype.forEach.call(document.querySelectorAll("div.cell"), enhance); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(scan, 0); });
+  else setTimeout(scan, 0);
+  window.addEventListener("load", scan);
+})();
+</script>

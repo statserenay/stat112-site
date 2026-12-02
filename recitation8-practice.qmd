@@ -1,0 +1,494 @@
+---
+title: "Recitation 8 · Practice in your browser"
+subtitle: "Write and run Python + NumPy right here: no installation, no Colab needed"
+toc: true
+toc-depth: 1
+format:
+  html:
+    include-after-body:
+      - _pyrun.html
+---
+
+<style>
+.py-status { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; padding: .6rem 1rem; margin: 0 0 1.4rem; border-radius: 10px; font-size: .92rem; border: 1px solid #d9e2f0; background: #f7f9fd; box-shadow: 0 4px 14px rgba(20,34,63,.06); }
+.py-status.loading { background: #fff8e6; border-color: #f3d38a; }
+.py-status.ready { background: #eef8f4; border-color: #9fd7c2; }
+.py-status.error { background: #fdeeee; border-color: #eba3a3; }
+.py-status .msg { flex: 1; min-width: 220px; }
+.py-ex { margin: .8rem 0 2rem; }
+.py-code { display: block; width: 100%; min-height: 6rem; resize: vertical; font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .88rem; line-height: 1.45; tab-size: 4; padding: .75rem .9rem; color: #1f2937; background: #f6f8fb; border: 1px solid #d5dbe5; border-left: 4px solid #4e79a7; border-radius: 8px; white-space: pre; overflow-x: auto; }
+.py-code:focus { outline: none; border-color: #4e79a7; box-shadow: 0 0 0 3px rgba(78,121,167,.18); background: #fff; }
+.py-bar { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: .5rem 0; }
+.py-verdict { font-weight: 700; font-size: .9rem; margin-left: .3rem; }
+.py-verdict.ok { color: #13795b; } .py-verdict.no { color: #9a6700; } .py-verdict.err { color: #b42318; }
+.py-out { background: #fff; border: 1px solid #e3e6ea; border-left: 4px solid #0f7c74; border-radius: 8px; padding: .6rem .9rem; font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow-y: auto; }
+.py-out.err { border-left-color: #d9534f; background: #fff6f6; color: #8a1c1c; }
+.py-sol { border: 1px dashed #b9c6d8; border-radius: 8px; padding: .6rem .8rem; margin-top: .4rem; background: #fbfcfe; }
+.py-sol pre { margin: 0 0 .5rem; background: transparent; font-size: .85rem; }
+.py-kbd { font-size: .8rem; color: #6c757d; }
+</style>
+
+
+Each exercise has a code box. Edit it and press **▶ Run** (or **Ctrl + Enter**, Mac **⌘ + Enter**). The output appears under the box, and a green ✓ tells you when your answer is correct. Variables are shared between the boxes, like cells in a notebook, and `numpy` is already imported as `np`. Stuck? Press **Show solution**. The explanations are on the [Recitation 8 page](recitation-week8.qmd).
+
+Python starts automatically in your browser (about 10–30 seconds the first time; watch the 🐍 badge at the bottom left). After that every run is instant. **↺ Restart** on the badge clears all variables. Prefer a real notebook? Use the [Colab version](https://colab.research.google.com/github/statserenay/stat112-site/blob/main/files/recitation8/r8_numpy_practice.ipynb){target="_blank"}.
+
+# Part A — Lists and tuples
+
+## A1. List moves
+
+Start from `nums = [8, 3, 5, 3, 9]`. **Append** 3, **insert** 7 at index 1 and **remove** one 3. Predict the result before you run!
+```{=html}
+<div class="py-ex" data-check="nums == [8, 7, 5, 3, 9, 3]">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise A1">nums = [8, 3, 5, 3, 9]
+# your code here
+
+print(nums)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>nums = [8, 3, 5, 3, 9]
+nums.append(3)
+nums.insert(1, 7)
+nums.remove(3)       # removes only the FIRST 3
+print(nums)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+## A2. Sort your grades
+
+Create `ranked`: the grades from **highest to lowest**, and `avg`: their average (use `sum` and `len`).
+```{=html}
+<div class="py-ex" data-check="ranked == [90, 88, 72, 61, 45] and abs(avg - 71.2) &lt; 1e-9">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise A2">grades = [72, 45, 90, 61, 88]
+ranked = ...
+avg = ...
+print(ranked, avg)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>grades = [72, 45, 90, 61, 88]
+ranked = sorted(grades, reverse=True)   # a new list; grades is unchanged
+avg = sum(grades) / len(grades)
+print(ranked, avg)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+## A3. Changing a tuple (sort of)
+
+`t = (4, 8, 15, 16)`. First try `t[0] = 5` and read the error. Then make `t2`: `t` followed by 23 and 42, and `t3`: the same as `t` but starting with 5 (convert to a list and back).
+```{=html}
+<div class="py-ex" data-check="t2 == (4, 8, 15, 16, 23, 42) and t3 == (5, 8, 15, 16)">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise A3">t = (4, 8, 15, 16)
+t2 = ...
+t3 = ...
+print(t2, t3)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>t = (4, 8, 15, 16)
+t2 = t + (23, 42)
+temp = list(t)
+temp[0] = 5
+t3 = tuple(temp)
+print(t2, t3)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+# Part B — Creating arrays
+
+## B1. Meet the ndarray
+
+Create `m = np.array([[1.5, 2, 3], [4, 5, 6]])` and print its `shape`, `ndim`, `size` and `dtype`.
+```{=html}
+<div class="py-ex" data-check="m.shape == (2, 3) and str(m.dtype) == &#x27;float64&#x27;">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise B1">m = ...</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>m = np.array([[1.5, 2, 3], [4, 5, 6]])
+print(m.shape, m.ndim, m.size, m.dtype)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+## B2. Array factory
+
+Create `z`: 3×4 zeros; `f`: 2×5 filled with 9; `I`: the 4×4 identity matrix; `ev`: the even numbers from 10 to 30 (**30 included**); `lin`: 6 evenly spaced numbers from 0 to 1.
+```{=html}
+<div class="py-ex" data-check="z.shape == (3, 4) and not z.any() and f.shape == (2, 5) and (f == 9).all() and np.array_equal(I, np.eye(4)) and list(ev) == list(range(10, 31, 2)) and np.allclose(lin, [0, .2, .4, .6, .8, 1])">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise B2">z = ...
+f = ...
+I = ...
+ev = ...
+lin = ...
+print(ev, lin)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>z = np.zeros((3, 4))
+f = np.full((2, 5), 9)
+I = np.eye(4)
+ev = np.arange(10, 31, 2)      # stop is excluded, so use 31 (or 32)
+lin = np.linspace(0, 1, 6)
+print(ev, lin)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+## B3. Reshape
+
+`a = np.arange(1, 25)`. Make `b` with shape (4, 6), `c` with shape (2, 3, 4) and `d = a.reshape(3, -1)`. What does −1 become?
+```{=html}
+<div class="py-ex" data-check="b.shape == (4, 6) and c.shape == (2, 3, 4) and d.shape == (3, 8)">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise B3">a = np.arange(1, 25)
+b = ...
+c = ...
+d = ...
+print(b, c, d)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>a = np.arange(1, 25)
+b = a.reshape(4, 6)
+c = a.reshape(2, 3, 4)
+d = a.reshape(3, -1)      # 24 / 3 = 8
+print(d.shape)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+## B4. Dorm data (structured array)
+
+The file **r8_dorms.csv** is already loaded for you here. Find `occ` (occupancy in %), `below90` (the names of dorms less than 90% full) and `best` (the dorm with the highest electricity use **per resident**).
+```{=html}
+<div class="py-ex" data-check="list(below90) == [&#x27;Dorm D&#x27;, &#x27;Dorm G&#x27;] and best == &#x27;Dorm E&#x27; and np.isclose(occ.max(), 100)">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise B4">dt = np.dtype([("dorm", "U10"), ("capacity", "i4"), ("residents", "i4"), ("kwh", "f8")])
+dorms = np.genfromtxt("r8_dorms.csv", delimiter=",", skip_header=1, dtype=dt)
+print(dorms["dorm"])
+
+occ = ...
+below90 = ...
+best = ...
+print(occ, below90, best)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>dt = np.dtype([("dorm", "U10"), ("capacity", "i4"), ("residents", "i4"), ("kwh", "f8")])
+dorms = np.genfromtxt("r8_dorms.csv", delimiter=",", skip_header=1, dtype=dt)
+
+occ = dorms["residents"] / dorms["capacity"] * 100
+below90 = dorms["dorm"][occ &lt; 90]
+per_person = dorms["kwh"] / dorms["residents"]
+best = dorms["dorm"][np.argmax(per_person)]
+print(np.round(occ, 1), below90, best)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+# Part C — Operations
+
+## C1. Cafeteria bill
+
+Compute `cost` (the cost of each item), `total` (the whole bill, with `@`) and `new_price` (prices after a 15% rise).
+```{=html}
+<div class="py-ex" data-check="np.allclose(cost, [135, 60, 100, 160]) and np.isclose(total, 455) and np.allclose(new_price, [51.75, 69, 28.75, 92])">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise C1">price = np.array([45.0, 60.0, 25.0, 80.0])
+qty = np.array([3, 1, 4, 2])
+cost = ...
+total = ...
+new_price = ...
+print(cost, total, new_price)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>price = np.array([45.0, 60.0, 25.0, 80.0])
+qty = np.array([3, 1, 4, 2])
+cost = price * qty
+total = price @ qty
+new_price = price * 1.15
+print(cost, total, new_price)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+## C2. * versus @
+
+Compute `prod_elem = A * B` and `prod_mat = A @ B` **by hand first**, then check. Is `A @ B` equal to `B @ A`?
+```{=html}
+<div class="py-ex" data-check="np.array_equal(prod_elem, [[3, 2], [0, 4]]) and np.array_equal(prod_mat, [[7, 9], [2, 4]])">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise C2">A = np.array([[1, 2], [0, 1]])
+B = np.array([[3, 1], [2, 4]])
+prod_elem = ...
+prod_mat = ...
+print(prod_elem); print(prod_mat)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>A = np.array([[1, 2], [0, 1]])
+B = np.array([[3, 1], [2, 4]])
+prod_elem = A * B
+prod_mat = A @ B
+print(prod_elem); print(prod_mat)
+print(np.array_equal(A @ B, B @ A))   # False: order matters</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+## C3. axis practice
+
+For `x`, find `col_sums` (one per column), `row_max` (one per row), `mean_all` and `pos` (the position of the overall maximum).
+```{=html}
+<div class="py-ex" data-check="list(col_sums) == [11, 10, 8] and list(row_max) == [9, 7] and np.isclose(mean_all, 29/6) and pos == 1">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise C3">x = np.array([[4, 9, 2], [7, 1, 6]])
+col_sums = ...
+row_max = ...
+mean_all = ...
+pos = ...
+print(col_sums, row_max, mean_all, pos)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>x = np.array([[4, 9, 2], [7, 1, 6]])
+col_sums = x.sum(axis=0)
+row_max = x.max(axis=1)
+mean_all = x.mean()
+pos = x.argmax()
+print(col_sums, row_max, mean_all, pos)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+## C4. Which SD?
+
+Find `pop_sd` (divides by n) and `samp_sd` (divides by n − 1).
+```{=html}
+<div class="py-ex" data-check="np.isclose(pop_sd, 2) and np.isclose(samp_sd, (32/7) ** 0.5)">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise C4">d = np.array([2, 4, 4, 4, 5, 5, 7, 9])
+pop_sd = ...
+samp_sd = ...
+print(pop_sd, samp_sd)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>d = np.array([2, 4, 4, 4, 5, 5, 7, 9])
+pop_sd = np.std(d)            # ddof=0 by default
+samp_sd = np.std(d, ddof=1)
+print(pop_sd, samp_sd)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+## C5. Correlation
+
+Find the correlation `r` between study hours and exam score.
+```{=html}
+<div class="py-ex" data-check="abs(r - 0.99671) &lt; 1e-4">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise C5">hours = np.array([2, 4, 5, 7, 9, 10])
+score = np.array([52, 60, 63, 75, 84, 90])
+r = ...
+print(r)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>hours = np.array([2, 4, 5, 7, 9, 10])
+score = np.array([52, 60, 63, 75, 84, 90])
+r = np.corrcoef(hours, score)[0, 1]
+print(round(r, 4))     # very strong positive</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+# Part D — Indexing and slicing
+
+## D1. Slicing 1D
+
+For `a`, find `third`, `second_last`, `middle` (indices 1 to 3), `every3` (every third element) and `rev` (reversed).
+```{=html}
+<div class="py-ex" data-check="third == 30 and second_last == 80 and list(middle) == [20, 30, 40] and list(every3) == [10, 40, 70] and list(rev) == list(range(90, 0, -10))">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise D1">a = np.arange(10, 100, 10)
+third = ...
+second_last = ...
+middle = ...
+every3 = ...
+rev = ...
+print(third, second_last, middle, every3, rev)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>a = np.arange(10, 100, 10)
+third = a[2]
+second_last = a[-2]
+middle = a[1:4]
+every3 = a[::3]
+rev = a[::-1]
+print(third, second_last, middle, every3, rev)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+## D2. Slicing 2D
+
+From `M`, select `v35` (the number 35), `last_row`, `col2` (the **second** column), `block` (the top-right 2×2 block) and `corners` (a 2×2 array of the four corners).
+```{=html}
+<div class="py-ex" data-check="v35 == 35 and list(last_row) == [45, 50, 55, 60] and list(col2) == [10, 30, 50] and np.array_equal(block, [[15, 20], [35, 40]]) and np.array_equal(corners, [[5, 20], [45, 60]])">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise D2">M = np.array([[ 5, 10, 15, 20],
+              [25, 30, 35, 40],
+              [45, 50, 55, 60]])
+v35 = ...
+last_row = ...
+col2 = ...
+block = ...
+corners = ...
+print(corners)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>M = np.array([[ 5, 10, 15, 20],
+              [25, 30, 35, 40],
+              [45, 50, 55, 60]])
+v35 = M[1, 2]
+last_row = M[-1]
+col2 = M[:, 1]
+block = M[:2, 2:]
+corners = M[::2, ::3]
+print(corners)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+## D3. Boolean masks
+
+Find `mid` (scores from 50 to 69), `n_pass` (how many are ≥ 60) and `labels` ("Pass"/"Fail" with `np.where`). **Then** raise every score below 50 to 50.
+```{=html}
+<div class="py-ex" data-check="list(mid) == [58, 66] and n_pass == 4 and list(labels) == [&#x27;Fail&#x27;, &#x27;Pass&#x27;, &#x27;Fail&#x27;, &#x27;Pass&#x27;, &#x27;Pass&#x27;, &#x27;Fail&#x27;, &#x27;Pass&#x27;] and list(scores) == [50, 72, 58, 90, 66, 50, 81]">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise D3">scores = np.array([45, 72, 58, 90, 66, 38, 81])
+mid = ...
+n_pass = ...
+labels = ...
+# raise the low scores here
+
+print(mid, n_pass, labels, scores)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>scores = np.array([45, 72, 58, 90, 66, 38, 81])
+mid = scores[(scores &gt;= 50) &amp; (scores &lt; 70)]   # &amp; with parentheses, not 'and'
+n_pass = (scores &gt;= 60).sum()
+labels = np.where(scores &gt;= 60, "Pass", "Fail")
+scores[scores &lt; 50] = 50
+print(mid, n_pass, labels, scores)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+# Part E — Combining
+
+## E1. Stack them
+
+Combine the vectors into `hw`, a 3×2 array (one row per person: height, weight). Then make `hwT`, its transpose.
+```{=html}
+<div class="py-ex" data-check="np.array_equal(hw, [[172, 68], [165, 55], [180, 81]]) and np.array_equal(hwT, [[172, 165, 180], [68, 55, 81]])">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise E1">height = np.array([172, 165, 180])
+weight = np.array([68, 55, 81])
+hw = ...
+hwT = ...
+print(hw); print(hwT)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>height = np.array([172, 165, 180])
+weight = np.array([68, 55, 81])
+hw = np.column_stack((height, weight))
+hwT = hw.T                    # the same as np.vstack((height, weight))
+print(hw); print(hwT)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+# Part F — Random numbers
+
+## F1. Roll a die
+
+Simulate 20 rolls of a fair die in `rolls` and count the sixes in `sixes`. Careful with the end point!
+```{=html}
+<div class="py-ex" data-check="rolls.shape == (20,) and rolls.min() &gt;= 1 and rolls.max() &lt;= 6 and sixes == (rolls == 6).sum()">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise F1">np.random.seed(112)
+rolls = ...
+sixes = ...
+print(rolls, sixes)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>np.random.seed(112)
+rolls = np.random.randint(1, 7, size=20)   # 7 is excluded → 1..6
+sixes = (rolls == 6).sum()
+print(rolls, sixes)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+## F2. Flip 10,000 coins
+
+Simulate 10,000 coin flips (0 = tails, 1 = heads) and find `p`, the proportion of heads. Then try only 10 flips: what changes?
+```{=html}
+<div class="py-ex" data-check="flips.size == 10000 and set(np.unique(flips)) &lt;= {0, 1} and 0.45 &lt; p &lt; 0.55">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise F2">np.random.seed(2025)
+flips = ...
+p = ...
+print(p)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>np.random.seed(2025)
+flips = np.random.randint(0, 2, size=10000)
+p = flips.mean()          # the mean of 0/1 values = proportion of 1s
+print(p)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+# Part G — Mini project: gradebook
+
+## G1. Gradebook: course grades
+
+Course grade = 10% Quiz 1 + 10% Quiz 2 + 30% Midterm + 50% Final. Compute `grade` (1 decimal, with `@`), `top` (the name of the best student) and `n_pass` (grade ≥ 50).
+```{=html}
+<div class="py-ex" data-check="np.allclose(grade, [73.5, 54.4, 71.7, 59.6, 38.0, 82.1, 80.1, 67.5]) and top == &#x27;Furkan&#x27; and n_pass == 7">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise G1">names = np.array(["Ayşe", "Burak", "Cem", "Deniz", "Ece", "Furkan", "Gizem", "Hakan"])
+scores = np.array([[63, 85, 89, 64], [59, 60, 40, 61], [62, 68, 49, 88], [83, 26, 49, 68],
+                   [71, 25, 48, 28], [23, 46, 94, 94], [57, 38, 72, 98], [68, 81, 62, 68]])
+weights = np.array([0.10, 0.10, 0.30, 0.50])
+grade = ...
+top = ...
+n_pass = ...
+print(grade, top, n_pass)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>names = np.array(["Ayşe", "Burak", "Cem", "Deniz", "Ece", "Furkan", "Gizem", "Hakan"])
+scores = np.array([[63, 85, 89, 64], [59, 60, 40, 61], [62, 68, 49, 88], [83, 26, 49, 68],
+                   [71, 25, 48, 28], [23, 46, 94, 94], [57, 38, 72, 98], [68, 81, 62, 68]])
+weights = np.array([0.10, 0.10, 0.30, 0.50])
+grade = np.round(scores @ weights, 1)
+top = names[np.argmax(grade)]
+n_pass = (grade &gt;= 50).sum()
+print(grade, top, n_pass)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+## G2. Gradebook: curve and z-scores
+
+Using `scores` from G1 (run G1 first): add 10 points to every final, capped at 100 (`curved`), and find `z`, the column z-scores.
+```{=html}
+<div class="py-ex" data-check="list(curved) == [74, 71, 98, 78, 38, 100, 100, 78] and round(float(z[5, 0]), 2) == -2.33">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise G2">curved = ...
+z = ...
+print(curved); print(z)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden></pre>
+  <div class="py-sol" hidden><pre><code>curved = np.where(scores[:, 3] + 10 &gt; 100, 100, scores[:, 3] + 10)
+z = (scores - scores.mean(axis=0)) / scores.std(axis=0)
+print(curved); print(np.round(z, 2))</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+```
+
+<p style="font-size:.85rem;color:#6c757d;margin-top:2rem">Python runs in your browser with <a href="https://pyodide.org">Pyodide</a>. Nothing is sent to a server, and nothing is saved when you close the page: copy code you want to keep into Colab or a file.</p>
+
+```{=html}
+<script>
+(function () {
+  function start() {
+    var P = window.R8Py;
+    document.querySelectorAll(".py-ex").forEach(function (box) {
+      var ta = box.querySelector(".py-code"), first = ta.value, sol = box.querySelector(".py-sol");
+      var out = box.querySelector(".py-out"), verdict = box.querySelector(".py-verdict");
+      function run() {
+        verdict.className = "py-verdict"; verdict.textContent = "Running…";
+        P.run(ta.value).then(function (r) {
+          out.hidden = false; out.textContent = r.text || "(no output: use print() to see a value)";
+          out.classList.toggle("err", !r.ok);
+          if (!r.ok) { verdict.className = "py-verdict err"; verdict.textContent = "✗ Error: read the message below"; return; }
+          var good = P.check(box.getAttribute("data-check"));
+          verdict.className = "py-verdict " + (good ? "ok" : "no");
+          verdict.textContent = good ? "✓ Correct!" : "Not quite yet: compare with the task, or peek at the solution";
+        }).catch(function () { verdict.className = "py-verdict err"; verdict.textContent = "Python is not available"; });
+      }
+      P.grow(ta); P.keys(ta, run);
+      box.querySelector('[data-py="run"]').addEventListener("click", run);
+      box.querySelector('[data-py="sol"]').addEventListener("click", function () { sol.hidden = !sol.hidden; this.textContent = sol.hidden ? "Show solution" : "Hide solution"; });
+      box.querySelector('[data-py="use"]').addEventListener("click", function () { ta.value = sol.querySelector("code").textContent; P.grow(ta); ta.focus(); });
+      box.querySelector('[data-py="reset"]').addEventListener("click", function () { ta.value = first; P.grow(ta); out.hidden = true; out.textContent = ""; verdict.className = "py-verdict"; verdict.textContent = ""; });
+    });
+    P.boot().catch(function () {});
+  }
+  if (window.R8Py) start(); else window.addEventListener("load", start);
+})();
+</script>
+```

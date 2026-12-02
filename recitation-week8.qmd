@@ -1,0 +1,1453 @@
+---
+title: "Recitation 8"
+subtitle: "Introduction to NumPy"
+toc: true
+toc-depth: 2
+jupyter: python3
+execute:
+  freeze: auto
+  warning: false
+format:
+  html:
+    code-copy: true
+    include-after-body:
+      - _quiz.html
+      - _widgets.html
+      - _pyrun.html
+---
+
+<style>
+.pts { font-weight: 700; color: #0f7c74; }
+main :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.r8-data { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 1rem 0 1.5rem; }
+.r8-card { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #e3e3e3; border-radius: 12px; text-decoration: none; color: inherit; background: #fff; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.r8-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); border-color: var(--bs-primary); color: inherit; }
+.r8-card .ico { font-size: 1.6rem; }
+.r8-card .txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.r8-card .txt strong { font-size: .92rem; word-break: break-word; }
+.r8-card .txt small { color: #6c757d; font-size: .8rem; }
+.r8-card .dl { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--bs-primary); color: #fff; font-weight: 700; flex: none; }
+img.r8-meme { display: block; width: 100%; max-width: 560px; margin: 1.4rem auto; border-radius: 14px; box-shadow: 0 6px 22px rgba(20,34,63,.16); }
+.r8-try { border: 1px solid #d9e2f0; border-left: 5px solid #0f7c74; border-radius: 10px; padding: .7rem 1.1rem .3rem; margin: 1.2rem 0; background: #f5fbfa; }
+.r8-try > p:first-child { font-weight: 700; color: #0f7c74; margin-bottom: .3rem; }
+.cell-output-error pre, .cell-output-stderr pre { background: #fff4f4 !important; border-left: 4px solid #d9534f; }
+@media (max-width: 700px) { main table { display: block; max-width: 100%; overflow-x: auto; } }
+</style>
+
+## What we do today
+
+Today we leave the drag-and-drop tools behind and write our first lines of **Python**. We start with two built-in data structures and then meet **NumPy**, the library behind almost every data analysis in Python.
+
+- **Part 0 — Colab or your own computer?** Where to run the code, and what changes between them.
+- **Part A — Python warm-up.** Scripts, modules, packages and libraries; lists and tuples.
+- **Part B — Creating NumPy arrays.** `ndarray`, `dtype`, shape, the creation functions, `reshape`, `ravel` and `flatten`, structured arrays and reading a file.
+- **Part C — Operations.** Elementwise arithmetic, matrix product, rounding, statistics and the `axis` argument, comparisons and sorting.
+- **Part D — Indexing and slicing.** Slices, boolean masks, integer indexing, and replacing values with `np.where`, `take` and `put`.
+- **Part E — Reshaping and combining.** Transpose, `concatenate` and stacking.
+- **Part F — Random numbers.** Seeds, uniform numbers, dice and samples.
+- **Part G — Your Turn.** A small review for your practice.
+
+::: {.callout-tip}
+## 🐍 Every code cell on this page is live
+Press **▶ Run** under any code to run it **in your browser**; the first run starts Python (10–30 seconds). Click the code (or **✏️ Edit**) to change it, then **Ctrl + Enter** (Mac **⌘ + Enter**). **＋ New cell** adds an empty cell for your own experiments, and **↺ Reset** brings back the original code and output. Variables are shared between cells, like in a notebook. Nothing is saved when you leave the page.
+:::
+
+Before you press Run, the output under each cell is the real output from Python. Practise on the **browser practice page** (nothing to install) or in the **Colab notebook**, and type the code yourself: reading code is not the same as writing it.
+
+```{=html}
+<div class="r8-data">
+  <a class="r8-card" href="recitation8-practice.html">
+    <span class="ico">🐍</span><span class="txt"><strong>Practice in your browser</strong><small>20 exercises · Python runs on this website, instant ✓ feedback</small></span><span class="dl">→</span></a>
+  <a class="r8-card" href="https://colab.research.google.com/github/statserenay/stat112-site/blob/main/files/recitation8/r8_numpy_practice.ipynb" target="_blank" rel="noopener">
+    <span class="ico">🚀</span><span class="txt"><strong>Open the practice notebook in Colab</strong><small>Exercises for every part · opens in your Google account</small></span><span class="dl">↗</span></a>
+  <a class="r8-card" href="files/recitation8/r8_numpy_practice.ipynb" download>
+    <span class="ico">📓</span><span class="txt"><strong>r8_numpy_practice.ipynb</strong><small>The same notebook, to download (Colab: File › Upload notebook)</small></span><span class="dl">⬇</span></a>
+  <a class="r8-card" href="files/recitation8/r8_dorms.csv" download>
+    <span class="ico">🏢</span><span class="txt"><strong>r8_dorms.csv</strong><small>Part B4 · 8 dorms: capacity, residents, electricity use</small></span><span class="dl">⬇</span></a>
+</div>
+```
+
+::: quiz-scoreboard
+Progress
+:::
+
+
+# Part 0 — Colab or your own computer?
+
+In this course we write Python in **Google Colab**: a free Jupyter notebook that runs in the cloud. You need only a Google account and a browser. Go to <https://colab.research.google.com>, sign in, and choose **New notebook**. Notebooks are saved in your Google Drive, in the **Colab Notebooks** folder.
+
+Some useful Colab moves:
+
+| I want to… | In Colab |
+|---|---|
+| Run the current cell | **Ctrl + Enter** (Mac: **⌘ + Enter**); **Shift + Enter** runs it and moves to the next cell |
+| Add a code cell / a text cell | **+ Code** / **+ Text** at the top (or **Ctrl + M, B** for a code cell below) |
+| Rename the notebook | Click the name *Untitled0.ipynb* at the top left |
+| Download the notebook | **File › Download › Download .ipynb** |
+| Upload a data file | Click the 📁 folder icon on the left › upload icon. Files go to `/content` |
+| Start again with a clean memory | **Runtime › Restart session**, then **Runtime › Run all** |
+
+You can also run the same code on your own computer, for example in **Positron**, **VS Code** or **JupyterLab**. The Python code is identical; only the environment changes:
+
+| | Google Colab | Your own computer (e.g. Positron) |
+|---|---|---|
+| Where the code runs | On a Google machine in the cloud | On your laptop |
+| Installing Python and NumPy | Nothing to install | Install Python once, then `pip install numpy` in the Terminal |
+| Installing another package | `!pip install package` in a cell | `pip install package` in the Terminal |
+| Your data files | Uploaded to `/content`; **deleted** when the session ends | Stay in your project folder |
+| Your variables | Lost when the runtime disconnects (for example after a long break) | Kept until you restart Python |
+| Seeing a value | The last line of a cell is shown automatically | The same in a notebook or the Console; in a `.py` script you need `print()` |
+| NumPy version | Colab's current version | The version you installed, so a few outputs or warnings can differ |
+
+![](images/recitation8/r8-meme-colab.png){.r8-meme fig-alt="Two-panel meme titled Colab life. Panel 1, a coffee emoji: Me leaves the notebook open and goes to get çay. Panel 2, a skull emoji: Colab: Runtime disconnected. All your variables are gone. Footer: After a reconnect, run the notebook from the top: Runtime, Run all. Your code is saved; the variables in memory are not."}
+
+:::: {.quiz type="mc" answer="b"}
+You uploaded `r8_dorms.csv` to Colab yesterday. Today `np.genfromtxt("r8_dorms.csv", ...)` gives `FileNotFoundError`, although your code is still in the notebook. Why?
+
+- The file name must start with `/content/`.
+- Uploaded files are stored only for the current session, so the file was deleted when the runtime ended.
+- NumPy cannot read CSV files in Colab.
+- You have to import NumPy again before every cell.
+
+::: explain
+Your **notebook** is saved in Google Drive, but files uploaded to the session storage (`/content`) disappear when the runtime is recycled. Upload the file again (or mount your Google Drive). The variables in memory are gone too, so run the notebook from the top.
+:::
+::::
+
+# Part A — Python warm-up
+
+## A1. Scripts, modules, packages and libraries
+
+| Term | What it is | Example |
+|---|---|---|
+| **Script** | A `.py` file you **run** to do a task | `clean_survey.py` |
+| **Module** | A `.py` file whose functions and variables you **import** and reuse | `math`, `random` |
+| **Package** | A **folder** of related modules (and subfolders) | `numpy.random` lives inside the `numpy` package |
+| **Library** | A collection of packages and modules for a whole area of work | NumPy, pandas, Matplotlib |
+
+Installing and importing are two different things. **Installing** puts the package on the computer, once (`pip install numpy`). **Importing** makes it available in *this* notebook or script, every time you start Python:
+
+```{python}
+import math                  # import a whole module
+from random import randint   # import one function from a module
+import numpy as np           # import a library with a short name (alias)
+
+print(math.sqrt(144), np.pi)
+```
+
+:::: {.quiz type="match"}
+Match each term with its description.
+
+- Script :: A .py file you run to perform a task
+- Module :: A .py file whose functions you import into other programs
+- Package :: A folder that groups related modules
+- Library :: A collection of packages for a whole area, such as numerical computing
+- `pip install numpy` :: Puts NumPy on the computer (once)
+- `import numpy as np` :: Makes NumPy available in the current session (every time)
+
+::: explain
+The alias `np` is only a convention, but everyone uses it, so `np.mean()` reads like a sentence to any Python user.
+:::
+::::
+
+:::: {.quiz type="mc" answer="c"}
+`import numpy as np` works in Colab, but on your laptop the same line gives `ModuleNotFoundError: No module named 'numpy'`. What is the most likely reason?
+
+- You should write `import NumPy as np` on a laptop.
+- The alias `np` is reserved on laptops.
+- NumPy is not installed in the Python that your laptop uses; run `pip install numpy` in the Terminal first.
+- NumPy works only in the cloud.
+
+::: explain
+Colab comes with NumPy pre-installed. On your own computer you install it once, then import it in every session.
+:::
+::::
+
+## A2. Lists: ordered and mutable
+
+A **list** is an ordered collection in square brackets. It can mix data types, and it is **mutable**: you can change, add and remove elements after creating it.
+
+```{python}
+courses = ["STAT 112", "MATH 119", "PHYS 105", "ENG 101", 4.0]
+print(courses)
+print(courses[0], "|", courses[-1], "|", courses[1:3])   # index, last element, slice
+```
+
+![](images/recitation8/r8-meme-index0.png){.r8-meme fig-alt="Two-panel meme titled How to count. Panel 1, a smiling emoji: Everyone else: 1, 2, 3, 4. Panel 2, an emoji with sunglasses: Python: 0, 1, 2, 3. Footer: my_list[0] is the FIRST element and my_list[-1] is the LAST one."}
+
+What you can do with a list:
+
+```{python}
+courses[4] = "CENG 240"        # modify an element
+courses.append("HIST 2201")    # add to the end
+courses.insert(1, "STAT 155")  # add at index 1
+print(courses)
+
+courses.remove("ENG 101")      # remove by VALUE (the first match)
+del courses[0]                 # remove by INDEX
+last = courses.pop()           # remove the last element and return it
+print(courses, "| popped:", last)
+```
+
+```{python}
+grades = [72, 45, 90, 61, 90, 38]
+grades.sort()                  # sorts in place, returns None
+print(grades)
+grades.sort(reverse=True)
+print(grades)
+print(grades.count(90), len(grades), max(grades), sum(grades))
+```
+
+:::: {.quiz type="fill"}
+Predict the result first; the answer has the code to run.
+
+```python
+nums = [8, 3, 5, 3, 9]
+nums.append(3)
+nums.insert(1, 7)
+nums.remove(3)
+```
+
+After these lines, `nums[1]` is []{.blank answer="7"}, `nums[2]` is []{.blank answer="5"}, `len(nums)` is []{.blank answer="6"} and `nums.count(3)` is []{.blank answer="2"}.
+
+::: explain
+`[8, 3, 5, 3, 9]` → append → `[8, 3, 5, 3, 9, 3]` → insert 7 at index 1 → `[8, 7, 3, 5, 3, 9, 3]` → `remove(3)` deletes only the **first** 3 → `[8, 7, 5, 3, 9, 3]`.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+nums = [8, 3, 5, 3, 9]
+nums.append(3);    print(nums)
+nums.insert(1, 7); print(nums)
+nums.remove(3);    print(nums)
+print(nums[1], nums[2], len(nums), nums.count(3))
+```
+:::
+::::
+
+:::: {.quiz type="tf" answer="false"}
+`sorted_grades = grades.sort()` stores the sorted list in `sorted_grades`.
+
+::: explain
+`list.sort()` sorts the list **in place** and returns `None`, so `sorted_grades` is `None`. If you want a new sorted list and keep the original, use `sorted_grades = sorted(grades)`.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+grades2 = [72, 45, 90]
+sorted_grades = grades2.sort()
+print(sorted_grades)          # None
+print(grades2)                # the list itself was sorted
+print(sorted([72, 45, 90]))   # sorted() returns a new list
+```
+:::
+::::
+
+:::: {.quiz type="mc" answer="b"}
+`prices = [10, 25, 25.0, 40]`. What does `prices.remove(25.0)` do?
+
+- Gives an error, because 25 and 25.0 have different types.
+- Removes the first 25, because `25 == 25.0` is True; the list becomes `[10, 25.0, 40]`.
+- Removes both 25 and 25.0.
+- Removes the 25.0 only.
+
+::: explain
+`remove()` deletes the **first** element that is equal to the value, and Python treats `25 == 25.0` as True.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+prices = [10, 25, 25.0, 40]
+prices.remove(25.0)
+print(prices)
+print(25 == 25.0)
+```
+:::
+::::
+
+## A3. Tuples: ordered and immutable
+
+A **tuple** is like a list in parentheses, but it is **immutable**: once it is created, you cannot change, add or remove elements. This makes tuples safe for data that should not change, such as coordinates or settings. You will see tuples everywhere in NumPy: the **shape** of an array is a tuple.
+
+```{python}
+ankara = (39.92, 32.85, "Ankara")   # latitude, longitude, name
+print(ankara[0], ankara[-1], ankara[:2])
+print(ankara.count("Ankara"), ankara.index(32.85))
+```
+
+```{python}
+#| error: true
+ankara[2] = "Angora"
+```
+
+![](images/recitation8/r8-meme-tuple.png){.r8-meme fig-alt="Two-panel meme titled list vs tuple. Panel 1, a refresh-arrows emoji: list: changes its mind five times a day, with the code my_list[0] = 'one' marked fine. Panel 2, a stone-face emoji: tuple: I said what I said, with the code my_tuple[0] = 'one' marked TypeError. Footer: TypeError: 'tuple' object does not support item assignment. Need a change? Convert to a list, edit, convert back."}
+
+If you really need a different tuple, **build a new one**, or convert it to a list, change it and convert back:
+
+```{python}
+ankara = ankara + (938,)            # a new tuple; note the comma in (938,). + joins two tuples into a new tuple. The original tuple is not changed. (938,) is a one-element tuple. The comma is essential: (938) is just the number 938, and tuple + int would give a TypeError.
+temp = list(ankara)      # Converts the tuple into a list, which is mutable (changeable).
+temp[2] = "Angora"    # Replaces the element at index 2, the third element, which is allowed because temp is a list.
+ankara = tuple(temp)   # Converts the list back into a tuple, so the data is protected (immutable) again.
+print(ankara)
+```
+
+:::: {.quiz type="classify" options="Works on a tuple|Error on a tuple"}
+`t = (4, 8, 15, 16)`. Which lines work and which raise an error?
+
+- `t[1]` :: Works on a tuple
+- `t[1:3]` :: Works on a tuple
+- `len(t)` :: Works on a tuple
+- `t.count(8)` :: Works on a tuple
+- `t + (23,)` :: Works on a tuple
+- `t[0] = 5` :: Error on a tuple
+- `t.append(23)` :: Error on a tuple
+- `t.sort()` :: Error on a tuple
+- `del t[0]` :: Error on a tuple
+
+::: explain
+Reading (indexing, slicing, `len`, `count`, `index`) is fine. Anything that would change the tuple in place fails. `t + (23,)` works because it creates a **new** tuple. `sorted(t)` also works: it returns a new *list*.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+t = (4, 8, 15, 16)
+for expr in ["t[1]", "t[1:3]", "len(t)", "t.count(8)", "t + (23,)"]:
+    print(f"{expr:13} -> {eval(expr)}")
+for stmt in ["t[0] = 5", "t.append(23)", "t.sort()", "del t[0]"]:
+    try:
+        exec(stmt)
+    except Exception as err:
+        print(f"{stmt:13} -> {type(err).__name__}: {err}")
+```
+:::
+::::
+
+:::: {.quiz type="mc" answer="c"}
+What is `type((5))`?
+
+- `tuple`
+- `list`
+- `int`
+- An error
+
+::: explain
+Parentheses alone are only grouping, so `(5)` is just the number 5. A one-element tuple needs a comma: `(5,)`.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+print(type((5)), type((5,)))
+```
+:::
+::::
+
+# Part B — Creating NumPy arrays
+
+## B1. The ndarray
+
+NumPy's main object is the **ndarray** (N-dimensional array). Compared with a list:
+
+- all elements have **the same data type** (`dtype`);
+- it can have any number of dimensions (a vector, a matrix, …);
+- arithmetic works on all elements at once and is much faster.
+
+Let's store the daily steps of three students over four days:
+
+```{python}
+import numpy as np
+
+steps = np.array([[ 8200, 10450,  6300, 12100],
+                  [ 5400,  7800,  9900,  4300],
+                  [11200,  9600,  8800, 10050]])
+print(steps)
+print(type(steps))
+print("shape:", steps.shape, "| ndim:", steps.ndim, "| size:", steps.size, "| dtype:", steps.dtype)
+```
+
+| Attribute | Meaning | For `steps` |
+|---|---|---|
+| `.shape` | Size in each dimension, as a tuple (rows, columns) | `(3, 4)` |
+| `.ndim` | Number of dimensions (axes) | `2` |
+| `.size` | Total number of elements | `12` |
+| `.dtype` | Data type of the elements | `int64` |
+
+NumPy **guesses** the dtype from the elements, or you can **force** one:
+
+```{python}
+print(np.array([1, 2, 3]).dtype)                 # integers
+print(np.array([1.0, 2, 3]).dtype)               # one float makes all floats
+print(np.array([1, 2, 3], dtype=float))          # forced float
+print(np.array([1, 2, 3], dtype=complex))        # forced complex
+print(np.array([1, 2.5, "hi"]))                  # one string makes all strings!
+```
+
+![](images/recitation8/r8-meme-dtype.png){.r8-meme fig-alt="Two-panel meme titled One dtype to rule them all. Panel 1, a numbers emoji: np.array([1, 2.5, 3]): everyone becomes a float, fine. Panel 2, a spool of thread emoji: np.array([1, 2.5, 'hi']): one string joins and everyone becomes a string. Footer: An array holds a single data type, so NumPy converts all elements to the most general one (here dtype '<U32')."}
+
+A classic first error: `np.array()` wants **one** sequence, so the numbers must be inside square brackets.
+
+```{python}
+#| error: true
+a = np.array(1, 2, 3, 4)     # WRONG
+```
+
+```{python}
+a = np.array([1, 2, 3, 4])   # RIGHT
+a
+```
+
+:::: {.quiz type="fill"}
+`m = np.array([[1.5, 2, 3], [4, 5, 6]])`
+
+`m.shape` is ([]{.blank answer="2"}, []{.blank answer="3"}), `m.ndim` is []{.blank answer="2"}, `m.size` is []{.blank answer="6"}, and `m.dtype` is []{.blank answer="float64|float"} because of the element 1.5.
+
+::: explain
+Two rows and three columns. A single float is enough to turn every element into a float (`2` becomes `2.`).
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+m = np.array([[1.5, 2, 3], [4, 5, 6]])
+print(m)
+print(m.shape, m.ndim, m.size, m.dtype)
+```
+:::
+::::
+
+:::: {.quiz type="mc" answer="d"}
+`x = np.array([True, 3, 2.5])`. What is `x`?
+
+- `[True, 3, 2.5]` with dtype `object`
+- An error, because Booleans cannot be mixed with numbers
+- `[1, 3, 2]` with dtype `int64`
+- `[1. , 3. , 2.5]` with dtype `float64`
+
+::: explain
+NumPy picks the most general type that can hold every element. `True` becomes `1.`, and all elements become floats.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+x = np.array([True, 3, 2.5])
+print(x, x.dtype)
+```
+:::
+::::
+
+## B2. Functions that create arrays
+
+| Function | What it gives | Example | Result |
+|---|---|---|---|
+| `np.array()` | An array from a list (of lists) | `np.array([2, 4, 6])` | `[2 4 6]` |
+| `np.zeros()` | All zeros | `np.zeros((2, 3))` | 2×3 of `0.` |
+| `np.ones()` | All ones | `np.ones(4, dtype=int)` | `[1 1 1 1]` |
+| `np.full()` | All one value | `np.full((2, 2), 7)` | 2×2 of 7 |
+| `np.empty()` | Uninitialised (whatever is in memory) | `np.empty((2, 3))` | random-looking numbers |
+| `np.arange()` | start, stop (excluded), step | `np.arange(10, 30, 5)` | `[10 15 20 25]` |
+| `np.linspace()` | n evenly spaced numbers, end included | `np.linspace(0, 1, 5)` | `[0. 0.25 0.5 0.75 1.]` |
+| `np.eye()` | Identity matrix | `np.eye(3)` | 3×3 identity |
+| `np.diag()` | Diagonal matrix | `np.diag([1, 2, 3])` | 3×3, diagonal 1, 2, 3 |
+| `np.random.rand()` | Uniform numbers in [0, 1) | `np.random.rand(2, 3)` | 2×3 of random floats |
+| `np.random.randint()` | Random integers in [low, high) | `np.random.randint(1, 7, size=5)` | five die rolls |
+
+```{python}
+print(np.zeros((2, 3)))
+print(np.ones((2, 4), dtype=int))
+print(np.full((2, 2), 7))
+print(np.eye(3))
+print(np.diag([5, 10, 15]))
+```
+
+`arange` versus `linspace`:
+
+```{python}
+print(np.arange(10, 30, 5))        # stop (30) is excluded
+print(np.arange(0, 2, 0.3))        # float steps work, but…
+print(np.linspace(0, 2, 5))        # …linspace: you choose HOW MANY numbers; the end is included
+```
+
+With a float step it is hard to predict how many numbers `arange` gives (floating-point rounding). When you care about the **number of points**, use `linspace`.
+
+:::: {.quiz type="fill"}
+Count without running the code.
+
+`np.arange(2, 20, 3)` has []{.blank answer="6|six"} elements and its last element is []{.blank answer="17"}. `np.linspace(0, 10, 5)` has the second element []{.blank answer="2.5"}. `np.arange(5).sum()` is []{.blank answer="10"}.
+
+::: explain
+- `arange(2, 20, 3)`: 2, 5, 8, 11, 14, 17 (20 is never reached).
+- `linspace(0, 10, 5)`: 5 points with 4 equal gaps of 2.5: 0, 2.5, 5, 7.5, 10.
+- `arange(5)` is 0, 1, 2, 3, 4, and the sum is 10.
+
+**Now run it to check:**
+
+```{python}
+r = np.arange(2, 20, 3)
+print(r, len(r))
+print(np.linspace(0, 10, 5))
+print(np.arange(5).sum())
+```
+:::
+::::
+
+:::: {.quiz type="match"}
+Match each line of code with its output.
+
+- `np.arange(4)` :: [0 1 2 3]
+- `np.linspace(1, 4, 4)` :: [1. 2. 3. 4.]
+- `np.ones(4, dtype=int) * 3` :: [3 3 3 3]
+- `np.full(4, 3.0)` :: [3. 3. 3. 3.]
+- `np.zeros(4)` :: [0. 0. 0. 0.]
+- `np.arange(1, 9, 2)` :: [1 3 5 7]
+
+::: explain
+`zeros`, `ones` and `linspace` give floats by default (the dot after each number). `np.full(4, 3.0)` is float because the fill value is a float.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+print(np.arange(4))
+print(np.linspace(1, 4, 4))
+print(np.ones(4, dtype=int) * 3)
+print(np.full(4, 3.0))
+print(np.zeros(4))
+print(np.arange(1, 9, 2))
+```
+:::
+::::
+
+## B3. Changing the shape: reshape, ravel, flatten
+
+`reshape()` puts the same numbers in a new shape. The total number of elements cannot change; `-1` means "work this dimension out for me".
+
+```{python}
+a = np.arange(1, 13)          # 12 numbers
+print(a.reshape(3, 4))
+print(a.reshape(2, -1))       # 2 rows, NumPy works out 6 columns
+print(a.reshape(-1, 1).shape) # a column vector
+```
+
+`ravel()` and `flatten()` both turn an array into 1D. The difference is **copy or not**:
+
+```{python}
+m = np.array([[1, 2, 3],
+              [4, 5, 6]])
+
+f = m.flatten()       # ALWAYS a copy
+f[0] = 100
+print("after changing f:\n", m)
+
+r = m.ravel()         # a view when possible
+r[0] = 100
+print("after changing r:\n", m)
+```
+
+Both take `order="C"` (row by row, the default) or `order="F"` (column by column):
+
+```{python}
+m = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(m.flatten(order="C"))
+print(m.flatten(order="F"))
+```
+
+:::: {.quiz type="ms" answer="a,b,d,f"}
+`x = np.arange(12)`. Which reshapes work? Select all that apply.
+
+- `x.reshape(4, 3)`
+- `x.reshape(2, 2, 3)`
+- `x.reshape(5, -1)`
+- `x.reshape(3, -1, 2)`
+- `x.reshape(-1, -1)`
+- `x.reshape(-1, 1)`
+
+::: explain
+The product of the dimensions must be 12. `(3, -1, 2)` works because −1 becomes 2. `(5, -1)` fails because 12 is not divisible by 5. Only **one** dimension can be −1.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+x = np.arange(12)
+for shape in [(4, 3), (2, 2, 3), (5, -1), (3, -1, 2), (-1, -1), (-1, 1)]:
+    try:
+        print(shape, "->", x.reshape(shape).shape)
+    except ValueError as err:
+        print(shape, "-> ValueError:", err)
+```
+:::
+::::
+
+:::: {.quiz type="fill"}
+`a = np.arange(12).reshape(3, 4)`
+
+`a.reshape(2, -1).shape` is (2, []{.blank answer="6"}). The first three elements of `a.ravel(order="F")` are []{.blank answer="0"}, []{.blank answer="4"} and []{.blank answer="8"}.
+
+::: explain
+`a` is `[[0 1 2 3], [4 5 6 7], [8 9 10 11]]`. Order "F" reads **down** the first column first: 0, 4, 8, then 1, 5, 9, …
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+a = np.arange(12).reshape(3, 4)
+print(a)
+print(a.reshape(2, -1).shape)
+print(a.ravel(order="F"))
+```
+:::
+::::
+
+## B4. Structured arrays and files
+
+A normal array has one dtype. A **structured array** has **named fields**, each with its own type, like the columns of a table. Download **r8_dorms.csv** (in Colab: upload it with the 📁 folder icon). It has a header row and four columns: `dorm,capacity,residents,kwh`.
+
+```{python}
+#| echo: false
+import os, shutil, tempfile
+_r8_home = os.getcwd()
+_r8_tmp = tempfile.mkdtemp()
+shutil.copy(os.path.join("files", "recitation8", "r8_dorms.csv"), _r8_tmp)
+os.chdir(_r8_tmp)
+```
+
+```{python}
+dt = np.dtype([("dorm", "U10"),       # Unicode string, up to 10 characters
+               ("capacity", "i4"),    # 32-bit integer
+               ("residents", "i4"),
+               ("kwh", "f8")])        # 64-bit float: monthly electricity use
+
+dorms = np.genfromtxt("r8_dorms.csv", delimiter=",", skip_header=1, dtype=dt)
+print(dorms)
+```
+
+Now you can use a **field name** like a column:
+
+```{python}
+print(dorms["dorm"])
+occupancy = dorms["residents"] / dorms["capacity"] * 100
+print(np.round(occupancy, 1))
+print("Dorms using more than 35,000 kWh:", dorms["dorm"][dorms["kwh"] > 35000])
+```
+
+Use `"U"` (Unicode) for text. With `"S20"` you get **byte** strings, printed with a `b` in front (`b'Dorm A'`), which is rarely what you want.
+
+To save an array to a file, use `np.savetxt()`; `fmt` says how to write each field:
+
+```{python}
+np.savetxt("dorms_copy.csv", dorms, delimiter=",", fmt="%s,%d,%d,%.1f",
+           header="dorm,capacity,residents,kwh", comments="")
+print(open("dorms_copy.csv").read())
+```
+
+In Colab the new file appears in the 📁 panel (`/content`); click ⋮ › **Download** to keep it. On your own computer it is saved in the working folder (`os.getcwd()` tells you which).
+
+:::: {.quiz type="fill"}
+Use the dorm output above.
+
+The dorm with the highest occupancy is Dorm []{.blank answer="F"} with []{.blank answer="100|100%|100.0"}%. []{.blank answer="2|two"} dorms are below 90% full. In total the dorms have []{.blank answer="2886|2,886"} residents.
+
+::: explain
+Occupancy (%): A 95.5, B 90.0, C 99.6, D 85.3, E 92.0, F 100.0, G 79.0, H 95.8. Below 90%: D and G (B is exactly 90.0, not below). Total: `dorms["residents"].sum()` = 2886.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+dt = np.dtype([("dorm", "U10"), ("capacity", "i4"), ("residents", "i4"), ("kwh", "f8")])
+dorms = np.genfromtxt("r8_dorms.csv", delimiter=",", skip_header=1, dtype=dt)
+occ = dorms["residents"] / dorms["capacity"] * 100
+print(dorms["dorm"][np.argmax(occ)], occ.max())
+print(dorms["dorm"][occ < 90])
+print(dorms["residents"].sum())
+```
+:::
+::::
+
+:::: {.quiz type="open" keywords="kwh; residents; argmax|max|sort; E"}
+<span class="pts">Try it</span> Which dorm uses the most electricity **per resident**? Write the NumPy code and the answer.
+
+::: explain
+```{python}
+per_person = dorms["kwh"] / dorms["residents"]
+print(np.round(per_person, 1))
+print(dorms["dorm"][np.argmax(per_person)])
+```
+Per resident: A 77.9, B 80.1, C 83.9, D 76.0, **E 90.9**, F 80.3, G 82.0, H 83.9 kWh. **Dorm E** uses the most per resident, although Dorm H uses the most in total. `np.argmax()` returns the **position** of the largest value, which we use as an index into the names.
+:::
+::::
+
+```{python}
+#| echo: false
+os.chdir(_r8_home)
+```
+
+# Part C — Operations on arrays
+
+## C1. Elementwise arithmetic
+
+Arithmetic operators work **element by element** and give a new array. With a single number, the number is applied to every element.
+
+```{python}
+price = np.array([45.0, 60.0, 25.0, 80.0])   # cafeteria prices (TL)
+qty   = np.array([3, 1, 4, 2])               # how many you bought
+
+print(price * qty)        # cost of each item
+print(price * 1.2)        # a 20% price rise
+print(price - 5)          # a 5 TL discount
+print(price ** 2)
+print(price > 50)         # comparisons are elementwise too
+```
+
+The same works with the functions `np.add`, `np.subtract`, `np.multiply`, `np.divide`, and with **universal functions** such as `np.sqrt`, `np.exp`, `np.log`, `np.abs`:
+
+```{python}
+print(np.add(price, 10))
+print(np.sqrt(np.array([4, 9, 16, 2])))
+print(np.log(np.array([1, np.e, np.e**2])))
+```
+
+## C2. `*` versus `@`
+
+```{python}
+A = np.array([[2, 0],
+              [1, 3]])
+B = np.array([[1, 4],
+              [2, 1]])
+print("A * B (elementwise):\n", A * B)
+print("A @ B (matrix product):\n", A @ B)
+print(np.array_equal(A @ B, np.dot(A, B)), np.array_equal(A @ B, A.dot(B)))
+```
+
+![](images/recitation8/r8-meme-matmul.png){.r8-meme fig-alt="Two-panel meme titled * is not what you think. Panel 1, a nerd-face emoji: Linear algebra student: A * B, matrix product, right? Panel 2, an upside-down face emoji: NumPy: that's elementwise. You want A @ B, or np.dot(A, B). Footer: In NumPy, + - * / all work element by element. Only @, np.dot and np.matmul do matrix multiplication."}
+
+For 1D arrays, `@` (or `np.dot`) gives the **dot product**: multiply elementwise and add. Your total cafeteria bill is a dot product:
+
+```{python}
+print(price @ qty, "TL =", (price * qty).sum(), "TL")
+```
+
+For matrices, (m × **n**) @ (**n** × p) gives (m × p): the inner sizes must match.
+
+:::: {.quiz type="fill"}
+`A = np.array([[1, 2], [0, 1]])` and `B = np.array([[3, 1], [2, 4]])`.
+
+`A @ B` is \[\[ []{.blank answer="7"} , []{.blank answer="9"} \], \[ []{.blank answer="2"} , []{.blank answer="4"} \]\] and `A * B` is \[\[ []{.blank answer="3"} , []{.blank answer="2"} \], \[0, 4\]\].
+
+::: explain
+Row 1 of A times the columns of B: 1·3 + 2·2 = 7 and 1·1 + 2·4 = 9. Row 2: 0·3 + 1·2 = 2 and 0·1 + 1·4 = 4. Elementwise: 1·3 = 3, 2·1 = 2, 0·2 = 0, 1·4 = 4.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+A = np.array([[1, 2], [0, 1]])
+B = np.array([[3, 1], [2, 4]])
+print(A @ B)
+print(A * B)
+```
+:::
+::::
+
+:::: {.quiz type="classify" options="Works|Error"}
+`X` has shape (3, 2), `Y` has shape (2, 5) and `Z` has shape (3, 2). Which products work?
+
+- `X @ Y` :: Works
+- `X @ Z` :: Error
+- `X * Z` :: Works
+- `X @ Z.T` :: Works
+- `Y @ X` :: Error
+- `X * Y` :: Error
+
+::: explain
+- `X @ Y`: (3, 2)(2, 5) → (3, 5).
+- `X @ Z`: inner sizes 2 and 3 do not match.
+- `X * Z`: elementwise needs the same shape, and (3, 2) and (3, 2) match.
+- `X @ Z.T`: (3, 2)(2, 3) → (3, 3).
+- `Y @ X`: (2, 5)(3, 2), and 5 ≠ 3.
+- `X * Y`: (3, 2) and (2, 5) cannot be matched elementwise.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+X, Y, Z = np.ones((3, 2)), np.ones((2, 5)), np.ones((3, 2))
+for expr in ["X @ Y", "X @ Z", "X * Z", "X @ Z.T", "Y @ X", "X * Y"]:
+    try:
+        print(f"{expr:8} -> shape {eval(expr).shape}")
+    except ValueError:
+        print(f"{expr:8} -> ValueError")
+```
+:::
+::::
+
+## C3. In-place operations
+
+`+=`, `-=`, `*=` change the existing array instead of creating a new one. The array keeps its dtype, so you cannot put floats into an integer array this way:
+
+```{python}
+#| error: true
+a = np.ones((2, 3), dtype=int)
+a += 4          # fine: still integers
+print(a)
+a *= 1.5        # error: the result would be float
+```
+
+```{python}
+b = np.random.default_rng(1).random((2, 3))   # floats
+b += a          # fine: integers are converted up to float
+print(b)
+```
+
+## C4. Rounding
+
+| Function | Rounds… | `-1.7` | `2.5` | `3.2` |
+|---|---|---|---|---|
+| `np.floor()` | down | −2 | 2 | 3 |
+| `np.ceil()` | up | −1 | 3 | 4 |
+| `np.rint()` / `np.round()` | to the nearest integer | −2 | **2** | 3 |
+| `np.round(x, 1)` | to 1 decimal | | | |
+
+```{python}
+x = np.array([-1.7, 0.5, 1.5, 2.5, 3.2])
+print(np.floor(x))
+print(np.ceil(x))
+print(np.round(x))
+print(np.round(np.array([3.14159, 2.71828]), 2))
+```
+
+Look at 0.5, 1.5 and 2.5 again!
+
+![](images/recitation8/r8-meme-round.png){.r8-meme fig-alt="Two-panel meme titled Rounding, but make it fair. Panel 1, an abacus emoji: Me: 2.5 rounds to 3, obviously. Panel 2, a bank emoji: NumPy: np.round(2.5) gives 2.0 and np.round(3.5) gives 4.0. Footer: NumPy rounds exact halves to the nearest EVEN number (banker's rounding), so rounding errors cancel out on average."}
+
+:::: {.quiz type="fill"}
+`np.floor(-2.3)` is []{.blank answer="-3|-3.0|-3."}, `np.ceil(-2.3)` is []{.blank answer="-2|-2.0|-2."}, `np.round(4.5)` is []{.blank answer="4|4.0|4."} and `np.round(5.5)` is []{.blank answer="6|6.0|6."}.
+
+::: explain
+Floor goes **down** the number line (−2.3 → −3), ceil goes **up** (−2.3 → −2). Exact halves go to the nearest **even** integer: 4.5 → 4, 5.5 → 6.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+print(np.floor(-2.3), np.ceil(-2.3), np.round(4.5), np.round(5.5))
+```
+:::
+::::
+
+## C5. Statistics and the `axis` argument
+
+Without `axis`, a function uses **all** elements. With `axis=0` it works **down the rows** (one result per column); with `axis=1` it works **across the columns** (one result per row).
+
+```{python}
+steps = np.array([[ 8200, 10450,  6300, 12100],
+                  [ 5400,  7800,  9900,  4300],
+                  [11200,  9600,  8800, 10050]])   # 3 students × 4 days
+
+print("total of all:        ", steps.sum())
+print("per day (axis=0):    ", steps.sum(axis=0))
+print("per student (axis=1):", steps.mean(axis=1))
+print("best day per student:", steps.max(axis=1))
+print("position of the overall max (flattened):", steps.argmax())
+```
+
+![](images/recitation8/r8-meme-axis.png){.r8-meme fig-alt="Two-panel meme titled axis=0 or axis=1? Panel 1, a thinking-face emoji: Me, every single time I type x.mean(axis=...). Panel 2, a light-bulb emoji: axis=0: go down the rows, one result per column; axis=1: go across the columns, one result per row. Footer: Trick: the axis you name is the one that disappears. A (3, 4) array with axis=0 gives 4 numbers; with axis=1 it gives 3."}
+
+The statistics functions you will use most:
+
+```{python}
+d = np.array([2, 4, 4, 4, 5, 5, 7, 9])
+print("mean", d.mean(), "| median", np.median(d), "| Q3", np.quantile(d, 0.75))
+print("min", d.min(), "| max", d.max(), "| sum", d.sum(), "| product", d.prod())
+print("cumulative sum", np.cumsum(d))
+print("variance", d.var(), "| SD (divides by n)", d.std())
+print("sample SD (divides by n-1)", round(d.std(ddof=1), 4))
+```
+
+::: callout-important
+## STAT 112 tip: which standard deviation?
+`np.std(x)` and `np.var(x)` divide by **n** (the population formula, `ddof=0`). For the **sample** standard deviation $s$, which divides by $n-1$, write `np.std(x, ddof=1)`. Careful: `np.cov()` uses $n-1$ by default.
+:::
+
+Covariance and correlation between two variables:
+
+```{python}
+hours = np.array([2, 4, 5, 7, 9, 10])        # study hours
+score = np.array([52, 60, 63, 75, 84, 90])   # exam score
+print(np.cov(hours, score))
+print(np.corrcoef(hours, score))
+```
+
+The result is a 2 × 2 matrix: the diagonal has the variances (or 1s for correlation), and the off-diagonal element `[0, 1]` is the value for the pair. NumPy also has the constants `np.pi` and `np.e`.
+
+:::: {.quiz type="fill"}
+`x = np.array([[4, 9, 2], [7, 1, 6]])`
+
+`x.sum(axis=0)` is \[11, []{.blank answer="10"}, 8\]. `x.max(axis=1)` is \[9, []{.blank answer="7"}\]. `x.sum(axis=1)` has []{.blank answer="2|two"} elements. `x.argmax()` is []{.blank answer="1"}. `x.mean()` is []{.blank answer="4.83|4.833|4.8333" tol="0.01"} (2 decimals).
+
+::: explain
+- axis=0 adds down each column: 4+7, 9+1, 2+6.
+- axis=1 takes the max of each row: 9 and 7.
+- `argmax()` without axis flattens the array to `[4, 9, 2, 7, 1, 6]`; the max, 9, is at position **1**.
+- Mean: 29 / 6 = 4.83.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+x = np.array([[4, 9, 2], [7, 1, 6]])
+print(x.sum(axis=0), x.max(axis=1), x.sum(axis=1))
+print(x.argmax(), round(x.mean(), 2))
+```
+:::
+::::
+
+:::: {.quiz type="mc" answer="b"}
+`grades` has shape (120, 5): 120 students and 5 exams. Which line gives the **average of each exam**?
+
+- `grades.mean()`
+- `grades.mean(axis=0)`
+- `grades.mean(axis=1)`
+- `grades.mean(axis=5)`
+
+::: explain
+Exams are the columns. `axis=0` collapses the 120 rows and leaves 5 numbers, one per exam. `axis=1` gives 120 numbers (one per student), and `mean()` gives one number. There is no axis 5 in a 2D array.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+exam_grades = np.random.randint(0, 101, size=(120, 5))   # 120 students, 5 exams
+print(exam_grades.mean(axis=0).shape)   # one mean per exam
+print(exam_grades.mean(axis=1).shape)   # one mean per student
+print(np.round(exam_grades.mean(axis=0), 1))
+```
+:::
+::::
+
+:::: {.quiz type="fill"}
+For `d = np.array([2, 4, 4, 4, 5, 5, 7, 9])`: `np.std(d)` is []{.blank answer="2|2.0"} and `np.std(d, ddof=1)` is []{.blank answer="2.14|2.138" tol="0.01"} (2 decimals).
+
+::: explain
+The mean is 5 and the squared deviations add up to 32. Population: √(32/8) = 2. Sample: √(32/7) = 2.14.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+d = np.array([2, 4, 4, 4, 5, 5, 7, 9])
+print(np.std(d), np.std(d, ddof=1))
+```
+:::
+::::
+
+## C6. Comparisons and sorting
+
+Comparing two arrays gives a **Boolean array**. To ask whether two arrays are **completely** equal, use `np.array_equal()`:
+
+```{python}
+P = np.array([[11, 12], [21, 22]])
+Q = np.array([[11, 99], [21, 22]])
+print(P == Q)
+print(np.array_equal(P, Q), np.array_equal(P, P.copy()))
+print((P > 15).sum(), "elements are greater than 15")
+```
+
+```{python}
+a = np.array([6.0, 2.0, 5.0, -1.0, 0.0])
+print(np.sort(a))          # a new sorted array; a is unchanged
+print(np.sort(a)[::-1])    # largest to smallest
+print(np.argsort(a))       # the positions that would sort a
+a.sort()                   # sorts a itself (in place)
+print(a)
+```
+
+`np.sort(x, axis=…)` sorts every row (`axis=1`, the default for 2D) or every column (`axis=0`) separately.
+
+:::: {.quiz type="mc" answer="a"}
+`v = np.array([30, 10, 20])`. What is `np.argsort(v)`?
+
+- `[1, 2, 0]`
+- `[10, 20, 30]`
+- `[2, 0, 1]`
+- `[0, 1, 2]`
+
+::: explain
+`argsort` returns **positions**: the smallest value (10) is at position 1, then 20 at position 2, then 30 at position 0. That is useful for sorting names by scores: `names[np.argsort(scores)]`.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+v = np.array([30, 10, 20])
+print(np.argsort(v))
+print(v[np.argsort(v)])
+```
+:::
+::::
+
+# Part D — Indexing, slicing and replacing
+
+## D1. One dimension
+
+```{python}
+a = np.arange(10) ** 2
+print(a)
+print(a[3], a[-1], a[-2])     # single elements
+print(a[2:5])                 # from index 2 up to (not including) 5
+print(a[:3], a[7:])           # the first three, from index 7 to the end
+print(a[::2])                 # every second element
+print(a[::-1])                # reversed
+```
+
+Here is an important difference from lists: **a slice of an array is a view**, not a copy.
+
+```{python}
+arr = np.arange(10)
+s = arr[5:8]
+s[:] = 64          # change the slice…
+print(arr)         # …and the original changes too!
+
+arr = np.arange(10)
+s = arr[5:8].copy()
+s[:] = 64
+print(arr)         # with .copy(), the original is safe
+```
+
+![](images/recitation8/r8-meme-view.png){.r8-meme fig-alt="Two-panel meme titled Plot twist. Panel 1, a smiling face with halo: I'll just change my little slice: s = arr[5:8]; s[:] = 64. Panel 2, a screaming face: Why did my ORIGINAL array change too?! Footer: Array slices are views: they share memory with the original. Use arr[5:8].copy() if you want an independent copy."}
+
+:::: {.quiz type="fill"}
+`a = np.arange(10, 100, 10)`, so `a` is `[10 20 30 40 50 60 70 80 90]`.
+
+`a[2]` is []{.blank answer="30"}, `a[-2]` is []{.blank answer="80"}, `a[1:4].sum()` is []{.blank answer="90"}, and `a[::3]` has []{.blank answer="3|three"} elements, the last of which is []{.blank answer="70"}.
+
+::: explain
+`a[1:4]` is 20, 30, 40 (index 4 is excluded), and the sum is 90. `a[::3]` takes indices 0, 3, 6: 10, 40, 70.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+a = np.arange(10, 100, 10)
+print(a[2], a[-2], a[1:4].sum(), a[::3])
+```
+:::
+::::
+
+## D2. Two dimensions
+
+In 2D, give one index per axis, separated by a comma: `M[row, column]`. A `:` alone means "everything along this axis".
+
+```{python}
+M = np.array([[ 5, 10, 15, 20],
+              [25, 30, 35, 40],
+              [45, 50, 55, 60]])
+print(M[1, 2])          # row 1, column 2 (same as M[1][2])
+print(M[1])             # row 1 → 1D
+print(M[:, 0])          # column 0 → 1D
+print(M[:2, 1:3])       # rows 0–1, columns 1–2
+print(M[1, :].shape, M[1:2, :].shape)   # 1D row vs 2D row
+```
+
+:::: {.quiz type="match"}
+Use `M` above. Match each expression with its result.
+
+- `M[2, 1]` :: 50
+- `M[-1, -1]` :: 60
+- `M[0]` :: [ 5 10 15 20]
+- `M[:, 3]` :: [20 40 60]
+- `M[:2, 2:]` :: [[15 20] [35 40]]
+- `M[::2, ::3]` :: [[ 5 20] [45 60]]
+
+::: explain
+`M[::2, ::3]` takes every second row (rows 0 and 2) and every third column (columns 0 and 3).
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+M = np.array([[ 5, 10, 15, 20],
+              [25, 30, 35, 40],
+              [45, 50, 55, 60]])
+for expr in ["M[2, 1]", "M[-1, -1]", "M[0]", "M[:, 3]", "M[:2, 2:]", "M[::2, ::3]"]:
+    print(expr, "->")
+    print(eval(expr))
+```
+:::
+::::
+
+## D3. Boolean indexing
+
+A condition gives a Boolean array (a **mask**). Putting the mask in square brackets keeps only the `True` elements.
+
+```{python}
+scores = np.array([45, 72, 58, 90, 66, 38, 81])
+mask = scores >= 60
+print(mask)
+print(scores[mask])
+print(scores[(scores >= 50) & (scores < 70)])   # AND: use & and parentheses
+print(scores[(scores < 40) | (scores > 85)])    # OR: use |
+print(mask.sum(), "passed;", round(mask.mean() * 100, 1), "% passed")
+```
+
+```{=html}
+<div class="rv rv-spot">
+  <div class="rv-head"><span class="rv-num">Challenge</span><span class="rv-type">Spot the mistake · click the wrong line</span></div>
+  <p>A student analyses <code>scores = np.array([45, 72, 58, 90, 66, 38, 81])</code>. <b>One</b> line raises an error. Click it.</p>
+  <ol class="rv-lines">
+    <li><code>low = scores &lt; 50</code> &nbsp;# [ True False False False False True False]</li>
+    <li><code>print(scores[low])</code> &nbsp;# [45 38]</li>
+    <li data-wrong="1"><code>mid = scores[scores &gt;= 50 and scores &lt; 70]</code></li>
+    <li><code>print(np.where(scores &gt;= 60, "Pass", "Fail"))</code></li>
+    <li><code>scores[scores &lt; 50] = 50</code> &nbsp;# raise the lowest scores to 50</li>
+  </ol>
+  <div class="rv-controls"><button type="button" class="btn btn-sm btn-outline-secondary" data-act="show">Show answer</button><button type="button" class="btn btn-sm btn-outline-secondary" data-act="reset">Reset</button></div>
+  <div class="rv-feedback" role="status" aria-live="polite"></div>
+  <div class="rv-explain" hidden><p><b>Line 3 raises an error.</b> Python's <code>and</code> wants a single True or False, but <code>scores &gt;= 50</code> is a whole array: <code>ValueError: The truth value of an array with more than one element is ambiguous</code>. For arrays use <code>&amp;</code> (and), <code>|</code> (or), <code>~</code> (not), with parentheses around each condition: <code>scores[(scores &gt;= 50) &amp; (scores &lt; 70)]</code> gives <code>[58 66]</code>.</p></div>
+</div>
+```
+
+## D4. Integer (fancy) indexing and `take`
+
+A list or array of positions picks exactly those elements, in that order, even with repeats:
+
+```{python}
+a = np.array([2, 4, 6, 8])
+print(a[[0, 0, 3, 1]])
+print(np.take(a, [0, 0, 3, 1]))    # the same with take()
+
+T = np.array([[1, 2, 3],
+              [4, 5, 6],
+              [7, 8, 9]])
+print(T[[0, 1, 2], [2, 1, 0]])      # pairs (0,2), (1,1), (2,0)
+print(np.take(T, [1], axis=0))      # row 1 as a 2D array
+print(np.take(T, [0, 2], axis=1))   # columns 0 and 2
+```
+
+:::: {.quiz type="fill"}
+`T` is the 3 × 3 matrix above (1 to 9). `T[[2, 0], [1, 1]]` gives \[ []{.blank answer="8"} , []{.blank answer="2"} \] and `T[[1, 1, 1], [0, 1, 2]].sum()` is []{.blank answer="15"}.
+
+::: explain
+The index arrays are paired: (2, 1) → 8 and (0, 1) → 2. The second expression takes the whole row 1: 4 + 5 + 6 = 15.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+T = np.arange(1, 10).reshape(3, 3)
+print(T[[2, 0], [1, 1]])
+print(T[[1, 1, 1], [0, 1, 2]].sum())
+```
+:::
+::::
+
+## D5. Replacing values
+
+```{python}
+v = np.array([10, 20, 30, 40, 50])
+v[1] = 99                    # one element
+v[[0, 4]] = [-1, -5]         # several elements
+v[2:4] = 0                   # a slice (one value for all)
+print(v)
+
+c = np.array([[1, 2, 3],
+              [4, 5, 6],
+              [7, 8, 9]])
+c[c % 2 == 0] = 0            # by a condition: all even numbers
+print(c)
+```
+
+`np.where(condition, value_if_true, value_if_false)` builds a **new** array:
+
+```{python}
+temps = np.array([12, 25, 31, 18, 35, 22])
+print(np.where(temps >= 30, "hot", "ok"))
+print(np.where(temps > 30, 30, temps))      # cap the values at 30
+```
+
+`np.put(array, positions, values)` replaces elements **in place**, using positions in the **flattened** array (row by row):
+
+```{python}
+g = np.arange(1, 10).reshape(3, 3)
+np.put(g, [0, 4, 8], [-1, -5, -9])   # flattened positions 0, 4, 8 = the diagonal
+print(g)
+```
+
+:::: {.quiz type="mc" answer="c"}
+`g = np.arange(1, 10).reshape(3, 3)`. You want to replace the **third column** with 0s using `np.put(g, ?, 0)`. Which positions do you need?
+
+- `[6, 7, 8]`
+- `[0, 3, 6]`
+- `[2, 5, 8]`
+- `[3, 4, 5]`
+
+::: explain
+Flattened positions go row by row: the first row is 0, 1, 2, the second 3, 4, 5, the third 6, 7, 8. The third column is positions 2, 5, 8. `[6, 7, 8]` is the third **row**. Easier in practice: `g[:, 2] = 0`.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+g = np.arange(1, 10).reshape(3, 3)
+np.put(g, [2, 5, 8], 0)
+print(g)
+```
+:::
+::::
+
+# Part E — Reshaping and combining
+
+```{python}
+X = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(X.T)                     # transpose: rows become columns
+print(X.T.shape)
+```
+
+`np.concatenate()` joins arrays along an existing axis. The arrays must have the same size on every **other** axis.
+
+```{python}
+top = np.array([[1, 2], [3, 4]])
+bottom = np.array([[5, 6], [7, 8]])
+print(np.concatenate((top, bottom), axis=0))   # add rows (same as np.vstack)
+print(np.concatenate((top, bottom), axis=1))   # add columns (same as np.hstack)
+print(np.concatenate((np.array([11, 22]), np.array([33]), np.array([44, 55]))))  # 1D
+```
+
+For vectors, `np.vstack()` puts them as **rows** and `np.column_stack()` as **columns**:
+
+```{python}
+height = np.array([172, 165, 180])
+weight = np.array([68, 55, 81])
+print(np.vstack((height, weight)))
+print(np.column_stack((height, weight)))
+```
+
+::: callout-note
+The lecture notes use `np.row_stack()`. It was deprecated in NumPy 2.0 and removed in newer versions, so it may give an error in Colab. Use `np.vstack()` instead; the result is the same.
+:::
+
+:::: {.quiz type="fill"}
+`a` has shape (2, 3) and `b` has shape (4, 3).
+
+`np.concatenate((a, b), axis=0).shape` is ([]{.blank answer="6"}, 3). `np.vstack((a, b, a)).shape` is ([]{.blank answer="8"}, 3). `np.column_stack(([1, 2, 3], [4, 5, 6])).shape` is ([]{.blank answer="3"}, []{.blank answer="2"}). `a.T.shape` is (3, []{.blank answer="2"}).
+
+::: explain
+Stacking along axis 0 adds the rows: 2 + 4 = 6 and 2 + 4 + 2 = 8. `concatenate((a, b), axis=1)` would fail, because the number of rows (2 and 4) differ. `column_stack` turns each 3-element vector into a column.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+a, b = np.ones((2, 3)), np.ones((4, 3))
+print(np.concatenate((a, b), axis=0).shape, np.vstack((a, b, a)).shape)
+print(np.column_stack(([1, 2, 3], [4, 5, 6])).shape, a.T.shape)
+try:
+    np.concatenate((a, b), axis=1)
+except ValueError as err:
+    print("axis=1 -> ValueError:", err)
+```
+:::
+::::
+
+# Part F — Random numbers
+
+Computers make **pseudo-random** numbers from a starting value, the **seed**. The same seed gives the same numbers every time, which makes your results **reproducible**.
+
+```{python}
+np.random.seed(112)
+print(np.random.rand(3))          # uniform on [0, 1)
+np.random.seed(112)
+print(np.random.rand(3))          # same seed → same numbers
+print(np.random.rand(2, 3))       # a 2×3 array
+```
+
+Uniform numbers on any interval $[a, b)$: $(b-a) \times \text{rand} + a$.
+
+```{python}
+np.random.seed(112)
+a, b = -3.4, 5.9
+print((b - a) * np.random.random_sample((2, 4)) + a)
+```
+
+Random **integers**: careful with the end point!
+
+```{python}
+import random
+
+np.random.seed(112)
+print(np.random.randint(1, 7, size=10))           # NumPy: 1..6 (7 excluded)
+random.seed(112)
+print([random.randint(1, 6) for _ in range(10)])  # Python's random: 1..6 (6 included)
+```
+
+::: callout-note
+If you press ▶ Run on this page, the random **integers** can differ from the outputs printed here (and from Colab) even with the same seed, because the browser version of Python uses 32-bit integers. Random floats (`rand`, `random_sample`) are the same. For the same reason, `dtype` may show `int32` instead of `int64` in the browser.
+:::
+
+![](images/recitation8/r8-meme-randint.png){.r8-meme fig-alt="Two-panel meme titled Rolling a die. Panel 1, a die emoji: Python's random module: random.randint(1, 6) gives 1 to 6. Panel 2, a melting face: NumPy: np.random.randint(1, 6) gives only 1 to 5; np.random.randint(1, 7) gives 1 to 6. Footer: NumPy's randint uses a half-open interval [low, high): the high value is never drawn."}
+
+More tools:
+
+```{python}
+np.random.seed(112)
+cards = np.arange(1, 11)
+np.random.shuffle(cards)                           # shuffles in place
+print(cards)
+print(np.random.choice(["H", "T"], size=8))        # pick with replacement
+print(np.round(np.random.normal(170, 8, size=5), 1))  # normal: mean 170, SD 8
+print(random.sample(range(1, 50), 6))              # 6 different lottery numbers from 1–49
+```
+
+The newer, recommended style uses a **generator**. It works the same way, with slightly different names:
+
+```{python}
+rng = np.random.default_rng(112)
+print(rng.integers(1, 7, size=10))   # also excludes 7
+print(rng.random(3))
+```
+
+:::: {.quiz type="mc" answer="b"}
+Which line simulates **20 rolls of a fair die**?
+
+- `np.random.randint(1, 6, size=20)`
+- `np.random.randint(1, 7, size=20)`
+- `np.random.rand(20) * 6`
+- `random.randint(1, 7)`
+
+::: explain
+NumPy excludes the high value, so you need 7 to get 1–6. `randint(1, 6)` never gives a 6. `rand(20) * 6` gives decimals between 0 and 6, and `random.randint(1, 7)` gives one number from 1 to 7.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+np.random.seed(112)
+print(np.unique(np.random.randint(1, 6, size=1000)))   # never 6
+print(np.unique(np.random.randint(1, 7, size=1000)))   # 1..6
+print(np.random.randint(1, 7, size=20))
+```
+:::
+::::
+
+:::: {.quiz type="fill"}
+Complete the code so that it gives 5 uniform random numbers on [10, 15):
+
+`(` []{.blank answer="5|15 - 10|15-10"} `) * np.random.rand(5) +` []{.blank answer="10"}
+
+::: explain
+Use $(b - a) \times \text{rand} + a$ with $a = 10$ and $b = 15$: `5 * np.random.rand(5) + 10`.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+np.random.seed(112)
+u = 5 * np.random.rand(5) + 10
+print(u)
+print(u.min() >= 10, u.max() < 15)
+```
+:::
+::::
+
+:::: {.quiz type="open" keywords="seed; randint|choice|rand; 10000|10,000|size; mean"}
+<span class="pts">Try it</span> Simulate 10,000 coin flips (1 = heads, 0 = tails) with seed 2025, and find the proportion of heads. Is it close to what you expected?
+
+::: explain
+```{python}
+np.random.seed(2025)
+flips = np.random.randint(0, 2, size=10000)   # 0 or 1
+print(flips.mean())                           # the proportion of heads
+```
+The mean of 0/1 values is the proportion of 1s, and it is very close to 0.5. With more flips it gets closer (the law of large numbers). With the same seed, everyone in the class gets exactly the same answer.
+:::
+::::
+
+# Part G — Your Turn
+
+Let's put everything together. Eight students took two quizzes, a midterm and a final. The course grade is **10% Quiz 1 + 10% Quiz 2 + 30% Midterm + 50% Final**, and you pass with 50 or more. Try every step yourself before you open the solution.
+
+```{python}
+names = np.array(["Ayşe", "Burak", "Cem", "Deniz", "Ece", "Furkan", "Gizem", "Hakan"])
+# columns: Quiz 1, Quiz 2, Midterm, Final
+# (made with np.random.seed(112); np.random.randint(20, 101, size=(8, 4)))
+scores = np.array([[63, 85, 89, 64], [59, 60, 40, 61], [62, 68, 49, 88], [83, 26, 49, 68],
+                   [71, 25, 48, 28], [23, 46, 94, 94], [57, 38, 72, 98], [68, 81, 62, 68]])
+print(scores)
+```
+
+**Step 1.** Find the average of each assessment and the best score of each student.
+
+::: {.callout-tip collapse="true"}
+## Solution
+```{python}
+print("average per assessment:", scores.mean(axis=0))
+print("best score per student:", scores.max(axis=1))
+```
+The midterm and the final are columns, so their averages use `axis=0`. One number per student uses `axis=1`.
+:::
+
+**Step 2.** Compute every student's course grade, rounded to 1 decimal.
+
+::: {.callout-tip collapse="true"}
+## Solution
+```{python}
+weights = np.array([0.10, 0.10, 0.30, 0.50])
+grade = np.round(scores @ weights, 1)    # (8, 4) @ (4,) → 8 grades
+print(grade)
+```
+A matrix–vector product does "multiply by the weight and add" for every row at once.
+:::
+
+**Step 3.** Rank the students from the highest grade to the lowest, and decide who passes.
+
+::: {.callout-tip collapse="true"}
+## Solution
+```{python}
+order = np.argsort(grade)[::-1]
+print(names[order])
+print(grade[order])
+print(np.where(grade >= 50, "Pass", "Fail"))
+print("Number passing:", (grade >= 50).sum())
+```
+:::
+
+**Step 4.** The final was hard, so the instructor adds 10 points to every final score, but no score can be above 100. Which students' final scores are now 100?
+
+::: {.callout-tip collapse="true"}
+## Solution
+```{python}
+new_final = scores[:, 3] + 10
+new_final = np.where(new_final > 100, 100, new_final)
+print(new_final)
+print(names[new_final == 100])
+```
+:::
+
+**Step 5.** Standardise every column (z-scores: subtract the column mean, divide by the column SD). Who has the most unusual score, and in which assessment?
+
+::: {.callout-tip collapse="true"}
+## Solution
+```{python}
+z = (scores - scores.mean(axis=0)) / scores.std(axis=0)
+print(np.round(z, 2))
+row, col = np.unravel_index(np.abs(z).argmax(), z.shape)
+print(names[row], ["Quiz 1", "Quiz 2", "Midterm", "Final"][col], round(z[row, col], 2))
+```
+`scores.mean(axis=0)` has 4 numbers, and NumPy subtracts them from **every row** automatically (this is called *broadcasting*). `np.unravel_index` turns the flattened position from `argmax()` back into (row, column).
+:::
+
+:::: {.quiz type="fill"}
+Use the outputs of the previous parts.
+
+The top student is []{.blank answer="Furkan"} with a grade of []{.blank answer="82.1"}. []{.blank answer="1|one"} student fails: []{.blank answer="Ece"}. After the curve, []{.blank answer="2|two"} students have 100 on the final. The most unusual score is []{.blank answer="Furkan"}'s Quiz 1, with z = []{.blank answer="-2.33" tol="0.01"}.
+
+::: explain
+Grades: Ayşe 73.5, Burak 54.4, Cem 71.7, Deniz 59.6, Ece 38.0, Furkan 82.1, Gizem 80.1, Hakan 67.5. Ece is the only one below 50. Furkan (94 + 10) and Gizem (98 + 10) are capped at 100. Furkan's Quiz 1 score (23) is 2.33 standard deviations below the Quiz 1 mean, although he is the top student overall.
+
+**Check it in Python** (run the Part G steps first):
+
+```{python}
+print("top:", names[np.argmax(grade)], grade.max())
+print("fails:", names[grade < 50])
+print("100 after the curve:", names[new_final == 100])
+print("most unusual:", names[row], ["Quiz 1", "Quiz 2", "Midterm", "Final"][col], round(z[row, col], 2))
+```
+:::
+::::
+
+:::: {.quiz type="open" keywords="corrcoef; 0.46|0.456|moderate|positive"}
+<span class="pts">Explain briefly</span> Is the midterm a good predictor of the final in this class? Compute the correlation with NumPy and interpret it in one sentence.
+
+::: explain
+```{python}
+r = np.corrcoef(scores[:, 2], scores[:, 3])[0, 1]
+print(round(r, 3))   # 0.456
+```
+r = 0.46: a **moderate positive** relationship. Students with higher midterm scores tended to do better on the final, but the midterm alone does not predict the final well (Ayşe dropped from 89 to 64, and Ece from 48 to 28). With only 8 students, one or two students can change r a lot.
+:::
+::::
+
+<p style="font-size:.85rem;color:#6c757d;margin-top:2rem">All data sets, examples and memes on this page were created for this recitation.</p>

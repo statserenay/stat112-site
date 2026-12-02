@@ -1,9 +1,13 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - "*.qmd"
+    - "!files/"
   resources:
     - files/recitation6/
     - files/recitation7/
+    - files/recitation8/
 website:
   title: "STAT 112"
   open-graph: true
@@ -30,6 +34,10 @@ website:
             href: recitation-week6.qmd
           - text: "Recitation 7"
             href: recitation-week7.qmd
+          - text: "Recitation 8"
+            href: recitation-week8.qmd
+          - text: "Recitation 8 · Practice"
+            href: recitation8-practice.qmd
       - text: "Homeworks"
         menu:
            - text: "Homework 1"
