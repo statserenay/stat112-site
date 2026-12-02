@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Recitation 8 · Practice in your browser – STAT 112</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-234c5df7d2a976f6fa1d3324505248df.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<meta property="og:title" content="Recitation 8 · Practice in your browser – STAT 112">
+<meta property="og:description" content="Write and run Python + NumPy right here: no installation, no Colab needed">
+<meta property="og:site_name" content="STAT 112">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">STAT 112</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-computing" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Computing</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-computing">    
+        <li>
+    <a class="dropdown-item" href="./computing-setup.html">
+ <span class="dropdown-text">Setup</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-recitations" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Recitations</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-recitations">    
+        <li>
+    <a class="dropdown-item" href="./recitation-week1.html">
+ <span class="dropdown-text">Recitation 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./recitation-week2.html">
+ <span class="dropdown-text">Recitation 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./recitation-week3.html">
+ <span class="dropdown-text">Recitation 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./recitation-week4.html">
+ <span class="dropdown-text">Recitation 4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./recitation-week5.html">
+ <span class="dropdown-text">Recitation 5</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./recitation-week6.html">
+ <span class="dropdown-text">Recitation 6</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./recitation-week7.html">
+ <span class="dropdown-text">Recitation 7</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./recitation-week8.html">
+ <span class="dropdown-text">Recitation 8</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./recitation8-practice.html">
+ <span class="dropdown-text">Recitation 8 · Practice</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-homeworks" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Homeworks</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-homeworks">    
+        <li>
+    <a class="dropdown-item" href="./homework1.html">
+ <span class="dropdown-text">Homework 1</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./games-tab/games.html"> 
+<span class="menu-text">Games</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./chats-tab/chats.html"> 
+<span class="menu-text">Student Chats</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./flashcards.html"> 
+<span class="menu-text">Flashcards</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./calculator.html"> 
+<span class="menu-text">Calculator</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./ask.html"> 
+<span class="menu-text">Ask a Question</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/statserenay"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:serenay@metu.edu.tr"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#part-a-lists-and-tuples" id="toc-part-a-lists-and-tuples" class="nav-link active" data-scroll-target="#part-a-lists-and-tuples">Part A — Lists and tuples</a></li>
+  <li><a href="#part-b-creating-arrays" id="toc-part-b-creating-arrays" class="nav-link" data-scroll-target="#part-b-creating-arrays">Part B — Creating arrays</a></li>
+  <li><a href="#part-c-operations" id="toc-part-c-operations" class="nav-link" data-scroll-target="#part-c-operations">Part C — Operations</a></li>
+  <li><a href="#part-d-indexing-and-slicing" id="toc-part-d-indexing-and-slicing" class="nav-link" data-scroll-target="#part-d-indexing-and-slicing">Part D — Indexing and slicing</a></li>
+  <li><a href="#part-e-combining" id="toc-part-e-combining" class="nav-link" data-scroll-target="#part-e-combining">Part E — Combining</a></li>
+  <li><a href="#part-f-random-numbers" id="toc-part-f-random-numbers" class="nav-link" data-scroll-target="#part-f-random-numbers">Part F — Random numbers</a></li>
+  <li><a href="#part-g-mini-project-gradebook" id="toc-part-g-mini-project-gradebook" class="nav-link" data-scroll-target="#part-g-mini-project-gradebook">Part G — Mini project: gradebook</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Recitation 8 · Practice in your browser</h1>
+<p class="subtitle lead">Write and run Python + NumPy right here: no installation, no Colab needed</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+.py-status { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; padding: .6rem 1rem; margin: 0 0 1.4rem; border-radius: 10px; font-size: .92rem; border: 1px solid #d9e2f0; background: #f7f9fd; box-shadow: 0 4px 14px rgba(20,34,63,.06); }
+.py-status.loading { background: #fff8e6; border-color: #f3d38a; }
+.py-status.ready { background: #eef8f4; border-color: #9fd7c2; }
+.py-status.error { background: #fdeeee; border-color: #eba3a3; }
+.py-status .msg { flex: 1; min-width: 220px; }
+.py-ex { margin: .8rem 0 2rem; }
+.py-code { display: block; width: 100%; min-height: 6rem; resize: vertical; font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .88rem; line-height: 1.45; tab-size: 4; padding: .75rem .9rem; color: #1f2937; background: #f6f8fb; border: 1px solid #d5dbe5; border-left: 4px solid #4e79a7; border-radius: 8px; white-space: pre; overflow-x: auto; }
+.py-code:focus { outline: none; border-color: #4e79a7; box-shadow: 0 0 0 3px rgba(78,121,167,.18); background: #fff; }
+.py-bar { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: .5rem 0; }
+.py-verdict { font-weight: 700; font-size: .9rem; margin-left: .3rem; }
+.py-verdict.ok { color: #13795b; } .py-verdict.no { color: #9a6700; } .py-verdict.err { color: #b42318; }
+.py-out { background: #fff; border: 1px solid #e3e6ea; border-left: 4px solid #0f7c74; border-radius: 8px; padding: .6rem .9rem; font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow-y: auto; }
+.py-out.err { border-left-color: #d9534f; background: #fff6f6; color: #8a1c1c; }
+.py-sol { border: 1px dashed #b9c6d8; border-radius: 8px; padding: .6rem .8rem; margin-top: .4rem; background: #fbfcfe; }
+.py-sol pre { margin: 0 0 .5rem; background: transparent; font-size: .85rem; }
+.py-kbd { font-size: .8rem; color: #6c757d; }
+</style>
+<p>Each exercise has a code box. Edit it and press <strong>▶ Run</strong> (or <strong>Ctrl + Enter</strong>, Mac <strong>⌘ + Enter</strong>). The output appears under the box, and a green ✓ tells you when your answer is correct. Variables are shared between the boxes, like cells in a notebook, and <code>numpy</code> is already imported as <code>np</code>. Stuck? Press <strong>Show solution</strong>. The explanations are on the <a href="./recitation-week8.html">Recitation 8 page</a>.</p>
+<p>Python starts automatically in your browser (about 10–30 seconds the first time; watch the 🐍 badge at the bottom left). After that every run is instant. <strong>↺ Restart</strong> on the badge clears all variables. Prefer a real notebook? Use the <a href="https://colab.research.google.com/github/statserenay/stat112-site/blob/main/files/recitation8/r8_numpy_practice.ipynb" target="_blank">Colab version</a>.</p>
+<section id="part-a-lists-and-tuples" class="level1">
+<h1>Part A — Lists and tuples</h1>
+<section id="a1.-list-moves" class="level2">
+<h2 class="anchored" data-anchor-id="a1.-list-moves">A1. List moves</h2>
+<p>Start from <code>nums = [8, 3, 5, 3, 9]</code>. <strong>Append</strong> 3, <strong>insert</strong> 7 at index 1 and <strong>remove</strong> one 3. Predict the result before you run!</p>
+<div class="py-ex" data-check="nums == [8, 7, 5, 3, 9, 3]">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise A1">nums = [8, 3, 5, 3, 9]
+# your code here
+
+print(nums)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>nums = [8, 3, 5, 3, 9]
+nums.append(3)
+nums.insert(1, 7)
+nums.remove(3)       # removes only the FIRST 3
+print(nums)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+<section id="a2.-sort-your-grades" class="level2">
+<h2 class="anchored" data-anchor-id="a2.-sort-your-grades">A2. Sort your grades</h2>
+<p>Create <code>ranked</code>: the grades from <strong>highest to lowest</strong>, and <code>avg</code>: their average (use <code>sum</code> and <code>len</code>).</p>
+<div class="py-ex" data-check="ranked == [90, 88, 72, 61, 45] and abs(avg - 71.2) < 1e-9">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise A2">grades = [72, 45, 90, 61, 88]
+ranked = ...
+avg = ...
+print(ranked, avg)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>grades = [72, 45, 90, 61, 88]
+ranked = sorted(grades, reverse=True)   # a new list; grades is unchanged
+avg = sum(grades) / len(grades)
+print(ranked, avg)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+<section id="a3.-changing-a-tuple-sort-of" class="level2">
+<h2 class="anchored" data-anchor-id="a3.-changing-a-tuple-sort-of">A3. Changing a tuple (sort of)</h2>
+<p><code>t = (4, 8, 15, 16)</code>. First try <code>t[0] = 5</code> and read the error. Then make <code>t2</code>: <code>t</code> followed by 23 and 42, and <code>t3</code>: the same as <code>t</code> but starting with 5 (convert to a list and back).</p>
+<div class="py-ex" data-check="t2 == (4, 8, 15, 16, 23, 42) and t3 == (5, 8, 15, 16)">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise A3">t = (4, 8, 15, 16)
+t2 = ...
+t3 = ...
+print(t2, t3)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>t = (4, 8, 15, 16)
+t2 = t + (23, 42)
+temp = list(t)
+temp[0] = 5
+t3 = tuple(temp)
+print(t2, t3)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+</section>
+<section id="part-b-creating-arrays" class="level1">
+<h1>Part B — Creating arrays</h1>
+<section id="b1.-meet-the-ndarray" class="level2">
+<h2 class="anchored" data-anchor-id="b1.-meet-the-ndarray">B1. Meet the ndarray</h2>
+<p>Create <code>m = np.array([[1.5, 2, 3], [4, 5, 6]])</code> and print its <code>shape</code>, <code>ndim</code>, <code>size</code> and <code>dtype</code>.</p>
+<div class="py-ex" data-check="m.shape == (2, 3) and str(m.dtype) == 'float64'">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise B1">m = ...</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>m = np.array([[1.5, 2, 3], [4, 5, 6]])
+print(m.shape, m.ndim, m.size, m.dtype)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+<section id="b2.-array-factory" class="level2">
+<h2 class="anchored" data-anchor-id="b2.-array-factory">B2. Array factory</h2>
+<p>Create <code>z</code>: 3×4 zeros; <code>f</code>: 2×5 filled with 9; <code>I</code>: the 4×4 identity matrix; <code>ev</code>: the even numbers from 10 to 30 (<strong>30 included</strong>); <code>lin</code>: 6 evenly spaced numbers from 0 to 1.</p>
+<div class="py-ex" data-check="z.shape == (3, 4) and not z.any() and f.shape == (2, 5) and (f == 9).all() and np.array_equal(I, np.eye(4)) and list(ev) == list(range(10, 31, 2)) and np.allclose(lin, [0, .2, .4, .6, .8, 1])">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise B2">z = ...
+f = ...
+I = ...
+ev = ...
+lin = ...
+print(ev, lin)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>z = np.zeros((3, 4))
+f = np.full((2, 5), 9)
+I = np.eye(4)
+ev = np.arange(10, 31, 2)      # stop is excluded, so use 31 (or 32)
+lin = np.linspace(0, 1, 6)
+print(ev, lin)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+<section id="b3.-reshape" class="level2">
+<h2 class="anchored" data-anchor-id="b3.-reshape">B3. Reshape</h2>
+<p><code>a = np.arange(1, 25)</code>. Make <code>b</code> with shape (4, 6), <code>c</code> with shape (2, 3, 4) and <code>d = a.reshape(3, -1)</code>. What does −1 become?</p>
+<div class="py-ex" data-check="b.shape == (4, 6) and c.shape == (2, 3, 4) and d.shape == (3, 8)">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise B3">a = np.arange(1, 25)
+b = ...
+c = ...
+d = ...
+print(b, c, d)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>a = np.arange(1, 25)
+b = a.reshape(4, 6)
+c = a.reshape(2, 3, 4)
+d = a.reshape(3, -1)      # 24 / 3 = 8
+print(d.shape)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+<section id="b4.-dorm-data-structured-array" class="level2">
+<h2 class="anchored" data-anchor-id="b4.-dorm-data-structured-array">B4. Dorm data (structured array)</h2>
+<p>The file <strong>r8_dorms.csv</strong> is already loaded for you here. Find <code>occ</code> (occupancy in %), <code>below90</code> (the names of dorms less than 90% full) and <code>best</code> (the dorm with the highest electricity use <strong>per resident</strong>).</p>
+<div class="py-ex" data-check="list(below90) == ['Dorm D', 'Dorm G'] and best == 'Dorm E' and np.isclose(occ.max(), 100)">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise B4">dt = np.dtype([("dorm", "U10"), ("capacity", "i4"), ("residents", "i4"), ("kwh", "f8")])
+dorms = np.genfromtxt("r8_dorms.csv", delimiter=",", skip_header=1, dtype=dt)
+print(dorms["dorm"])
+
+occ = ...
+below90 = ...
+best = ...
+print(occ, below90, best)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>dt = np.dtype([("dorm", "U10"), ("capacity", "i4"), ("residents", "i4"), ("kwh", "f8")])
+dorms = np.genfromtxt("r8_dorms.csv", delimiter=",", skip_header=1, dtype=dt)
+
+occ = dorms["residents"] / dorms["capacity"] * 100
+below90 = dorms["dorm"][occ &lt; 90]
+per_person = dorms["kwh"] / dorms["residents"]
+best = dorms["dorm"][np.argmax(per_person)]
+print(np.round(occ, 1), below90, best)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+</section>
+<section id="part-c-operations" class="level1">
+<h1>Part C — Operations</h1>
+<section id="c1.-cafeteria-bill" class="level2">
+<h2 class="anchored" data-anchor-id="c1.-cafeteria-bill">C1. Cafeteria bill</h2>
+<p>Compute <code>cost</code> (the cost of each item), <code>total</code> (the whole bill, with <code>@</code>) and <code>new_price</code> (prices after a 15% rise).</p>
+<div class="py-ex" data-check="np.allclose(cost, [135, 60, 100, 160]) and np.isclose(total, 455) and np.allclose(new_price, [51.75, 69, 28.75, 92])">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise C1">price = np.array([45.0, 60.0, 25.0, 80.0])
+qty = np.array([3, 1, 4, 2])
+cost = ...
+total = ...
+new_price = ...
+print(cost, total, new_price)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>price = np.array([45.0, 60.0, 25.0, 80.0])
+qty = np.array([3, 1, 4, 2])
+cost = price * qty
+total = price @ qty
+new_price = price * 1.15
+print(cost, total, new_price)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+<section id="c2.-versus" class="level2">
+<h2 class="anchored" data-anchor-id="c2.-versus">C2. * versus @</h2>
+<p>Compute <code>prod_elem = A * B</code> and <code>prod_mat = A @ B</code> <strong>by hand first</strong>, then check. Is <code>A @ B</code> equal to <code>B @ A</code>?</p>
+<div class="py-ex" data-check="np.array_equal(prod_elem, [[3, 2], [0, 4]]) and np.array_equal(prod_mat, [[7, 9], [2, 4]])">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise C2">A = np.array([[1, 2], [0, 1]])
+B = np.array([[3, 1], [2, 4]])
+prod_elem = ...
+prod_mat = ...
+print(prod_elem); print(prod_mat)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>A = np.array([[1, 2], [0, 1]])
+B = np.array([[3, 1], [2, 4]])
+prod_elem = A * B
+prod_mat = A @ B
+print(prod_elem); print(prod_mat)
+print(np.array_equal(A @ B, B @ A))   # False: order matters</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+<section id="c3.-axis-practice" class="level2">
+<h2 class="anchored" data-anchor-id="c3.-axis-practice">C3. axis practice</h2>
+<p>For <code>x</code>, find <code>col_sums</code> (one per column), <code>row_max</code> (one per row), <code>mean_all</code> and <code>pos</code> (the position of the overall maximum).</p>
+<div class="py-ex" data-check="list(col_sums) == [11, 10, 8] and list(row_max) == [9, 7] and np.isclose(mean_all, 29/6) and pos == 1">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise C3">x = np.array([[4, 9, 2], [7, 1, 6]])
+col_sums = ...
+row_max = ...
+mean_all = ...
+pos = ...
+print(col_sums, row_max, mean_all, pos)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>x = np.array([[4, 9, 2], [7, 1, 6]])
+col_sums = x.sum(axis=0)
+row_max = x.max(axis=1)
+mean_all = x.mean()
+pos = x.argmax()
+print(col_sums, row_max, mean_all, pos)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+<section id="c4.-which-sd" class="level2">
+<h2 class="anchored" data-anchor-id="c4.-which-sd">C4. Which SD?</h2>
+<p>Find <code>pop_sd</code> (divides by n) and <code>samp_sd</code> (divides by n − 1).</p>
+<div class="py-ex" data-check="np.isclose(pop_sd, 2) and np.isclose(samp_sd, (32/7) ** 0.5)">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise C4">d = np.array([2, 4, 4, 4, 5, 5, 7, 9])
+pop_sd = ...
+samp_sd = ...
+print(pop_sd, samp_sd)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>d = np.array([2, 4, 4, 4, 5, 5, 7, 9])
+pop_sd = np.std(d)            # ddof=0 by default
+samp_sd = np.std(d, ddof=1)
+print(pop_sd, samp_sd)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+<section id="c5.-correlation" class="level2">
+<h2 class="anchored" data-anchor-id="c5.-correlation">C5. Correlation</h2>
+<p>Find the correlation <code>r</code> between study hours and exam score.</p>
+<div class="py-ex" data-check="abs(r - 0.99671) < 1e-4">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise C5">hours = np.array([2, 4, 5, 7, 9, 10])
+score = np.array([52, 60, 63, 75, 84, 90])
+r = ...
+print(r)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>hours = np.array([2, 4, 5, 7, 9, 10])
+score = np.array([52, 60, 63, 75, 84, 90])
+r = np.corrcoef(hours, score)[0, 1]
+print(round(r, 4))     # very strong positive</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+</section>
+<section id="part-d-indexing-and-slicing" class="level1">
+<h1>Part D — Indexing and slicing</h1>
+<section id="d1.-slicing-1d" class="level2">
+<h2 class="anchored" data-anchor-id="d1.-slicing-1d">D1. Slicing 1D</h2>
+<p>For <code>a</code>, find <code>third</code>, <code>second_last</code>, <code>middle</code> (indices 1 to 3), <code>every3</code> (every third element) and <code>rev</code> (reversed).</p>
+<div class="py-ex" data-check="third == 30 and second_last == 80 and list(middle) == [20, 30, 40] and list(every3) == [10, 40, 70] and list(rev) == list(range(90, 0, -10))">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise D1">a = np.arange(10, 100, 10)
+third = ...
+second_last = ...
+middle = ...
+every3 = ...
+rev = ...
+print(third, second_last, middle, every3, rev)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>a = np.arange(10, 100, 10)
+third = a[2]
+second_last = a[-2]
+middle = a[1:4]
+every3 = a[::3]
+rev = a[::-1]
+print(third, second_last, middle, every3, rev)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+<section id="d2.-slicing-2d" class="level2">
+<h2 class="anchored" data-anchor-id="d2.-slicing-2d">D2. Slicing 2D</h2>
+<p>From <code>M</code>, select <code>v35</code> (the number 35), <code>last_row</code>, <code>col2</code> (the <strong>second</strong> column), <code>block</code> (the top-right 2×2 block) and <code>corners</code> (a 2×2 array of the four corners).</p>
+<div class="py-ex" data-check="v35 == 35 and list(last_row) == [45, 50, 55, 60] and list(col2) == [10, 30, 50] and np.array_equal(block, [[15, 20], [35, 40]]) and np.array_equal(corners, [[5, 20], [45, 60]])">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise D2">M = np.array([[ 5, 10, 15, 20],
+              [25, 30, 35, 40],
+              [45, 50, 55, 60]])
+v35 = ...
+last_row = ...
+col2 = ...
+block = ...
+corners = ...
+print(corners)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>M = np.array([[ 5, 10, 15, 20],
+              [25, 30, 35, 40],
+              [45, 50, 55, 60]])
+v35 = M[1, 2]
+last_row = M[-1]
+col2 = M[:, 1]
+block = M[:2, 2:]
+corners = M[::2, ::3]
+print(corners)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+<section id="d3.-boolean-masks" class="level2">
+<h2 class="anchored" data-anchor-id="d3.-boolean-masks">D3. Boolean masks</h2>
+<p>Find <code>mid</code> (scores from 50 to 69), <code>n_pass</code> (how many are ≥ 60) and <code>labels</code> (“Pass”/“Fail” with <code>np.where</code>). <strong>Then</strong> raise every score below 50 to 50.</p>
+<div class="py-ex" data-check="list(mid) == [58, 66] and n_pass == 4 and list(labels) == ['Fail', 'Pass', 'Fail', 'Pass', 'Pass', 'Fail', 'Pass'] and list(scores) == [50, 72, 58, 90, 66, 50, 81]">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise D3">scores = np.array([45, 72, 58, 90, 66, 38, 81])
+mid = ...
+n_pass = ...
+labels = ...
+# raise the low scores here
+
+print(mid, n_pass, labels, scores)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>scores = np.array([45, 72, 58, 90, 66, 38, 81])
+mid = scores[(scores &gt;= 50) &amp; (scores &lt; 70)]   # &amp; with parentheses, not 'and'
+n_pass = (scores &gt;= 60).sum()
+labels = np.where(scores &gt;= 60, "Pass", "Fail")
+scores[scores &lt; 50] = 50
+print(mid, n_pass, labels, scores)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+</section>
+<section id="part-e-combining" class="level1">
+<h1>Part E — Combining</h1>
+<section id="e1.-stack-them" class="level2">
+<h2 class="anchored" data-anchor-id="e1.-stack-them">E1. Stack them</h2>
+<p>Combine the vectors into <code>hw</code>, a 3×2 array (one row per person: height, weight). Then make <code>hwT</code>, its transpose.</p>
+<div class="py-ex" data-check="np.array_equal(hw, [[172, 68], [165, 55], [180, 81]]) and np.array_equal(hwT, [[172, 165, 180], [68, 55, 81]])">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise E1">height = np.array([172, 165, 180])
+weight = np.array([68, 55, 81])
+hw = ...
+hwT = ...
+print(hw); print(hwT)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>height = np.array([172, 165, 180])
+weight = np.array([68, 55, 81])
+hw = np.column_stack((height, weight))
+hwT = hw.T                    # the same as np.vstack((height, weight))
+print(hw); print(hwT)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+</section>
+<section id="part-f-random-numbers" class="level1">
+<h1>Part F — Random numbers</h1>
+<section id="f1.-roll-a-die" class="level2">
+<h2 class="anchored" data-anchor-id="f1.-roll-a-die">F1. Roll a die</h2>
+<p>Simulate 20 rolls of a fair die in <code>rolls</code> and count the sixes in <code>sixes</code>. Careful with the end point!</p>
+<div class="py-ex" data-check="rolls.shape == (20,) and rolls.min() >= 1 and rolls.max() <= 6 and sixes == (rolls == 6).sum()">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise F1">np.random.seed(112)
+rolls = ...
+sixes = ...
+print(rolls, sixes)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>np.random.seed(112)
+rolls = np.random.randint(1, 7, size=20)   # 7 is excluded → 1..6
+sixes = (rolls == 6).sum()
+print(rolls, sixes)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+<section id="f2.-flip-10000-coins" class="level2">
+<h2 class="anchored" data-anchor-id="f2.-flip-10000-coins">F2. Flip 10,000 coins</h2>
+<p>Simulate 10,000 coin flips (0 = tails, 1 = heads) and find <code>p</code>, the proportion of heads. Then try only 10 flips: what changes?</p>
+<div class="py-ex" data-check="flips.size == 10000 and set(np.unique(flips)) <= {0, 1} and 0.45 < p < 0.55">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise F2">np.random.seed(2025)
+flips = ...
+p = ...
+print(p)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>np.random.seed(2025)
+flips = np.random.randint(0, 2, size=10000)
+p = flips.mean()          # the mean of 0/1 values = proportion of 1s
+print(p)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+</section>
+<section id="part-g-mini-project-gradebook" class="level1">
+<h1>Part G — Mini project: gradebook</h1>
+<section id="g1.-gradebook-course-grades" class="level2">
+<h2 class="anchored" data-anchor-id="g1.-gradebook-course-grades">G1. Gradebook: course grades</h2>
+<p>Course grade = 10% Quiz 1 + 10% Quiz 2 + 30% Midterm + 50% Final. Compute <code>grade</code> (1 decimal, with <code>@</code>), <code>top</code> (the name of the best student) and <code>n_pass</code> (grade ≥ 50).</p>
+<div class="py-ex" data-check="np.allclose(grade, [73.5, 54.4, 71.7, 59.6, 38.0, 82.1, 80.1, 67.5]) and top == 'Furkan' and n_pass == 7">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise G1">names = np.array(["Ayşe", "Burak", "Cem", "Deniz", "Ece", "Furkan", "Gizem", "Hakan"])
+scores = np.array([[63, 85, 89, 64], [59, 60, 40, 61], [62, 68, 49, 88], [83, 26, 49, 68],
+                   [71, 25, 48, 28], [23, 46, 94, 94], [57, 38, 72, 98], [68, 81, 62, 68]])
+weights = np.array([0.10, 0.10, 0.30, 0.50])
+grade = ...
+top = ...
+n_pass = ...
+print(grade, top, n_pass)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>names = np.array(["Ayşe", "Burak", "Cem", "Deniz", "Ece", "Furkan", "Gizem", "Hakan"])
+scores = np.array([[63, 85, 89, 64], [59, 60, 40, 61], [62, 68, 49, 88], [83, 26, 49, 68],
+                   [71, 25, 48, 28], [23, 46, 94, 94], [57, 38, 72, 98], [68, 81, 62, 68]])
+weights = np.array([0.10, 0.10, 0.30, 0.50])
+grade = np.round(scores @ weights, 1)
+top = names[np.argmax(grade)]
+n_pass = (grade &gt;= 50).sum()
+print(grade, top, n_pass)</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+</section>
+<section id="g2.-gradebook-curve-and-z-scores" class="level2">
+<h2 class="anchored" data-anchor-id="g2.-gradebook-curve-and-z-scores">G2. Gradebook: curve and z-scores</h2>
+<p>Using <code>scores</code> from G1 (run G1 first): add 10 points to every final, capped at 100 (<code>curved</code>), and find <code>z</code>, the column z-scores.</p>
+<div class="py-ex" data-check="list(curved) == [74, 71, 98, 78, 38, 100, 100, 78] and round(float(z[5, 0]), 2) == -2.33">
+  <textarea class="py-code" spellcheck="false" autocapitalize="off" aria-label="Code for exercise G2">curved = ...
+z = ...
+print(curved); print(z)</textarea>
+  <div class="py-bar"><button type="button" class="btn btn-sm btn-primary" data-py="run">▶ Run</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="sol">Show solution</button><button type="button" class="btn btn-sm btn-outline-secondary" data-py="reset">Reset</button><span class="py-verdict" role="status" aria-live="polite"></span></div>
+  <pre class="py-out" hidden=""></pre>
+  <div class="py-sol" hidden=""><pre><code>curved = np.where(scores[:, 3] + 10 &gt; 100, 100, scores[:, 3] + 10)
+z = (scores - scores.mean(axis=0)) / scores.std(axis=0)
+print(curved); print(np.round(z, 2))</code></pre><button type="button" class="btn btn-sm btn-outline-primary" data-py="use">Copy into the editor</button></div>
+</div>
+<p style="font-size:.85rem;color:#6c757d;margin-top:2rem">
+Python runs in your browser with <a href="https://pyodide.org">Pyodide</a>. Nothing is sent to a server, and nothing is saved when you close the page: copy code you want to keep into Colab or a file.
+</p>
+<script>
+(function () {
+  function start() {
+    var P = window.R8Py;
+    document.querySelectorAll(".py-ex").forEach(function (box) {
+      var ta = box.querySelector(".py-code"), first = ta.value, sol = box.querySelector(".py-sol");
+      var out = box.querySelector(".py-out"), verdict = box.querySelector(".py-verdict");
+      function run() {
+        verdict.className = "py-verdict"; verdict.textContent = "Running…";
+        P.run(ta.value).then(function (r) {
+          out.hidden = false; out.textContent = r.text || "(no output: use print() to see a value)";
+          out.classList.toggle("err", !r.ok);
+          if (!r.ok) { verdict.className = "py-verdict err"; verdict.textContent = "✗ Error: read the message below"; return; }
+          var good = P.check(box.getAttribute("data-check"));
+          verdict.className = "py-verdict " + (good ? "ok" : "no");
+          verdict.textContent = good ? "✓ Correct!" : "Not quite yet: compare with the task, or peek at the solution";
+        }).catch(function () { verdict.className = "py-verdict err"; verdict.textContent = "Python is not available"; });
+      }
+      P.grow(ta); P.keys(ta, run);
+      box.querySelector('[data-py="run"]').addEventListener("click", run);
+      box.querySelector('[data-py="sol"]').addEventListener("click", function () { sol.hidden = !sol.hidden; this.textContent = sol.hidden ? "Show solution" : "Hide solution"; });
+      box.querySelector('[data-py="use"]').addEventListener("click", function () { ta.value = sol.querySelector("code").textContent; P.grow(ta); ta.focus(); });
+      box.querySelector('[data-py="reset"]').addEventListener("click", function () { ta.value = first; P.grow(ta); out.hidden = true; out.textContent = ""; verdict.className = "py-verdict"; verdict.textContent = ""; });
+    });
+    P.boot().catch(function () {});
+  }
+  if (window.R8Py) start(); else window.addEventListener("load", start);
+})();
+</script>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<!-- Live Python for STAT 112 pages: Pyodide in the browser.
+     Turns every Quarto code cell into an editable, runnable cell and powers .py-ex practice boxes. -->
+<style>
+.pyc-bar { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: -.35rem 0 .6rem; }
+.pyc-bar .btn { padding: .12rem .55rem; font-size: .8rem; }
+.pyc-hint { font-size: .78rem; color: #6c757d; }
+.pyc-verdict { font-size: .82rem; font-weight: 600; }
+.pyc-verdict.err { color: #b42318; } .pyc-verdict.run { color: #6c757d; }
+textarea.pyc-edit { display: block; width: 100%; resize: vertical; font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .875em; line-height: 1.45; tab-size: 4; padding: .6rem .8rem; margin: 0 0 .6rem; color: #1f2937; background: #fff; border: 1px solid #b9c9df; border-left: 4px solid #4e79a7; border-radius: 6px; white-space: pre; overflow-x: auto; }
+textarea.pyc-edit:focus { outline: none; box-shadow: 0 0 0 3px rgba(78,121,167,.2); }
+div.cell.pyc-on div.sourceCode pre { cursor: text; }
+div.cell.pyc-on div.sourceCode:hover { box-shadow: 0 0 0 2px rgba(78,121,167,.25); border-radius: 6px; }
+.cell-output.pyc-live pre { border-left: 4px solid #0f7c74; padding-left: .7rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cell-output.pyc-live.pyc-err pre { border-left-color: #d9534f; background: #fff6f6; color: #8a1c1c; }
+.cell-output.pyc-live .pyc-tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .03em; color: #0f7c74; margin-bottom: .1rem; }
+.pyc-pill { position: fixed; left: 14px; bottom: 14px; z-index: 1040; display: flex; align-items: center; gap: .5rem; max-width: calc(100vw - 120px); padding: .4rem .75rem; border-radius: 999px; font-size: .82rem; background: #fff; border: 1px solid #d5dbe5; box-shadow: 0 6px 20px rgba(20,34,63,.15); }
+.pyc-pill.loading { background: #fff8e6; border-color: #f3d38a; }
+.pyc-pill.ready { background: #eef8f4; border-color: #9fd7c2; }
+.pyc-pill.error { background: #fdeeee; border-color: #eba3a3; }
+.pyc-pill button { border: 0; background: transparent; color: var(--bs-primary, #2780e3); font-weight: 700; font-size: .8rem; padding: 0 .2rem; cursor: pointer; }
+.pyc-pill .pyc-msg { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media print { .pyc-bar, .pyc-pill { display: none !important; } }
+</style>
+<script>
+(function () {
+  if (window.R8Py) return;
+  var BASE = window.R8_PYODIDE_BASE || "https://cdn.jsdelivr.net/pyodide/v0.27.5/full/";
+  var PKGS = window.R8_PACKAGES || ["numpy"];
+  var DATA = window.R8_DATA_FILES || ["files/recitation8/r8_dorms.csv"];
+  var py = null, booting = null, listeners = [];
+
+  /* ---------- status pill ---------- */
+  var pill = document.createElement("div");
+  pill.className = "pyc-pill"; pill.setAttribute("role", "status"); pill.setAttribute("aria-live", "polite");
+  pill.innerHTML = '<span class="pyc-msg">🐍 Python is off</span><button type="button" data-pyc-pill="start">▶ Start</button>';
+  document.body.appendChild(pill);
+  function setPill(kind, msg, btn) {
+    pill.className = "pyc-pill " + kind;
+    pill.innerHTML = '<span class="pyc-msg">' + msg + "</span>" + (btn ? '<button type="button" data-pyc-pill="' + btn[0] + '">' + btn[1] + "</button>" : "");
+  }
+  pill.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pyc-pill]"); if (!b) return;
+    if (b.getAttribute("data-pyc-pill") === "start") boot().catch(function () {});
+    else restart();
+  });
+
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement("script"); s.src = src; s.onload = res;
+      s.onerror = function () { rej(new Error("could not download Python")); }; document.head.appendChild(s);
+    });
+  }
+  var HELPER = [
+    "import ast, sys, io, traceback",
+    "try:",
+    "    import numpy as np",
+    "except ImportError:",
+    "    np = None",
+    "def _r8_fresh():",
+    "    return {'np': np, '__name__': '__main__'}",
+    "_r8_ns = _r8_fresh()",
+    "def _r8_run(src):",
+    "    buf = io.StringIO(); old = sys.stdout, sys.stderr",
+    "    sys.stdout = sys.stderr = buf",
+    "    ok = True",
+    "    try:",
+    "        tree = ast.parse(src, '<cell>', 'exec')",
+    "        last = None",
+    "        if tree.body and isinstance(tree.body[-1], ast.Expr):",
+    "            last = ast.Expression(tree.body.pop().value)",
+    "        exec(compile(tree, '<cell>', 'exec'), _r8_ns)",
+    "        if last is not None:",
+    "            v = eval(compile(last, '<cell>', 'eval'), _r8_ns)",
+    "            if v is not None:",
+    "                print(repr(v))",
+    "    except Exception as e:",
+    "        ok = False",
+    "        if isinstance(e, SyntaxError):",
+    "            print(f'SyntaxError (line {e.lineno}): {e.msg}')",
+    "        else:",
+    "            lines = [f.lineno for f in traceback.extract_tb(e.__traceback__) if f.filename == '<cell>']",
+    "            where = f' (line {lines[-1]})' if lines else ''",
+    "            print(f'{type(e).__name__}{where}: {e}')",
+    "    finally:",
+    "        sys.stdout, sys.stderr = old",
+    "    return [ok, buf.getvalue()]",
+    "def _r8_check(expr):",
+    "    try:",
+    "        return bool(eval(expr, _r8_ns))",
+    "    except Exception:",
+    "        return False",
+    "def _r8_restart():",
+    "    _r8_ns.clear(); _r8_ns.update(_r8_fresh())"
+  ].join("\n");
+
+  function boot() {
+    if (booting) return booting;
+    setPill("loading", "⏳ Starting Python… (first time 10–30 s)");
+    booting = loadScript(BASE + "pyodide.js").then(function () {
+      return loadPyodide({ indexURL: BASE });
+    }).then(function (p) {
+      py = p;
+      if (!PKGS.length) return;
+      setPill("loading", "⏳ Loading NumPy…");
+      return py.loadPackage(PKGS);
+    }).then(function () {
+      return Promise.all(DATA.map(function (url) {
+        return fetch(url).then(function (r) { return r.ok ? r.text() : null; })
+          .then(function (t) { if (t) py.FS.writeFile(url.split("/").pop(), t); }).catch(function () {});
+      }));
+    }).then(function () {
+      py.runPython(HELPER);
+      var v = py.runPython("np.__version__ if np else 'not loaded'");
+      setPill("ready", "🐍 Python ready · NumPy " + v, ["restart", "↺ Restart"]);
+      listeners.forEach(function (f) { try { f(); } catch (e) {} });
+      return py;
+    }).catch(function (err) {
+      booting = null; py = null;
+      setPill("error", "⚠️ Python could not start (" + err.message + ")", ["start", "Try again"]);
+      throw err;
+    });
+    return booting;
+  }
+  function run(src) {
+    return boot().then(function () {
+      var res = py.globals.get("_r8_run")(src), arr = res.toJs(); res.destroy();
+      return { ok: !!arr[0], text: arr[1] };
+    });
+  }
+  function check(expr) { return py ? !!py.globals.get("_r8_check")(expr) : false; }
+  function restart() {
+    if (!py) { boot().catch(function () {}); return; }
+    py.runPython("_r8_restart()");
+    setPill("ready", "🐍 Restarted: variables cleared", ["restart", "↺ Restart"]);
+  }
+  window.R8Py = { boot: boot, run: run, check: check, restart: restart, onReady: function (f) { listeners.push(f); } };
+
+  /* ---------- helpers ---------- */
+  function grow(ta) { ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 4) + "px"; }
+  function keys(ta, runFn) {
+    ta.addEventListener("input", function () { grow(ta); });
+    ta.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); runFn(); return; }
+      if (e.key === "Tab" && !e.shiftKey) {
+        e.preventDefault(); var s = ta.selectionStart, en = ta.selectionEnd;
+        ta.value = ta.value.slice(0, s) + "    " + ta.value.slice(en); ta.selectionStart = ta.selectionEnd = s + 4;
+      }
+    });
+  }
+  window.R8Py.grow = grow; window.R8Py.keys = keys;
+
+  /* ---------- live Quarto cells ---------- */
+  function bar(isNew) {
+    var d = document.createElement("div"); d.className = "pyc-bar";
+    d.innerHTML = '<button type="button" class="btn btn-sm btn-primary" data-pyc="run">▶ Run</button>' +
+      (isNew ? '<button type="button" class="btn btn-sm btn-outline-secondary" data-pyc="del">✕ Delete cell</button>'
+             : '<button type="button" class="btn btn-sm btn-outline-secondary" data-pyc="edit">✏️ Edit</button>' +
+               '<button type="button" class="btn btn-sm btn-outline-secondary" data-pyc="reset">↺ Reset</button>') +
+      '<button type="button" class="btn btn-sm btn-outline-secondary" data-pyc="new">＋ New cell</button>' +
+      '<span class="pyc-verdict"></span>';
+    return d;
+  }
+  function codeBlock(cell) { var c = cell.querySelector("div.sourceCode pre code"); return c ? c.closest(".code-copy-outer-scaffold") || c.closest("div.sourceCode") : null; }
+  function enhance(cell) {
+    if (cell.classList.contains("pyc-on")) return;
+    var blk = codeBlock(cell); if (!blk) return;
+    if (!/python/.test(cell.querySelector("pre").className + " " + cell.querySelector("code").className)) return;
+    cell.classList.add("pyc-on");
+    blk.insertAdjacentElement("afterend", bar(false));
+  }
+  function editor(cell) { return cell.querySelector(":scope > textarea.pyc-edit"); }
+  function startEdit(cell, focus) {
+    var ta = editor(cell);
+    if (!ta) {
+      var blk = codeBlock(cell);
+      ta = document.createElement("textarea"); ta.className = "pyc-edit"; ta.spellcheck = false;
+      ta.setAttribute("autocapitalize", "off"); ta.setAttribute("aria-label", "Python code");
+      ta.value = blk.querySelector("pre code").textContent.replace(/\n$/, "");
+      blk.hidden = true; blk.insertAdjacentElement("afterend", ta);
+      keys(ta, function () { runCell(cell); }); grow(ta);
+    }
+    if (focus) ta.focus();
+    return ta;
+  }
+  function runCell(cell) {
+    var ta = editor(cell), blk = codeBlock(cell);
+    var src = ta ? ta.value : blk.querySelector("pre code").textContent;
+    var v = cell.querySelector(".pyc-verdict");
+    v.className = "pyc-verdict run"; v.textContent = py ? "Running…" : "Starting Python…";
+    run(src).then(function (r) {
+      Array.prototype.forEach.call(cell.querySelectorAll(":scope > .cell-output:not(.pyc-live)"), function (o) { o.hidden = true; });
+      var out = cell.querySelector(":scope > .cell-output.pyc-live");
+      if (!out) { out = document.createElement("div"); out.className = "cell-output pyc-live"; out.innerHTML = '<span class="pyc-tag">LIVE OUTPUT</span><pre><code></code></pre>'; cell.appendChild(out); }
+      out.classList.toggle("pyc-err", !r.ok);
+      out.querySelector("code").textContent = r.text || "(no output: use print() to see a value)";
+      v.className = "pyc-verdict" + (r.ok ? "" : " err"); v.textContent = r.ok ? "" : "✗ Error: read the message below";
+    }).catch(function () { v.className = "pyc-verdict err"; v.textContent = "Python is not available"; });
+  }
+  function resetCell(cell) {
+    var ta = editor(cell); if (ta) ta.remove();
+    var blk = codeBlock(cell); if (blk) blk.hidden = false;
+    var live = cell.querySelector(":scope > .cell-output.pyc-live"); if (live) live.remove();
+    Array.prototype.forEach.call(cell.querySelectorAll(":scope > .cell-output"), function (o) { o.hidden = false; });
+    var v = cell.querySelector(".pyc-verdict"); if (v) { v.className = "pyc-verdict"; v.textContent = ""; }
+  }
+  function newCell(after) {
+    var c = document.createElement("div"); c.className = "cell pyc-on pyc-new";
+    var ta = document.createElement("textarea"); ta.className = "pyc-edit"; ta.spellcheck = false;
+    ta.setAttribute("autocapitalize", "off"); ta.placeholder = "# Type Python here, then Ctrl/⌘ + Enter"; ta.setAttribute("aria-label", "New Python cell");
+    c.appendChild(ta); c.appendChild(bar(true));
+    after.insertAdjacentElement("afterend", c);
+    keys(ta, function () { runCell(c); }); grow(ta); ta.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pyc]");
+    if (b) {
+      var cell = b.closest("div.cell"); if (!cell) return;
+      var a = b.getAttribute("data-pyc");
+      if (a === "run") runCell(cell);
+      else if (a === "edit") startEdit(cell, true);
+      else if (a === "reset") resetCell(cell);
+      else if (a === "new") newCell(cell);
+      else if (a === "del") cell.remove();
+      return;
+    }
+    if (e.target.closest(".code-copy-button")) return;
+    var pre = e.target.closest("div.cell.pyc-on div.sourceCode pre");
+    if (pre && !window.getSelection().toString()) startEdit(pre.closest("div.cell"), true);
+  });
+  function scan() { Array.prototype.forEach.call(document.querySelectorAll("div.cell"), enhance); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(scan, 0); });
+  else setTimeout(scan, 0);
+  window.addEventListener("load", scan);
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/statserenay\.github\.io\/stat112-site\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Made with ❤️ and Quarto · Emoji graphics: Twemoji (CC-BY 4.0)</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
