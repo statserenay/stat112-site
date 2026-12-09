@@ -153,6 +153,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./recitation8-practice.html">
  <span class="dropdown-text">Recitation 8 · Practice</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./recitation-week9.html">
+ <span class="dropdown-text">Recitation 9</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -2284,13 +2288,13 @@ All data sets and charts on this page were created for this recitation.
   /* ---------------- lightning round ---------------- */
   safe("lightning round", function () {
   qa(".rv-lightning").filter(fresh).forEach(function (w) {
-    var items = qa(".rv-items li", w).map(function (li) { var why = q(".why", li); return { t: li.childNodes[0].textContent.trim(), a: li.getAttribute("data-a"), why: why ? why.innerHTML : "" }; });
+    var items = qa(".rv-items li", w).map(function (li) { var c = li.cloneNode(true), why = q(".why", c), wh = why ? why.innerHTML : ""; if (why) why.remove(); return { t: c.innerHTML.trim(), a: li.getAttribute("data-a"), why: wh }; });
     var T = +w.getAttribute("data-time") || 90, stage = q(".rv-stage", w), timer = null;
     function start() {
       var i = 0, left = T, ans = [];
       stage.innerHTML = '<div class="rv-timer"><span></span></div><div class="rv-meta"><span class="rv-count"></span><span class="rv-left"></span></div><div class="rv-big"></div><div class="rv-tf"><button type="button" class="btn btn-outline-success" data-v="T">True</button><button type="button" class="btn btn-outline-danger" data-v="F">False</button></div>';
       var bar = q(".rv-timer span", stage);
-      function show() { q(".rv-big", stage).textContent = items[i].t; q(".rv-count", stage).textContent = "Statement " + (i + 1) + " / " + items.length; }
+      function show() { q(".rv-big", stage).innerHTML = items[i].t; q(".rv-count", stage).textContent = "Statement " + (i + 1) + " / " + items.length; }
       function tick() { left--; q(".rv-left", stage).textContent = left + " s left"; bar.style.width = (100 * left / T) + "%"; if (left <= 0) finish(); }
       function finish() {
         clearInterval(timer); var right = 0;

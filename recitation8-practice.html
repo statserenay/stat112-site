@@ -149,6 +149,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./recitation8-practice.html">
  <span class="dropdown-text">Recitation 8 · Practice</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./recitation-week9.html">
+ <span class="dropdown-text">Recitation 9</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -745,8 +749,11 @@ div.cell.pyc-on div.sourceCode:hover { box-shadow: 0 0 0 2px rgba(78,121,167,.25
 
   function loadScript(src) {
     return new Promise(function (res, rej) {
-      var s = document.createElement("script"); s.src = src; s.onload = res;
-      s.onerror = function () { rej(new Error("could not download Python")); }; document.head.appendChild(s);
+      // pages with require.js (added by Quarto for some outputs) would make pyodide.js register as an AMD module
+      var amd = window.define; window.define = undefined;
+      var s = document.createElement("script"); s.src = src;
+      s.onload = function () { window.define = amd; res(); };
+      s.onerror = function () { window.define = amd; rej(new Error("could not download Python")); }; document.head.appendChild(s);
     });
   }
   var HELPER = [
