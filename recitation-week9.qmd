@@ -1,0 +1,1086 @@
+---
+title: "Recitation 9: Introduction to pandas"
+subtitle: "Series, DataFrames, files, missing data, groupby and renaming"
+toc: true
+toc-depth: 2
+jupyter: python3
+execute:
+  freeze: auto
+  warning: false
+format:
+  html:
+    code-copy: true
+    include-after-body:
+      - _quiz.html
+      - _widgets.html
+      - _pyrun.html
+---
+
+<style>
+.pts { font-weight: 700; color: #0f7c74; }
+main :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.r8-data { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 1rem 0 1.5rem; }
+.r8-card { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #e3e3e3; border-radius: 12px; text-decoration: none; color: inherit; background: #fff; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.r8-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); border-color: var(--bs-primary); color: inherit; }
+.r8-card .ico { font-size: 1.6rem; }
+.r8-card .txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.r8-card .txt strong { font-size: .92rem; word-break: break-word; }
+.r8-card .txt small { color: #6c757d; font-size: .8rem; }
+.r8-card .dl { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--bs-primary); color: #fff; font-weight: 700; flex: none; }
+img.r8-meme { display: block; width: 100%; max-width: 560px; margin: 1.4rem auto; border-radius: 14px; box-shadow: 0 6px 22px rgba(20,34,63,.16); }
+.r8-try { border: 1px solid #d9e2f0; border-left: 5px solid #0f7c74; border-radius: 10px; padding: .7rem 1.1rem .3rem; margin: 1.2rem 0; background: #f5fbfa; }
+.r8-try > p:first-child { font-weight: 700; color: #0f7c74; margin-bottom: .3rem; }
+.cell-output-error pre, .cell-output-stderr pre { background: #fff4f4 !important; border-left: 4px solid #d9534f; }
+@media (max-width: 700px) { main table { display: block; max-width: 100%; overflow-x: auto; } }
+</style>
+
+```{=html}
+<script>
+  window.R8_PACKAGES = ["numpy", "pandas"];
+  window.R8_DATA_FILES = ["files/recitation9/r9_students.csv"];
+</script>
+```
+
+```{python}
+#| echo: false
+import os, shutil, tempfile
+_r9_home = os.getcwd()
+_r9_tmp = tempfile.mkdtemp()
+shutil.copy(os.path.join("files", "recitation9", "r9_students.csv"), _r9_tmp)
+os.chdir(_r9_tmp)
+import pandas as pd
+pd.set_option("display.width", 100)
+```
+
+## What we do today
+
+Today we will cover questions about **pandas**, the library that turns Python into a spreadsheet you can program: tables with row and column **labels**, missing values, files, groups and summaries.
+
+- **Part A — Series.** pandas data types, Series from lists and dictionaries, and how missing values (NaN) appear.
+- **Part B — DataFrames.** Creating tables, selecting columns and rows with `loc` and `iloc`, statistical functions.
+- **Part C — Reading and writing files.** `read_csv`, `to_csv`, `read_excel`, and files in Colab.
+- **Part D — Missing data.** `isnull`, `dropna`, `fillna` and getting integers back.
+- **Part E — Exploring and changing a DataFrame.** `info`, filtering, new columns, `drop`, changing types.
+- **Part F — groupby and aggregation.** Summaries per group and several functions at once.
+- **Part G — Renaming columns.** Five ways, from `rename` to `add_prefix`.
+- **Part H — Mini project.** A small exploratory analysis of a student survey.
+
+```{=html}
+<div class="r8-data">
+  <a class="r8-card" href="files/recitation9/r9_students.csv" download="r9_students.csv">
+    <span class="ico">🎓</span><span class="txt"><strong>r9_students.csv</strong><small>24 students · faculty, year, GPA, study hours, coffee, commute (with missing values)</small></span><span class="dl">⬇</span></a>
+  <a class="r8-card" href="files/recitation9/r9_cafe_sales.xlsx" download="r9_cafe_sales.xlsx" type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+    <span class="ico">☕</span><span class="txt"><strong>r9_cafe_sales.xlsx</strong><small>Part C · monthly café sales, an Excel file for read_excel</small></span><span class="dl">⬇</span></a>
+  <a class="r8-card" href="files/recitation9/r9_pandas_practice.ipynb" download="r9_pandas_practice.ipynb">
+    <span class="ico">📓</span><span class="txt"><strong>r9_pandas_practice.ipynb</strong><small>Practice notebook to download (Colab: File › Upload notebook)</small></span><span class="dl">⬇</span></a>
+  <a class="r8-card" href="https://colab.research.google.com/github/statserenay/stat112-site/blob/main/files/recitation9/r9_pandas_practice.ipynb" target="_blank" rel="noopener">
+    <span class="ico">🚀</span><span class="txt"><strong>Practice notebook in Colab</strong><small>Exercises for every part · opens in your Google account</small></span><span class="dl">↗</span></a>
+</div>
+```
+
+::: {.callout-tip}
+## 🐍 Every code cell on this page is live
+Press **▶ Run** under any code to run it **in your browser**; the first run loads Python and pandas (20–40 seconds). Click the code (or **✏️ Edit**) to change it, then **Ctrl + Enter** (Mac **⌘ + Enter**). **＋ New cell** adds an empty cell, and **↺ Reset** brings back the original. The file `r9_students.csv` is already loaded for you. Before you press Run, the output under each cell is the real output from Python.
+:::
+
+::: quiz-scoreboard
+Progress
+:::
+
+# ⚡ Warm-up: lightning round
+
+```{=html}
+<div class="rv rv-lightning" data-time="90">
+  <div class="rv-head"><span class="rv-num">Challenge</span><span class="rv-type">Lightning round · 12 statements · 90 seconds</span></div>
+  <p>True or false? Play it now, and again at the end of the recitation.</p>
+  <ol class="rv-items" hidden>
+    <li data-a="T">pandas is built on top of NumPy.<span class="why">Series and DataFrames store their values in NumPy arrays.</span></li>
+    <li data-a="F">A Series is a two-dimensional table.<span class="why">A Series is one column (1D). A DataFrame is the 2D table.</span></li>
+    <li data-a="T"><code>df.head()</code> shows the first 5 rows by default.<span class="why">Use <code>df.head(10)</code> for 10 rows.</span></li>
+    <li data-a="F"><code>df.iloc["Elif"]</code> selects the row labelled Elif.<span class="why"><code>iloc</code> uses integer positions. Use <code>df.loc["Elif"]</code> for labels.</span></li>
+    <li data-a="T">An integer column with one missing value (NaN) becomes float.<span class="why">NaN is a float, so pandas converts the whole column to float64.</span></li>
+    <li data-a="F"><code>df.drop(columns="x")</code> removes the column from <code>df</code> even if you don't assign the result.<span class="why">It returns a new DataFrame; write <code>df = df.drop(columns="x")</code>.</span></li>
+    <li data-a="T"><code>df.isnull().sum()</code> counts the missing values in every column.<span class="why">True counts as 1, so the sum of each column is its number of NaNs.</span></li>
+    <li data-a="F"><code>dropna()</code> replaces missing values with 0.<span class="why">dropna <b>removes</b> them; <code>fillna(0)</code> replaces them.</span></li>
+    <li data-a="T"><code>df.groupby("faculty")["gpa"].mean()</code> gives one value per faculty.<span class="why">Split by faculty, take the mean in each group, combine.</span></li>
+    <li data-a="F"><code>pd.read_csv()</code> can only read files that are on your own computer.<span class="why">It can also read a file from a web address (URL).</span></li>
+    <li data-a="T"><code>df.shape</code> gives (number of rows, number of columns).<span class="why">For our student file it is (24, 7).</span></li>
+    <li data-a="F"><code>df.rename(columns={"gpa": "GPA"})</code> changes the values inside the column.<span class="why">It only changes the column's name.</span></li>
+  </ol>
+  <div class="rv-stage"></div>
+</div>
+```
+
+# Part A — Series
+
+## A1. What is pandas?
+
+**pandas** is a free Python library for organising and analysing data. It covers the five basic steps of a data analysis: **load**, **prepare**, **manipulate**, **model** and **analyse**. Its name comes from *panel data*, an econometrics term for data on the same individuals over several time periods.
+
+In Colab, pandas is already installed, so you only import it (`pd` is the usual short name). On your own computer, install it once with `pip install pandas`.
+
+```{python}
+import pandas as pd
+import numpy as np
+print(pd.__version__)
+```
+
+![](images/recitation9/r9-meme-panda.png){.r8-meme fig-alt="Two-panel meme titled Learning pandas. Panel 1, a panda emoji: My friends: you're learning pandas? So cute! Panel 2, a person at a laptop: Me: import pandas as pd. Footer: pandas comes from panel data, not from the animal. (The animal is still very cute.)"}
+
+pandas has two main data structures. Higher-dimensional ones contain lower-dimensional ones:
+
+| Structure | Dimensions | Think of it as |
+|---|---|---|
+| **Series** | 1D | One labelled column |
+| **DataFrame** | 2D | A table: several Series that share the same row labels |
+
+**Panel** (3D) was removed from pandas in 2019, so we will only use Series and DataFrames.
+
+Every column has a **data type** (`dtype`):
+
+| pandas dtype | Used for | Example |
+|---|---|---|
+| `int64` | Whole numbers | 12, 2025 |
+| `float64` | Decimal numbers (and NaN) | 3.14, 2.75 |
+| `bool` | True / False | True |
+| `object` (or `str` in pandas 3) | Text, or a mix of text and numbers | "Ankara", "Room 25" |
+| `datetime64` | Dates and times | 2026-12-09 |
+| `category` | A few repeated text values | "Bus", "Walk", "Metro" |
+
+::: callout-note
+Text columns show dtype `object` in pandas 2 (the version in many Colab notebooks and in the lecture notes) and `str` in pandas 3. Both mean "text".
+:::
+
+## A2. Creating a Series
+
+A Series from a **list** gets the positions 0, 1, 2, … as its index. You can also give your own labels:
+
+```{python}
+steps = pd.Series([8200, 10450, 6300, 12100])
+print(steps)
+
+steps = pd.Series([8200, 10450, 6300, 12100], index=["Mon", "Tue", "Wed", "Thu"])
+print(steps)
+print(steps["Tue"], steps.index.tolist(), steps.values)
+```
+
+A Series from a **dictionary**: the **keys** become the index and the **values** become the data.
+
+```{python}
+library_seats = {"Main": 1200, "Science": 450, "Engineering": 600, "Architecture": 300}
+seats = pd.Series(library_seats)
+print(seats)
+print(seats["Science"], seats.sum(), seats.max())
+```
+
+If you ask for labels that are **not** in the dictionary, pandas puts **NaN** (Not a Number, a missing value) there, and the integers become floats:
+
+```{python}
+wanted = ["Main", "Medicine", "Science", "Law"]
+seats2 = pd.Series(library_seats, index=wanted)
+print(seats2)
+```
+
+```{python}
+print(seats2.isnull())     # True where the value is missing
+print(seats2.notnull())    # the opposite
+```
+
+A `None` in the dictionary also becomes NaN:
+
+```{python}
+quiz = pd.Series({"Q1": 85, "Q2": None, "Q3": 72})
+print(quiz)
+print(pd.isnull(quiz).sum(), "missing")
+```
+
+![](images/recitation9/r9-meme-nan.png){.r8-meme fig-alt="Two-panel meme titled One NaN changes everything. Panel 1, a relieved face: My column: 12, 45, 30, dtype int64. Panel 2, a dizzy face: One missing value joins: 12.0, 45.0, NaN, dtype float64. Footer: NaN is a float, so a column with missing values becomes float. After fillna() you can use .astype(int) again."}
+
+:::: {.quiz type="mc" answer="b"}
+`s = pd.Series({"x": 5, "y": 8, "z": 2})`. What is `s.index`?
+
+- `[5, 8, 2]`
+- `["x", "y", "z"]`
+- `[0, 1, 2]`
+- `["x", 5, "y", 8, "z", 2]`
+
+::: explain
+The dictionary's **keys** become the index and its **values** become the data.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+s = pd.Series({"x": 5, "y": 8, "z": 2})
+print(s.index.tolist(), s.values)
+```
+:::
+::::
+
+:::: {.quiz type="fill"}
+```python
+stock = {"pens": 40, "notebooks": 25, "erasers": 60}
+s = pd.Series(stock, index=["pens", "rulers", "erasers", "folders"])
+```
+
+`s` has []{.blank answer="4|four"} elements, of which []{.blank answer="2|two"} are NaN. Its dtype is []{.blank answer="float64|float"}, and `s["erasers"]` is []{.blank answer="60|60.0"}.
+
+::: explain
+Only the labels in `index` are used, in that order. "rulers" and "folders" are not keys of the dictionary, so they get NaN; "notebooks" is left out. Because of NaN, the dtype is float64, so 60 is shown as 60.0.
+
+**Check it in Python:**
+
+```{python}
+stock = {"pens": 40, "notebooks": 25, "erasers": 60}
+s = pd.Series(stock, index=["pens", "rulers", "erasers", "folders"])
+print(s)
+print(s.isnull().sum())
+```
+:::
+::::
+
+:::: {.quiz type="tf" answer="false"}
+`pd.Series([3, None, 7])` has dtype `int64`.
+
+::: explain
+`None` becomes NaN, and NaN is a float, so the dtype is **float64**: `[3.0, NaN, 7.0]`.
+
+**Check it in Python:**
+
+```{python}
+print(pd.Series([3, None, 7]))
+```
+:::
+::::
+
+# Part B — DataFrames
+
+## B1. Creating a DataFrame from scratch
+
+A **dictionary of lists** becomes a DataFrame: every key is a column name and every list is a column. All lists must have the same length.
+
+```{python}
+clubs = {
+    "members": [120, 45, 80, 30],
+    "founded": [1998, 2010, 2005, 2018],
+    "weekly_events": [3, 1, 2, 1],
+}
+df_clubs = pd.DataFrame(clubs)
+df_clubs
+```
+
+The index is 0–3 by default. Give the rows meaningful labels with `index=`:
+
+```{python}
+df_clubs = pd.DataFrame(clubs, index=["Music", "Chess", "Dance", "Robotics"])
+df_clubs
+```
+
+```{python}
+print(df_clubs.shape)            # (rows, columns)
+print(df_clubs.columns.tolist())
+print(df_clubs.index.tolist())
+print(df_clubs.dtypes)
+```
+
+**Selecting columns.** One column gives a **Series**; a list of columns gives a **DataFrame**:
+
+```{python}
+print(df_clubs["members"])           # or df_clubs.members
+df_clubs[["members", "founded"]]
+```
+
+**Selecting rows with `loc` and `iloc`.**
+
+| | Selects by | Example |
+|---|---|---|
+| `.loc[ ]` | **labels** (names) | `df_clubs.loc["Chess"]` |
+| `.iloc[ ]` | **integer positions** (0, 1, 2, …) | `df_clubs.iloc[1]` |
+
+```{python}
+print(df_clubs.loc["Chess"])         # the row labelled Chess
+print(df_clubs.iloc[1])              # the row at position 1: also Chess
+```
+
+Both take `[rows, columns]`:
+
+```{python}
+print(df_clubs.loc["Dance", "members"])               # one value
+print(df_clubs.iloc[0:2, 0:2])                        # positions 0–1 (2 excluded)
+print(df_clubs.loc["Chess":"Robotics", "founded"])    # with labels, the end IS included
+```
+
+![](images/recitation9/r9-meme-lociloc.png){.r8-meme fig-alt="Two-panel meme titled loc vs iloc. Panel 1, a label emoji: loc: give me the row called 'Elif', df.loc['Elif']. Panel 2, a numbers emoji: iloc: give me the row at position 4, df.iloc[4]. Footer: loc uses LABELS (names), iloc uses Integer positions. Remember: the i in iloc is for integer."}
+
+:::: {.quiz type="match"}
+Use `df_clubs` above. Match each expression with its result.
+
+- `df_clubs.loc["Robotics", "founded"]` :: 2018
+- `df_clubs.iloc[0, 0]` :: 120
+- `df_clubs.iloc[-1, 2]` :: 1
+- `df_clubs["members"].sum()` :: 275
+- `df_clubs.loc["Chess":"Dance"].shape` :: (2, 3)
+- `df_clubs.shape` :: (4, 3)
+- `df_clubs.iloc[1:3].index.tolist()` :: ['Chess', 'Dance']
+
+::: explain
+Label slices **include** the end ("Chess":"Dance" gives Chess and Dance); position slices **exclude** it (`1:3` gives positions 1 and 2: Chess and Dance too).
+
+**Check it in Python:**
+
+```{python}
+print(df_clubs.loc["Robotics", "founded"], df_clubs.iloc[0, 0], df_clubs.iloc[-1, 2])
+print(df_clubs["members"].sum(), df_clubs.loc["Chess":"Dance"].shape, df_clubs.shape)
+print(df_clubs.iloc[1:3].index.tolist())
+```
+:::
+::::
+
+:::: {.quiz type="mc" answer="c"}
+`grades = pd.DataFrame({"mt": [70, 55, 90]}, index=[10, 20, 30])`. What does `grades.loc[20, "mt"]` return?
+
+- An error, because 20 is not a position
+- 90 (the value at position 2)
+- 55 (the row whose **label** is 20)
+- 70 (the first row)
+
+::: explain
+`loc` looks for the **label** 20, which is the second row: 55. `grades.iloc[20]` would give an error, because there is no position 20. With numeric labels, `loc` and `iloc` look similar but mean different things.
+
+**Check it in Python:**
+
+```{python}
+grades = pd.DataFrame({"mt": [70, 55, 90]}, index=[10, 20, 30])
+print(grades.loc[20, "mt"], grades.iloc[1, 0])
+```
+:::
+::::
+
+:::: {.quiz type="tf" answer="true"}
+`df_clubs["members"]` returns a Series, but `df_clubs[["members"]]` returns a DataFrame.
+
+::: explain
+Single brackets with one name give one column as a **Series**. Double brackets mean "a **list** of columns", which is always a **DataFrame**, even if the list has one name.
+
+**Check it in Python:**
+
+```{python}
+print(type(df_clubs["members"]).__name__, type(df_clubs[["members"]]).__name__)
+```
+:::
+::::
+
+## B2. Statistical functions
+
+| Function | Returns | Function | Returns |
+|---|---|---|---|
+| `count()` | number of **non-missing** values | `std()` | standard deviation (divides by n − 1) |
+| `sum()` | sum | `min()`, `max()` | smallest, largest |
+| `mean()` | average | `prod()` | product |
+| `median()` | median | `cumsum()` | cumulative sum |
+| `mode()` | most frequent value(s) | `describe()` | a summary of all numeric columns |
+
+```{python}
+m = df_clubs["members"]
+print(m.count(), m.sum(), m.mean(), m.median(), m.min(), m.max())
+print(round(m.std(), 2), m.cumsum().tolist())
+df_clubs.describe()
+```
+
+::: callout-important
+## STAT 112 tip: pandas vs NumPy standard deviation
+`df["col"].std()` in pandas divides by **n − 1** (sample SD), but `np.std()` divides by **n**. Same data, different answers! `df["col"].std(ddof=0)` gives the NumPy value.
+:::
+
+:::: {.quiz type="fill"}
+`v = pd.Series([4, 7, None, 7, 2])`
+
+`v.count()` is []{.blank answer="4|four"}, `v.sum()` is []{.blank answer="20|20.0"}, `v.mean()` is []{.blank answer="5|5.0"} and `v.mode()[0]` is []{.blank answer="7|7.0"}.
+
+::: explain
+`count()` and the other statistics **skip NaN**: there are 4 values (4, 7, 7, 2), the sum is 20 and the mean is 20 / 4 = 5. The most frequent value is 7. `mode()` returns a Series, because there can be several modes; `[0]` takes the first one.
+
+**Check it in Python:**
+
+```{python}
+v = pd.Series([4, 7, None, 7, 2])
+print(v.count(), v.sum(), v.mean(), v.mode()[0])
+```
+:::
+::::
+
+:::: {.quiz type="mc" answer="d"}
+For `x = pd.Series([2, 4, 4, 4, 5, 5, 7, 9])`, which statement is right?
+
+- `x.std()` and `np.std(x.values)` both give 2.0.
+- `x.std()` gives 2.0 and `np.std(x.values)` gives 2.14.
+- Both give 2.14.
+- `x.std()` gives 2.14 (divides by n − 1) and `np.std(x.values)` gives 2.0 (divides by n).
+
+::: explain
+pandas uses the sample formula by default (`ddof=1`); NumPy uses the population formula (`ddof=0`).
+
+**Check it in Python:**
+
+```{python}
+x = pd.Series([2, 4, 4, 4, 5, 5, 7, 9])
+print(round(x.std(), 2), np.std(x.values), x.std(ddof=0))
+```
+:::
+::::
+
+# Part C — Reading and writing files
+
+## C1. Save a DataFrame with `to_csv`
+
+```{python}
+df_clubs.to_csv("clubs.csv")                 # the index is saved as the first column
+print(open("clubs.csv").read())
+df_clubs.to_csv("clubs_noindex.csv", index=False)
+print(open("clubs_noindex.csv").read())
+```
+
+## C2. Read it back with `read_csv`
+
+```{python}
+pd.read_csv("clubs.csv")                     # the old index comes back as a normal column
+```
+
+```{python}
+pd.read_csv("clubs.csv", index_col=0)        # use the first column as the index
+```
+
+![](images/recitation9/r9-meme-unnamed.png){.r8-meme fig-alt="Two-panel meme titled The ghost column. Panel 1, a floppy disk emoji: df.to_csv('students.csv') then pd.read_csv('students.csv'). Panel 2, a ghost emoji: A mysterious column appears: Unnamed: 0. Footer: to_csv also saves the index. Use to_csv(..., index=False), or read it back with index_col=0."}
+
+pandas reads and writes many formats with the same pattern:
+
+| Format | Read | Write |
+|---|---|---|
+| CSV | `pd.read_csv()` | `df.to_csv()` |
+| Excel | `pd.read_excel()` | `df.to_excel()` |
+| JSON | `pd.read_json()` | `df.to_json()` |
+| HTML tables | `pd.read_html()` | `df.to_html()` |
+| SQL database | `pd.read_sql()` | `df.to_sql()` |
+
+Useful `read_csv` options: `sep=";"` for files separated by semicolons, `index_col=0` for an index column, and a **web address** instead of a file name to read straight from the internet.
+
+## C3. Files in Colab
+
+`pd.read_csv("r9_students.csv")` works only if the file is in the notebook's working folder (`/content`). Three ways to get it there:
+
+1. Click the 📁 folder icon on the left and upload the file.
+2. Run this code, which opens a file chooser:
+   ```python
+   from google.colab import files
+   uploaded = files.upload()
+   ```
+3. Mount your Google Drive and use the full path:
+   ```python
+   from google.colab import drive
+   drive.mount("/content/drive")
+   df = pd.read_csv("/content/drive/MyDrive/STAT112/r9_students.csv")
+   ```
+
+Excel files work the same way with `read_excel`. Upload **r9_cafe_sales.xlsx** to Colab and try:
+
+```python
+cafe = pd.read_excel("r9_cafe_sales.xlsx")
+cafe.head()
+```
+```
+  month       branch  coffee   tea  cake
+0   Sep      Library     820  1200   140
+1   Sep  Engineering     950  1350    95
+2   Sep        Dorms     610  1500   180
+3   Oct      Library     880  1250   150
+4   Oct  Engineering    1010  1400   110
+```
+
+## C4. Our survey data
+
+From now on we use **r9_students.csv**: 24 students, with some missing answers.
+
+```{python}
+df = pd.read_csv("r9_students.csv")
+df.head()
+```
+
+```{python}
+df.head(3)       # the first 3 rows; df.tail() shows the last 5
+```
+
+```{python}
+print(df.shape)
+df.info()
+```
+
+`info()` shows, for every column, the number of **non-null** (non-missing) values and the dtype. With 24 rows, any column with fewer than 24 non-null values has missing data.
+
+:::: {.quiz type="fill"}
+Use the output of `df.info()` above.
+
+The data has []{.blank answer="24"} rows and []{.blank answer="7|seven"} columns. The column `gpa` has []{.blank answer="2|two"} missing values and `study_hours` has []{.blank answer="3|three"}. The column with exactly one missing value is []{.blank answer="commute"}.
+
+::: explain
+Missing values = 24 − non-null count: gpa 24 − 22 = 2, study_hours 24 − 21 = 3, commute 24 − 23 = 1.
+
+**Check it in Python:**
+
+```{python}
+print(df.shape)
+print(df.isnull().sum())
+```
+:::
+::::
+
+:::: {.quiz type="mc" answer="a"}
+A file `prices.csv` looks like this:
+
+```
+item;price
+tea;12
+coffee;35
+```
+
+Which line reads it correctly into two columns?
+
+- `pd.read_csv("prices.csv", sep=";")`
+- `pd.read_csv("prices.csv", index_col=0)`
+- `pd.read_csv("prices.csv")`
+- `pd.read_excel("prices.csv")`
+
+::: explain
+The values are separated by **semicolons**, not commas. Without `sep=";"`, pandas reads one column called `item;price`.
+
+**Check it in Python:**
+
+```{python}
+with open("prices.csv", "w") as f:
+    f.write("item;price\ntea;12\ncoffee;35\n")
+print(pd.read_csv("prices.csv").shape, pd.read_csv("prices.csv", sep=";").shape)
+pd.read_csv("prices.csv", sep=";")
+```
+:::
+::::
+
+# Part D — Missing data
+
+Real data almost always has gaps. pandas marks them as **NaN** and gives you tools to find, remove or fill them.
+
+## D1. Finding missing values
+
+```{python}
+print(df.isnull().sum())              # missing values per column
+print(df.isnull().sum().sum(), "missing values in total")
+df[df["gpa"].isnull()]                # the rows where gpa is missing
+```
+
+## D2. Removing them with `dropna`
+
+```{python}
+print(df.dropna().shape)                         # rows with ANY missing value are removed
+print(df.dropna(subset=["gpa"]).shape)           # only rows with missing gpa are removed
+print(df["study_hours"].dropna().head(3))        # on a Series: keep only non-missing values
+```
+
+`dropna()` returns a **new** DataFrame; `df` itself still has 24 rows.
+
+## D3. Filling them with `fillna`
+
+```{python}
+print(df["study_hours"].fillna(0).head(4))                    # one value for all gaps
+print(df["study_hours"].fillna(df["study_hours"].mean()).head(4).round(2))   # the column mean
+```
+
+With a **dictionary** you can choose a different fill value for each column:
+
+```{python}
+filled = df.fillna({"gpa": df["gpa"].median(), "study_hours": 0, "commute": "Unknown"})
+print(filled.isnull().sum().sum())
+filled.loc[[2, 4, 8]]
+```
+
+## D4. Getting integers back
+
+`study_hours` holds whole numbers, but because of NaN it is float. After filling the gaps, convert it back with `astype(int)`:
+
+```{python}
+hours = df["study_hours"].fillna(0).astype(int)
+print(hours.dtype, hours.head(4).tolist())
+```
+
+```{python}
+#| error: true
+df["study_hours"].astype(int)      # error: NaN cannot be converted to an integer
+```
+
+:::: {.quiz type="fill"}
+Use the survey data `df`.
+
+`df.dropna()` keeps []{.blank answer="18|eighteen"} of the 24 rows. `df.dropna(subset=["gpa"])` keeps []{.blank answer="22"} rows. After `df.dropna()`, `df.shape` is still ([]{.blank answer="24"}, 7).
+
+::: explain
+Six students have at least one missing value (2 gpa + 3 study_hours + 1 commute, all in different rows), so 24 − 6 = 18 remain. With `subset=["gpa"]` only the 2 rows with missing gpa are removed. `dropna()` does not change `df` unless you assign the result.
+
+**Check it in Python:**
+
+```{python}
+print(df.dropna().shape, df.dropna(subset=["gpa"]).shape, df.shape)
+```
+:::
+::::
+
+:::: {.quiz type="ms" answer="a,c,d"}
+Which lines leave **no** missing values in `df["study_hours"]`'s result? Select all that apply.
+
+- `df["study_hours"].fillna(0)`
+- `df["study_hours"].isnull()`
+- `df["study_hours"].dropna()`
+- `df["study_hours"].fillna(df["study_hours"].median())`
+- `df["study_hours"].astype(int)`
+
+::: explain
+- `fillna(0)` and `fillna(median)` fill every gap.
+- `dropna()` removes the gaps.
+- `isnull()` only gives True/False values: it **finds** the gaps but doesn't remove them.
+- `astype(int)` gives an **error**, because the column still contains NaN.
+
+**Check it in Python:**
+
+```{python}
+sh = df["study_hours"]
+print(sh.fillna(0).isnull().sum(), sh.dropna().isnull().sum(), sh.fillna(sh.median()).isnull().sum())
+```
+:::
+::::
+
+:::: {.quiz type="mc" answer="b"}
+You fill the missing study hours with the mean of the column. Which value goes into the gaps (1 decimal)?
+
+- 0.0
+- 11.1
+- 11.0
+- 10.2
+
+::: explain
+`mean()` skips NaN: it is the average of the 21 known values, 233 / 21 = 11.1. 11.0 is the **median**.
+
+**Check it in Python:**
+
+```{python}
+print(round(df["study_hours"].mean(), 1), df["study_hours"].median(), df["study_hours"].count())
+```
+:::
+::::
+
+# Part E — Exploring and changing a DataFrame
+
+## E1. Selecting and filtering
+
+```{python}
+print(df["gpa"].head(3))        # a column; df.gpa works too
+print(df.iloc[7])               # row at position 7: all columns of Burak
+```
+
+A **condition** in square brackets keeps the matching rows. Combine conditions with `&` (and) and `|` (or), with parentheses around each one:
+
+```{python}
+df[df["gpa"] >= 3]
+```
+
+```{python}
+df[(df["faculty"] == "Engineering") & (df["coffee"] >= 3)]
+```
+
+```{python}
+df[(df["commute"] == "Metro") | (df["year"] == 1)][["name", "year", "commute"]]
+```
+
+## E2. New columns, dropping columns, sorting
+
+Assign to a new column name to **add a column**. It can be one value for all rows or a calculation from other columns:
+
+```{python}
+df["survey"] = "Fall 2026"
+df["coffee_week"] = df["coffee"] * 7
+df["high_gpa"] = df["gpa"] >= 3
+df[["name", "coffee", "coffee_week", "high_gpa", "survey"]].head(4)
+```
+
+`drop` removes columns, but **returns a new DataFrame**. Assign it back:
+
+```{python}
+df.drop(columns="survey")          # the result is shown, but df is unchanged…
+print("survey" in df.columns)      # …True: still there!
+df = df.drop(columns=["survey", "high_gpa"])
+print(df.columns.tolist())
+```
+
+![](images/recitation9/r9-meme-drop.png){.r8-meme fig-alt="Two-panel meme titled Why is it still there? Panel 1, an angry face: df.drop(columns='temp'), then print(df): temp is still there! Panel 2, a brain emoji: df = df.drop(columns='temp'). Assign the result back. Footer: Most pandas methods return a NEW DataFrame and leave the original unchanged."}
+
+`sort_values` orders the rows (also a new DataFrame):
+
+```{python}
+df.sort_values("gpa", ascending=False).head(3)[["name", "faculty", "gpa"]]
+```
+
+## E3. Changing a column's type
+
+`year` is a number, but here it is really a **category** (1st, 2nd, 3rd, 4th year): averaging it makes little sense. `astype` changes the type:
+
+```{python}
+df["year"] = df["year"].astype("category")
+print(df.dtypes)
+```
+
+:::: {.quiz type="fill"}
+Use the survey data.
+
+[]{.blank answer="5|five"} students have a GPA of 3 or more. Among Engineering students, []{.blank answer="2|two"} drink 3 or more cups of coffee a day. The student with the highest GPA is []{.blank answer="Mert"}.
+
+::: explain
+`df[df["gpa"] >= 3]` gives Kerem, Mert, İrem, Tolga and Efe. Engineering students with coffee ≥ 3: Baran and Naz. Mert has the highest GPA (3.58); `idxmax()` gives the **label** of the largest value.
+
+**Check it in Python:**
+
+```{python}
+print(len(df[df["gpa"] >= 3]))
+print(df[(df["faculty"] == "Engineering") & (df["coffee"] >= 3)]["name"].tolist())
+print(df.loc[df["gpa"].idxmax(), "name"])
+```
+:::
+::::
+
+:::: {.quiz type="mc" answer="c"}
+A student runs:
+
+```python
+df.drop(columns="coffee_week")
+print(df.shape)
+```
+
+and `coffee_week` is still in `df`. What is the best fix?
+
+- Run the same line twice.
+- Use `df.drop("coffee_week")` without `columns=`.
+- Write `df = df.drop(columns="coffee_week")`.
+- Use `del df`.
+
+::: explain
+`drop` returns a new DataFrame and leaves `df` unchanged, so assign the result back. (`df.drop(columns="coffee_week", inplace=True)` also works.) `df.drop("coffee_week")` without `columns=` looks for a **row** with that label and gives an error.
+:::
+::::
+
+:::: {.quiz type="tf" answer="false"}
+`df[df["faculty"] == "Science" and df["year"] == 4]` selects fourth-year Science students.
+
+::: explain
+Python's `and` needs a single True/False, but each condition is a whole column: `ValueError: The truth value of a Series is ambiguous`. Use `&` and parentheses: `df[(df["faculty"] == "Science") & (df["year"] == 4)]`.
+
+**Check it in Python:**
+
+```{python}
+df[(df["faculty"] == "Science") & (df["year"] == 4)][["name", "faculty", "year"]]
+```
+:::
+::::
+
+# Part F — groupby and aggregation
+
+`groupby` **splits** the rows into groups, **applies** a function to each group and **combines** the results.
+
+![](images/recitation9/r9-meme-groupby.png){.r8-meme fig-alt="Two-panel meme titled groupby in one picture. Panel 1, scissors: Split: put the rows into groups, df.groupby('faculty'). Panel 2, an abacus: Apply and combine: one result per group, ['gpa'].mean(). Footer: groupby = split, apply, combine. Without an aggregation (mean, sum, first, ...) you only get a GroupBy object."}
+
+## F1. Groups
+
+```{python}
+g = df.groupby("faculty")
+print(g)                     # just a GroupBy object; nothing is computed yet
+g.first()                    # the first row of each group
+```
+
+```{python}
+g.get_group("Science")       # all rows of one group
+```
+
+```{python}
+df.groupby("faculty").size()                 # number of rows per group
+```
+
+Group by **more than one** column:
+
+```{python}
+df.groupby(["faculty", "commute"]).size()
+```
+
+## F2. One summary per group
+
+```{python}
+print(df.groupby("faculty")["gpa"].mean().round(2))
+print(df.groupby("commute")["coffee"].mean().round(2))
+```
+
+## F3. Aggregation: several functions at once
+
+The **same** functions on several columns:
+
+```{python}
+df[["gpa", "study_hours", "coffee"]].agg(["mean", "min", "max"]).round(2)
+```
+
+**Different** functions for different columns, with a dictionary:
+
+```{python}
+df.agg({"gpa": ["mean", "max"], "coffee": ["sum", "min"]}).round(2)
+```
+
+And both together with `groupby`:
+
+```{python}
+df.groupby("faculty").agg({"gpa": "max", "study_hours": "mean", "coffee": "sum"}).round(2)
+```
+
+:::: {.quiz type="fill"}
+Use the outputs above.
+
+The faculty with the highest average GPA is []{.blank answer="Economics"} ([]{.blank answer="2.9|2.90"}). Students who travel by []{.blank answer="Bus|bus"} drink the most coffee on average. Architecture students drink []{.blank answer="17"} cups of coffee a day in total. Each faculty has []{.blank answer="6|six"} students.
+
+::: explain
+- Average GPA: Architecture 2.64, Economics 2.90, Engineering 2.54, Science 2.84.
+- Coffee by commute: Bus 2.67, Metro 1.20, Walk 2.00.
+- Coffee sum for Architecture: 17.
+- `size()` gives 6 for every faculty.
+:::
+::::
+
+:::: {.quiz type="mc" answer="b"}
+What does `df.groupby("commute")["gpa"].max()` return?
+
+- One number: the highest GPA in the whole data
+- A Series with one value per commute type (Bus, Metro, Walk): the highest GPA in each group
+- A DataFrame with all rows sorted by commute
+- An error, because commute has a missing value
+
+::: explain
+Split by commute, take the max GPA in each group. The row with missing commute is simply left out of the groups (it is not an error).
+
+**Check it in Python:**
+
+```{python}
+print(df.groupby("commute")["gpa"].max())
+```
+:::
+::::
+
+:::: {.quiz type="order"}
+Put the steps of "average coffee per faculty, from highest to lowest" in the right order.
+
+- `df.groupby("faculty")`: split the rows by faculty
+- `["coffee"]`: choose the column to summarise
+- `.mean()`: one average per faculty
+- `.sort_values(ascending=False)`: highest first
+
+::: explain
+```{python}
+df.groupby("faculty")["coffee"].mean().sort_values(ascending=False).round(2)
+```
+:::
+::::
+
+:::: {.quiz type="classify" options="Same function on several columns|Different functions per column"}
+Classify each line.
+
+- `df[["gpa", "coffee"]].agg(["min", "max"])` :: Same function on several columns
+- `df[["gpa", "coffee"]].mean()` :: Same function on several columns
+- `df.agg({"gpa": "mean", "coffee": "sum"})` :: Different functions per column
+- `df.agg({"gpa": ["min", "max"], "study_hours": "median"})` :: Different functions per column
+
+::: explain
+A **list** of functions applies all of them to every selected column. A **dictionary** maps each column to its own function(s); where a function was not asked for a column, the result shows NaN.
+:::
+::::
+
+# Part G — Renaming columns
+
+Let's start from a messy version of the column names:
+
+```{python}
+messy = df[["name", "gpa", "study_hours", "coffee"]].head(3).copy()
+messy.columns = ["Student Name", "GPA ($)", "Study Hours", "Coffee Cups"]
+messy
+```
+
+**Method 1 — rename specific columns** with a dictionary `{old: new}`:
+
+```{python}
+m1 = messy.rename(columns={"Student Name": "name", "GPA ($)": "gpa"})
+print(m1.columns.tolist())
+```
+
+**Method 2 — rename all columns** by assigning a list (same length, same order):
+
+```{python}
+m2 = messy.copy()
+m2.columns = ["name", "gpa", "hours", "cups"]
+print(m2.columns.tolist())
+```
+
+**Method 3 — replace characters** in every column name:
+
+```{python}
+m3 = messy.copy()
+m3.columns = m3.columns.str.replace(" ($)", "", regex=False).str.replace(" ", "_").str.lower()
+print(m3.columns.tolist())
+```
+
+**Method 4 — `set_axis`** (returns a new DataFrame):
+
+```{python}
+print(messy.set_axis(["A", "B", "C", "D"], axis="columns").columns.tolist())
+```
+
+**Method 5 — prefixes and suffixes:**
+
+```{python}
+print(m2.add_prefix("s_").columns.tolist())
+print(m2.add_suffix("_2026").columns.tolist())
+```
+
+`rename(..., inplace=True)` changes the DataFrame itself instead of returning a new one.
+
+:::: {.quiz type="match"}
+Match each line with the column names it produces. Start every time from `t` with columns `["a", "b", "c"]`.
+
+- `t.rename(columns={"b": "B"})` :: ['a', 'B', 'c']
+- `t.add_prefix("x_")` :: ['x_a', 'x_b', 'x_c']
+- `t.add_suffix("1")` :: ['a1', 'b1', 'c1']
+- `t.set_axis(["p", "q", "r"], axis="columns")` :: ['p', 'q', 'r']
+- `t.columns.str.upper()` :: ['A', 'B', 'C']
+
+::: explain
+**Check it in Python:**
+
+```{python}
+t = pd.DataFrame(columns=["a", "b", "c"])
+for expr in ['t.rename(columns={"b": "B"})', 't.add_prefix("x_")', 't.add_suffix("1")', 't.set_axis(["p", "q", "r"], axis="columns")']:
+    print(f"{expr:45} -> {list(eval(expr).columns)}")
+print(list(t.columns.str.upper()))
+```
+:::
+::::
+
+:::: {.quiz type="mc" answer="d"}
+`d` has four columns. Which line gives an **error**?
+
+- `d.columns = ["w", "x", "y", "z"]`
+- `d = d.rename(columns={"w": "W"})`
+- `d.columns = d.columns.str.replace("_", " ")`
+- `d.columns = ["w", "x", "y"]`
+
+::: explain
+When you assign a list to `d.columns`, it must have exactly one name per column: `ValueError: Length mismatch`. `rename` with a name that doesn't exist does **not** give an error; it simply changes nothing.
+
+**Check it in Python:**
+
+```{python}
+d = pd.DataFrame(columns=["w", "x", "y", "z"])
+try:
+    d.columns = ["w", "x", "y"]
+except ValueError as err:
+    print("ValueError:", err)
+```
+:::
+::::
+
+# Part H — Mini project: a small exploratory analysis
+
+Start again from the original file and answer the questions step by step. Try each step before you open the solution.
+
+```{python}
+s = pd.read_csv("r9_students.csv")
+s.head()
+```
+
+**Step 1.** How many values are missing in each column? Which students have no GPA?
+
+::: {.callout-tip collapse="true"}
+## Solution
+```{python}
+print(s.isnull().sum())
+print(s.loc[s["gpa"].isnull(), "name"].tolist())
+```
+:::
+
+**Step 2.** Clean the data: remove the students without a GPA, fill the missing study hours with the **median** (and make them integers again), and fill the missing commute with `"Unknown"`. How many rows are left?
+
+::: {.callout-tip collapse="true"}
+## Solution
+```{python}
+clean = s.dropna(subset=["gpa"]).copy()
+clean["study_hours"] = clean["study_hours"].fillna(clean["study_hours"].median()).astype(int)
+clean["commute"] = clean["commute"].fillna("Unknown")
+print(clean.shape, clean.isnull().sum().sum())
+```
+:::
+
+**Step 3.** Add a column `coffee_week` (cups per week) and rename `study_hours` to `hours`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+```{python}
+clean["coffee_week"] = clean["coffee"] * 7
+clean = clean.rename(columns={"study_hours": "hours"})
+clean.head(3)
+```
+:::
+
+**Step 4.** For every faculty, find the number of students, the average GPA and the average study hours.
+
+::: {.callout-tip collapse="true"}
+## Solution
+```{python}
+summary = clean.groupby("faculty").agg({"name": "count", "gpa": "mean", "hours": "mean"}).round(2)
+summary = summary.rename(columns={"name": "students"})
+summary.sort_values("gpa", ascending=False)
+```
+:::
+
+**Step 5.** Do students who study more have higher GPAs? Compare the average GPA of students who study **more than 12 hours** a week with the others.
+
+::: {.callout-tip collapse="true"}
+## Solution
+```{python}
+clean["studies_a_lot"] = clean["hours"] > 12
+print(clean.groupby("studies_a_lot")["gpa"].mean().round(2))
+print(round(clean["hours"].corr(clean["gpa"]), 2))
+```
+Students who study more than 12 hours have an average GPA of 3.00, against 2.63 for the others, and the correlation is positive (0.51). With only 22 students, this is a hint, not proof.
+:::
+
+:::: {.quiz type="fill"}
+Use the mini-project outputs.
+
+After cleaning, []{.blank answer="22"} students remain. The missing study hours are filled with []{.blank answer="11"}. In the summary table, the faculty with the most hours of study on average is []{.blank answer="Architecture"} ([]{.blank answer="12.5|12.50"} hours).
+
+::: explain
+Two students without a GPA are removed (24 − 2 = 22). The median study time of the remaining students is 11 hours. In the summary table, Architecture has the largest average `hours` (12.5).
+:::
+::::
+
+:::: {.quiz type="open" keywords="groupby; commute; coffee; mean|average; Bus"}
+<span class="pts">Exam style</span> Write code that finds which commute group (Walk, Bus, Metro, Unknown) has the highest average **weekly** coffee in `clean`. Give the answer and one sentence of interpretation.
+
+::: explain
+```{python}
+print(clean.groupby("commute")["coffee_week"].mean().round(1).sort_values(ascending=False))
+```
+Bus riders drink the most coffee per week on average (21 cups, against 14 for Walk and 8.4 for Metro). A possible interpretation: they start earlier or wait at stops. But the groups are small, so we can't draw strong conclusions from this survey.
+:::
+::::
+
+```{python}
+#| echo: false
+os.chdir(_r9_home)
+```
+
+
+<p style="font-size:.85rem;color:#6c757d;margin-top:2rem">All data sets, examples and memes on this page were created for this recitation.</p>
