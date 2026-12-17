@@ -221,6 +221,10 @@ window.Quarto = {
     <a class="dropdown-item" href="./recitation-week9.html">
  <span class="dropdown-text">Recitation 9</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./recitation-week10.html">
+ <span class="dropdown-text">Recitation 10</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -3490,6 +3494,7 @@ div.cell.pyc-on div.sourceCode pre { cursor: text; }
 div.cell.pyc-on div.sourceCode:hover { box-shadow: 0 0 0 2px rgba(78,121,167,.25); border-radius: 6px; }
 .cell-output.pyc-live pre { border-left: 4px solid #0f7c74; padding-left: .7rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .cell-output.pyc-live.pyc-err pre { border-left-color: #d9534f; background: #fff6f6; color: #8a1c1c; }
+img.pyc-fig { display: block; max-width: 100%; height: auto; margin: .3rem 0 .6rem; border: 1px solid #e3e6ea; border-radius: 6px; }
 .cell-output.pyc-live .pyc-tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .03em; color: #0f7c74; margin-bottom: .1rem; }
 .pyc-pill { position: fixed; left: 14px; bottom: 14px; z-index: 1040; display: flex; align-items: center; gap: .5rem; max-width: calc(100vw - 120px); padding: .4rem .75rem; border-radius: 999px; font-size: .82rem; background: #fff; border: 1px solid #d5dbe5; box-shadow: 0 6px 20px rgba(20,34,63,.15); }
 .pyc-pill.loading { background: #fff8e6; border-color: #f3d38a; }
@@ -3532,7 +3537,20 @@ div.cell.pyc-on div.sourceCode:hover { box-shadow: 0 0 0 2px rgba(78,121,167,.25
     });
   }
   var HELPER = [
-    "import ast, sys, io, traceback",
+    "import ast, sys, io, traceback, os, warnings, base64",
+    "os.environ['MPLBACKEND'] = 'agg'",
+    "warnings.filterwarnings('ignore', message='.*non-interactive.*')",
+    "warnings.filterwarnings('ignore', category=FutureWarning)",
+    "def _r8_figs():",
+    "    out = []",
+    "    if 'matplotlib.pyplot' in sys.modules:",
+    "        plt = sys.modules['matplotlib.pyplot']",
+    "        for num in plt.get_fignums():",
+    "            b = io.BytesIO()",
+    "            plt.figure(num).savefig(b, format='png', dpi=90, bbox_inches='tight')",
+    "            out.append(base64.b64encode(b.getvalue()).decode())",
+    "        plt.close('all')",
+    "    return out",
     "try:",
     "    import numpy as np",
     "except ImportError:",
@@ -3552,7 +3570,7 @@ div.cell.pyc-on div.sourceCode:hover { box-shadow: 0 0 0 2px rgba(78,121,167,.25
     "        exec(compile(tree, '<cell>', 'exec'), _r8_ns)",
     "        if last is not None:",
     "            v = eval(compile(last, '<cell>', 'eval'), _r8_ns)",
-    "            if v is not None:",
+    "            if v is not None and not type(v).__module__.split('.')[0] in ('matplotlib', 'seaborn'):",
     "                print(repr(v))",
     "    except Exception as e:",
     "        ok = False",
@@ -3564,7 +3582,11 @@ div.cell.pyc-on div.sourceCode:hover { box-shadow: 0 0 0 2px rgba(78,121,167,.25
     "            print(f'{type(e).__name__}{where}: {e}')",
     "    finally:",
     "        sys.stdout, sys.stderr = old",
-    "    return [ok, buf.getvalue()]",
+    "    try:",
+    "        imgs = _r8_figs()",
+    "    except Exception:",
+    "        imgs = []",
+    "    return [ok, buf.getvalue(), imgs]",
     "def _r8_check(expr):",
     "    try:",
     "        return bool(eval(expr, _r8_ns))",
@@ -3582,8 +3604,15 @@ div.cell.pyc-on div.sourceCode:hover { box-shadow: 0 0 0 2px rgba(78,121,167,.25
     }).then(function (p) {
       py = p;
       if (!PKGS.length) return;
-      setPill("loading", "⏳ Loading NumPy…");
+      setPill("loading", "⏳ Loading " + PKGS.join(", ") + "…");
       return py.loadPackage(PKGS);
+    }).then(function () {
+      var PIP = window.R8_PIP || [];          // pure-Python packages from PyPI, e.g. ["seaborn"]
+      if (!PIP.length) return;
+      setPill("loading", "⏳ Installing " + PIP.join(", ") + "…");
+      return py.loadPackage("micropip").then(function () {
+        return py.runPythonAsync("import micropip\nawait micropip.install(" + JSON.stringify(PIP) + ")");
+      });
     }).then(function () {
       return Promise.all(DATA.map(function (url) {
         return fetch(url).then(function (r) { return r.ok ? r.text() : null; })
@@ -3605,7 +3634,7 @@ div.cell.pyc-on div.sourceCode:hover { box-shadow: 0 0 0 2px rgba(78,121,167,.25
   function run(src) {
     return boot().then(function () {
       var res = py.globals.get("_r8_run")(src), arr = res.toJs(); res.destroy();
-      return { ok: !!arr[0], text: arr[1] };
+      return { ok: !!arr[0], text: arr[1], imgs: arr[2] || [] };
     });
   }
   function check(expr) { return py ? !!py.globals.get("_r8_check")(expr) : false; }
@@ -3673,7 +3702,10 @@ div.cell.pyc-on div.sourceCode:hover { box-shadow: 0 0 0 2px rgba(78,121,167,.25
       var out = cell.querySelector(":scope > .cell-output.pyc-live");
       if (!out) { out = document.createElement("div"); out.className = "cell-output pyc-live"; out.innerHTML = '<span class="pyc-tag">LIVE OUTPUT</span><pre><code></code></pre>'; cell.appendChild(out); }
       out.classList.toggle("pyc-err", !r.ok);
-      out.querySelector("code").textContent = r.text || "(no output: use print() to see a value)";
+      out.querySelector("code").textContent = r.text || (r.imgs.length ? "" : "(no output: use print() to see a value)");
+      out.querySelector("pre").hidden = !r.text && r.imgs.length > 0;
+      Array.prototype.forEach.call(out.querySelectorAll("img.pyc-fig"), function (im) { im.remove(); });
+      r.imgs.forEach(function (b64) { var im = document.createElement("img"); im.className = "pyc-fig"; im.alt = "Plot made by the code above"; im.src = "data:image/png;base64," + b64; out.appendChild(im); });
       v.className = "pyc-verdict" + (r.ok ? "" : " err"); v.textContent = r.ok ? "" : "✗ Error: read the message below";
     }).catch(function () { v.className = "pyc-verdict err"; v.textContent = "Python is not available"; });
   }
