@@ -1,0 +1,1208 @@
+---
+title: "Recitation 10: Data Cleaning & Visualization with Python"
+subtitle: "One messy mental-health survey: clean it with pandas and NumPy, then explore it with pandas, Matplotlib and Seaborn"
+toc: true
+toc-depth: 2
+jupyter: python3
+execute:
+  freeze: auto
+  warning: false
+format:
+  html:
+    code-copy: true
+    include-after-body:
+      - _quiz.html
+      - _widgets.html
+      - _pyrun.html
+---
+
+<style>
+.pts { font-weight: 700; color: #0f7c74; }
+main :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.r8-data { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 1rem 0 1.5rem; }
+.r8-card { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #e3e3e3; border-radius: 12px; text-decoration: none; color: inherit; background: #fff; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.r8-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); border-color: var(--bs-primary); color: inherit; }
+.r8-card .ico { font-size: 1.6rem; }
+.r8-card .txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.r8-card .txt strong { font-size: .92rem; word-break: break-word; }
+.r8-card .txt small { color: #6c757d; font-size: .8rem; }
+.r8-card .dl { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--bs-primary); color: #fff; font-weight: 700; flex: none; }
+img.r8-meme { display: block; width: 100%; max-width: 560px; margin: 1.4rem auto; border-radius: 14px; box-shadow: 0 6px 22px rgba(20,34,63,.16); }
+.r8-try { border: 1px solid #d9e2f0; border-left: 5px solid #0f7c74; border-radius: 10px; padding: .7rem 1.1rem .3rem; margin: 1.2rem 0; background: #f5fbfa; }
+.r8-try > p:first-child { font-weight: 700; color: #0f7c74; margin-bottom: .3rem; }
+.cell-output-error pre, .cell-output-stderr pre { background: #fff4f4 !important; border-left: 4px solid #d9534f; }
+@media (max-width: 700px) { main table { display: block; max-width: 100%; overflow-x: auto; } }
+</style>
+
+```{=html}
+<script>
+  window.R8_PACKAGES = ["numpy", "pandas", "matplotlib"];
+  window.R8_PIP = ["seaborn"];
+  window.R8_DATA_FILES = ["files/recitation10/r10_mental_health_raw.csv", "files/recitation10/r10_mental_health_clean.csv"];
+</script>
+```
+
+```{python}
+#| echo: false
+import os, shutil, tempfile
+_r10_home = os.getcwd()
+_r10_tmp = tempfile.mkdtemp()
+for _f in ["r10_mental_health_raw.csv", "r10_mental_health_clean.csv"]:
+    shutil.copy(os.path.join("files", "recitation10", _f), _r10_tmp)
+os.chdir(_r10_tmp)
+import matplotlib
+matplotlib.rcParams["figure.dpi"] = 110
+import pandas as pd
+pd.set_option("display.width", 110)
+```
+
+::: {.callout-note}
+## About today's data
+The data set is **fictional**: we generated it for this recitation, and no real person is in it. It imitates a campus wellbeing survey with two widely used **screening questionnaires**: the **PHQ-9** for depressive symptoms (score 0–27) and the **GAD-7** for anxiety symptoms (score 0–21). A screening score is not a diagnosis; only a professional can diagnose a mental illness.
+
+If any of these topics affect you personally, talking to someone helps. METU students can contact the university's counselling service for free, and in an emergency you can call **112**.
+:::
+
+## What we do today
+
+One data set, from raw file to research answers. **100 rows, 8 columns**: a campus wellbeing survey that arrived in a messy state.
+
+| Column | Meaning | Type |
+|---|---|---|
+| Student ID | Anonymous student number | identifier |
+| gender | Female / Male / Non-binary | categorical |
+| AGE | Age in years | numerical |
+| Sleep (hrs) | Average sleep per night | numerical |
+| PHQ-9 Score | Depression screening score, 0–27 | numerical |
+| GAD-7 | Anxiety screening score, 0–21 | numerical |
+| Diagnosis | Diagnosis reported by the student | categorical |
+| In Therapy? | Currently receiving therapy (Yes/No) | categorical |
+
+**Data cleaning**
+
+- **Part A — Screening the data.** First look, the header problem, expected types and the data quality criteria.
+- **Part B — Tidying.** Renaming columns, empty rows, duplicates and the index.
+- **Part C — Missing values.** Standard, non-standard and unexpected missing values.
+- **Part D — Consistency.** One category, one spelling.
+- **Part E — Validity and outliers.** Rules for valid values, box plots and `np.where`.
+- **Part F — Dealing with missing data.** Listwise and pairwise deletion, dropping columns, imputation.
+- **Part G — New variables.** Severity levels with nested `np.where`, and saving the clean file.
+
+**Data visualization**
+
+- **Part H — Plotting with pandas.** `df.plot(kind=…)` and `scatter_matrix`.
+- **Part I — Matplotlib.** Figure, Axes and Axis; styling, labels, annotations and subplots.
+- **Part J — Seaborn.** `relplot`, `catplot`, `jointplot`, `pairplot`, `FacetGrid` and palettes.
+- **Part K — Research questions.** Six questions, each answered with the right plot.
+
+```{=html}
+<div class="r8-data">
+  <a class="r8-card" href="files/recitation10/r10_mental_health_raw.csv" download="r10_mental_health_raw.csv">
+    <span class="ico">🧾</span><span class="txt"><strong>r10_mental_health_raw.csv</strong><small>The messy survey file: start here (Parts A–G)</small></span><span class="dl">⬇</span></a>
+  <a class="r8-card" href="files/recitation10/r10_mental_health_clean.csv" download="r10_mental_health_clean.csv">
+    <span class="ico">✨</span><span class="txt"><strong>r10_mental_health_clean.csv</strong><small>The cleaned file from Part G (Parts H–K)</small></span><span class="dl">⬇</span></a>
+  <a class="r8-card" href="https://colab.research.google.com/github/statserenay/stat112-site/blob/main/files/recitation10/r10_practice.ipynb" target="_blank" rel="noopener">
+    <span class="ico">🚀</span><span class="txt"><strong>Practice notebook in Colab</strong><small>Exercises for every part</small></span><span class="dl">↗</span></a>
+</div>
+```
+
+::: {.callout-tip}
+## 🐍 Every code cell on this page is live, plots included
+Press **▶ Run** under any code to run it **in your browser**; the first run loads Python, pandas, Matplotlib and Seaborn (30–60 seconds). Click the code to edit it, then **Ctrl + Enter** (Mac **⌘ + Enter**). Both data files are already loaded for you. In Colab, add `import matplotlib.pyplot as plt` and run the cells in order; `%matplotlib inline` is not needed any more.
+:::
+
+::: quiz-scoreboard
+Progress
+:::
+
+# ⚡ Warm-up: lightning round
+
+```{=html}
+<div class="rv rv-lightning" data-time="90">
+  <div class="rv-head"><span class="rv-num">Challenge</span><span class="rv-type">Lightning round · 12 statements · 90 seconds</span></div>
+  <p>True or false? Play it now, and again at the end of the recitation.</p>
+  <ol class="rv-items" hidden>
+    <li data-a="T">pandas recognises an empty cell in a CSV file as a missing value.<span class="why">Empty cells, NA and n/a are standard missing values.</span></li>
+    <li data-a="F">pandas automatically recognises "--" as a missing value.<span class="why">"--" is non-standard: list it in <code>na_values</code>.</span></li>
+    <li data-a="T"><code>df.duplicated().sum()</code> counts the rows that repeat an earlier row.<span class="why">The first copy is not counted, only the repeats.</span></li>
+    <li data-a="F">Listwise deletion keeps as many rows as possible.<span class="why">It removes every row with any missing value; pairwise deletion keeps more.</span></li>
+    <li data-a="T">A PHQ-9 score of 34 breaks a validity rule.<span class="why">PHQ-9 scores can only be between 0 and 27.</span></li>
+    <li data-a="T"><code>np.where(cond, a, b)</code> gives a where the condition is True and b where it is False.<span class="why">Nesting np.where gives more than two categories.</span></li>
+    <li data-a="F">"Female", "female" and "F" are three different genders in the clean data.<span class="why">They are spelling variants of one category; that is a consistency problem.</span></li>
+    <li data-a="T">Median imputation is less affected by outliers than mean imputation.<span class="why">The median ignores how extreme the largest values are.</span></li>
+    <li data-a="F">In Matplotlib, Axes and Axis mean the same thing.<span class="why">Axes is the plotting area; an Axis is its x or y scale.</span></li>
+    <li data-a="T"><code>df.plot(kind="box", vert=False)</code> draws horizontal box plots.<span class="why"><code>vert=False</code> turns them sideways.</span></li>
+    <li data-a="F">A pie chart is the best way to compare the scores of 95 students.<span class="why">Pie charts suit a few parts of one whole; use a histogram for a distribution.</span></li>
+    <li data-a="T">In Seaborn, <code>hue="gender"</code> colours the points by gender.<span class="why">hue maps a variable to colour.</span></li>
+  </ol>
+  <div class="rv-stage"></div>
+</div>
+```
+
+# Part A — Screening the data
+
+## A1. First look
+
+```{python}
+import pandas as pd
+import numpy as np
+
+raw = pd.read_csv("r10_mental_health_raw.csv")
+raw.head(3)
+```
+
+The column names are wrong: the first line of the file is a **note**, not the header. pandas used it as the header and called the empty ones `Unnamed: 1`, `Unnamed: 2`, …. Skip that line with `header=1` (the header is on line 1, counting from 0):
+
+```{python}
+df = pd.read_csv("r10_mental_health_raw.csv", header=1)
+print(df.shape)
+df.head()
+```
+
+```{python}
+df.info()
+```
+
+## A2. What should the data look like?
+
+Before cleaning, write down what you **expect**. Every difference between the expectation and `info()` is a problem to investigate.
+
+| Feature | Expected type | Valid values | `info()` says |
+|---|---|---|---|
+| Student ID | int | unique numbers | float (because of a blank row) |
+| gender | category | Female, Male, Non-binary | text |
+| AGE | int | about 17–40 | **text** (something non-numeric inside) |
+| Sleep (hrs) | float | 0–16 | **text** |
+| PHQ-9 Score | int | 0–27 | **text** |
+| GAD-7 | int | 0–21 | **text** |
+| Diagnosis | category | No diagnosis, Depression, Anxiety, Both | text |
+| In Therapy? | category | Yes, No | text |
+
+Four numerical columns are read as text: there must be **non-numeric values** hidden inside them.
+
+The lecture's six **data quality** criteria, and what they mean for this survey:
+
+| Criterion | Question | Example in our file |
+|---|---|---|
+| Validity | Does the data follow our rules? | PHQ-9 = 34, but the maximum is 27 |
+| Accuracy | Is it correct? | Age 210 (probably a typing error for 21) |
+| Completeness | Is anything missing? | Blank cells, "n/a", "--", "missing" |
+| Consistency | Does the data match up? | "Female", "female", "F", "FEMALE" |
+| Uniformity | Are the same units and formats used? | Age written as "twenty-one" |
+| Uniqueness | Are there unwanted duplicates? | The same student appearing twice |
+
+:::: {.quiz type="classify" options="Validity|Completeness|Consistency|Uniqueness"}
+Classify each problem in our survey file by the data quality criterion it breaks.
+
+- Sleep = −6 hours :: Validity
+- GAD-7 = 45 :: Validity
+- "--" in the PHQ-9 column :: Completeness
+- An empty row :: Completeness
+- "Depresion" and "depression" :: Consistency
+- "Y", "yes" and "Yes" :: Consistency
+- Student 7221 appears twice :: Uniqueness
+
+::: explain
+Validity: the values break a rule (sleep can't be negative, and GAD-7 is at most 21). Completeness: information is missing. Consistency: one category is written in several ways. Uniqueness: the same record appears more than once.
+:::
+::::
+
+:::: {.quiz type="mc" answer="c"}
+Why does `pd.read_csv("r10_mental_health_raw.csv")` give column names like `Unnamed: 1`?
+
+- The file has no header at all.
+- The columns are separated by semicolons.
+- The first line is a note, so pandas uses it as the header and the real header becomes a data row.
+- pandas cannot read CSV files with spaces in the column names.
+
+::: explain
+`header=1` tells pandas that the header is on line 1 (the second line), so line 0, the note, is skipped.
+
+**Check it in Python** (press ▶ Run to try it live):
+
+```{python}
+print(pd.read_csv("r10_mental_health_raw.csv").columns[:3].tolist())
+print(pd.read_csv("r10_mental_health_raw.csv", header=1).columns[:3].tolist())
+```
+:::
+::::
+
+# Part B — Tidying
+
+## B1. Clear column names
+
+Column names with spaces, capitals and symbols (`" Student ID"`, `"In Therapy?"`) are hard to type. Rename them with a dictionary `{old: new}`:
+
+```{python}
+new_names = {" Student ID": "id", "gender": "gender", "AGE": "age", "Sleep (hrs)": "sleep_hours",
+             "PHQ-9 Score": "phq9", "GAD-7": "gad7", "Diagnosis": "diagnosis", "In Therapy?": "therapy"}
+df = df.rename(columns=new_names)
+print(df.columns.tolist())
+```
+
+## B2. Empty rows and duplicates
+
+A row where **every** value is missing carries no information:
+
+```{python}
+print("Empty rows:", df.isnull().all(axis=1).sum())
+df = df.dropna(how="all")          # how="all": drop only rows where ALL values are missing
+print(df.shape)
+```
+
+Next, **duplicates**: rows that repeat an earlier row exactly.
+
+```{python}
+print("Duplicated rows:", df.duplicated().sum())
+df[df.duplicated(keep=False)].sort_values("id")      # keep=False shows both copies
+```
+
+```{python}
+df = df.drop_duplicates()
+print(df.shape)
+```
+
+![](images/recitation10/r10-meme-dups.png){.r8-meme fig-alt="Two-panel meme titled Seeing double. Panel 1, a twins emoji: Student 7221 answered the survey twice. Panel 2, a wastebasket: df.duplicated().sum() gives 4; df = df.drop_duplicates(). Footer: Count the duplicates before you drop them, so you can report how many you removed."}
+
+## B3. A unique index
+
+The student ID is a good index if it is **unique**. It is float only because the empty row had a NaN; now it can become an integer:
+
+```{python}
+print(df["id"].is_unique)
+df["id"] = df["id"].astype(int)
+df = df.set_index("id")
+df.head(3)
+```
+
+```{python}
+df.loc[7221]          # select a student by their ID (a label), not by position
+```
+
+:::: {.quiz type="fill"}
+The raw file has 100 data rows. []{.blank answer="1|one"} row is completely empty and []{.blank answer="4|four"} rows are duplicates, so []{.blank answer="95"} students remain. After `set_index("id")`, `df.loc[7221]` selects a row by its []{.blank answer="label|index label|ID|id"}, while `df.iloc[0]` selects the first row by its []{.blank answer="position|integer position"}.
+
+::: explain
+100 − 1 − 4 = 95. `loc` uses index labels (here the student IDs); `iloc` uses positions 0, 1, 2, ….
+:::
+::::
+
+:::: {.quiz type="tf" answer="false"}
+`df.dropna(how="all")` and `df.dropna()` remove the same rows.
+
+::: explain
+`how="all"` removes only rows where **every** value is missing. `dropna()` (`how="any"`) removes rows with **at least one** missing value, which is many more rows.
+
+**Check it in Python:**
+
+```{python}
+t = pd.read_csv("r10_mental_health_raw.csv", header=1)
+print(t.dropna(how="all").shape, t.dropna().shape)
+```
+:::
+::::
+
+# Part C — Missing values
+
+## C1. Standard missing values
+
+pandas recognises **standard** missing values automatically: empty cells and codes such as `NA` and `n/a`. They become `NaN`.
+
+```{python}
+df.isnull().sum()
+```
+
+## C2. Non-standard missing values
+
+Look at the actual values in a numerical column:
+
+```{python}
+print(df["sleep_hours"].unique()[:15])
+print(df["phq9"].unique())
+```
+
+`"--"`, `"missing"` and `"na"` are also missing values, but pandas doesn't know that, so it keeps them as text. That's why these columns are not numeric. Put them in a **list** and give it to `read_csv`:
+
+```{python}
+missing_values = ["na", "--", "missing"]
+df = pd.read_csv("r10_mental_health_raw.csv", header=1, na_values=missing_values)
+
+# repeat the tidying steps from Part B
+df = df.rename(columns=new_names).dropna(how="all").drop_duplicates()
+df["id"] = df["id"].astype(int)
+df = df.set_index("id")
+df.dtypes
+```
+
+Now `sleep_hours`, `phq9` and `gad7` are numeric (float, because of NaN). `age` is still text.
+
+![](images/recitation10/r10-meme-na.png){.r8-meme fig-alt="Two-panel meme titled Five ways to say I don't know. Panel 1, a thinking face: The survey file: na, NA, n/a, --, missing. Panel 2, a broom: Me, reading it in: na_values=['na', '--', 'missing']. Footer: pandas already recognises blank cells, NA and n/a. Tell it about the others with na_values."}
+
+## C3. Unexpected missing values
+
+**Wrong type in a number column.** Someone wrote their age in words:
+
+```{python}
+print(df["age"].unique())
+```
+
+`pd.to_numeric(..., errors="coerce")` converts what it can and turns the rest into NaN:
+
+```{python}
+df["age"] = pd.to_numeric(df["age"], errors="coerce")
+print(df["age"].dtype, df["age"].isnull().sum())
+```
+
+**Numbers in a Yes/No column.** The therapy column should contain only text answers, but two cells contain numbers:
+
+```{python}
+df["therapy"].value_counts(dropna=False)
+```
+
+The lecture's approach: try to turn each value into an integer. If that **works**, the value is a number, so it can't be a valid answer and we replace it with NaN. If it fails (`ValueError`), it's text and we leave it.
+
+```{python}
+cnt = 0
+for row in df["therapy"]:
+    try:
+        int(row)
+        df.iloc[cnt, df.columns.get_loc("therapy")] = np.nan
+    except ValueError:
+        pass
+    cnt += 1
+
+df["therapy"].value_counts(dropna=False)
+```
+
+## C4. Summarising missing values
+
+```{python}
+print(df.isnull().sum())                     # per column
+print("Any missing?", df.isnull().values.any())
+print("Total missing:", df.isnull().sum().sum())
+```
+
+:::: {.quiz type="ms" answer="b,c,e"}
+Which values does pandas treat as missing **without** `na_values`? Select all that apply.
+
+- `--`
+- an empty cell
+- `NA`
+- `missing`
+- `n/a`
+- `twenty-one`
+
+::: explain
+Empty cells, `NA` and `n/a` are standard. `--` and `missing` need `na_values`. `twenty-one` is not a missing-value code at all: it is a wrong type, which `pd.to_numeric(..., errors="coerce")` turns into NaN.
+
+**Check it in Python:**
+
+```{python}
+from io import StringIO
+tiny = "x\n--\n\nNA\nmissing\nn/a\n5\n"
+print(pd.read_csv(StringIO(tiny), skip_blank_lines=False)["x"].tolist())
+```
+:::
+::::
+
+:::: {.quiz type="mc" answer="a"}
+In the loop of C3, what happens to the value `"Yes"`?
+
+- `int("Yes")` raises a `ValueError`, so the `except` branch runs and the value is kept.
+- `int("Yes")` gives 1, so the value is replaced with NaN.
+- The loop stops with an error.
+- `"Yes"` becomes `True`.
+
+::: explain
+Text that cannot become an integer raises `ValueError`, and `pass` leaves it unchanged. Only values that **can** become integers (here `"12"` and `"0"`) are replaced.
+
+**Check it in Python:**
+
+```{python}
+for v in ["Yes", "12", "0"]:
+    try:
+        int(v); print(v, "-> number: replace with NaN")
+    except ValueError:
+        print(v, "-> text: keep")
+```
+:::
+::::
+
+:::: {.quiz type="fill"}
+Use the output of C4. After detecting all kinds of missing values, there are []{.blank answer="18"} missing cells. The column with the most missing values is []{.blank answer="gad7"} with []{.blank answer="4|four"}.
+
+::: explain
+Per column: gender 2, age 3, sleep_hours 3, phq9 3, gad7 4, diagnosis 1, therapy 2, which adds up to 18.
+:::
+::::
+
+# Part D — Consistency
+
+The same category is written in many ways:
+
+```{python}
+print(df["gender"].value_counts(dropna=False))
+```
+
+Two `str` methods solve most of it: `str.strip()` removes spaces at the start and end, and `str.lower()` makes everything lowercase. Then `replace` maps every variant to one spelling:
+
+```{python}
+g = df["gender"].str.strip().str.lower()
+df["gender"] = g.replace({"f": "Female", "female": "Female",
+                          "m": "Male", "male": "Male",
+                          "non-binary": "Non-binary", "nonbinary": "Non-binary"})
+df["gender"].value_counts(dropna=False)
+```
+
+```{python}
+print(df["diagnosis"].value_counts(dropna=False))
+```
+
+```{python}
+d = df["diagnosis"].str.strip().str.lower()
+df["diagnosis"] = d.replace({"no diagnosis": "No diagnosis", "depression": "Depression",
+                             "depresion": "Depression",           # a typo
+                             "anxiety": "Anxiety", "both": "Both",
+                             "depression & anxiety": "Both"})    # same meaning as "Both"
+t = df["therapy"].str.strip().str.lower()
+df["therapy"] = t.replace({"y": "Yes", "yes": "Yes", "n": "No", "no": "No"})
+
+print(df["diagnosis"].value_counts(dropna=False))
+print(df["therapy"].value_counts(dropna=False))
+```
+
+:::: {.quiz type="match"}
+After `.str.strip().str.lower()`, what does each raw value become, and what is its final clean category?
+
+- `" Male"` :: "male" → Male
+- `"FEMALE"` :: "female" → Female
+- `"Female "` :: "female" → Female (the space is removed)
+- `"Depression & Anxiety"` :: "depression & anxiety" → Both
+- `"Depresion"` :: "depresion" → Depression (typo)
+- `"Y"` :: "y" → Yes
+
+::: explain
+`strip()` removes leading and trailing spaces and `lower()` unifies the case, so the replacement dictionary only needs lowercase keys.
+:::
+::::
+
+:::: {.quiz type="mc" answer="d"}
+Why do we run `str.strip()` **before** `replace`?
+
+- `replace` only works on numbers.
+- `strip()` sorts the values.
+- `strip()` removes the typos.
+- `"Female "` (with a space) is not equal to `"female"`, so without `strip()` it would not match any key and stay unchanged.
+
+::: explain
+Hidden spaces are a common reason why a category "refuses" to merge.
+
+**Check it in Python:**
+
+```{python}
+print("Female ".lower() == "female", "Female ".strip().lower() == "female")
+```
+:::
+::::
+
+# Part E — Validity and outliers
+
+`describe()` is the quickest way to spot impossible values:
+
+```{python}
+df[["age", "sleep_hours", "phq9", "gad7"]].describe().round(2)
+```
+
+A box plot shows them at a glance:
+
+```{python}
+df[["age", "sleep_hours", "phq9", "gad7"]].plot(kind="box", vert=False, figsize=(8, 3.5),
+                                                title="Before the validity check")
+```
+
+![](images/recitation10/r10-meme-outlier.png){.r8-meme fig-alt="Two-panel meme titled Plot before you trust the mean. Panel 1, an abacus: Mean age = 23.6. Looks fine! Panel 2, a package box: The box plot: one respondent is 210 years old. Footer: Always run describe() and draw a box plot first: impossible values hide inside averages."}
+
+Write the **rules** down, then replace every value that breaks them with NaN. `between(a, b)` is True for values from a to b; `np.where` keeps those and puts NaN elsewhere:
+
+| Variable | Valid range | Invalid values found |
+|---|---|---|
+| age | 17–40 | 9, 210 |
+| sleep_hours | 0–16 | −6, 25 |
+| phq9 | 0–27 | 34 |
+| gad7 | 0–21 | 45 |
+
+```{python}
+df["age"] = np.where(df["age"].between(17, 40), df["age"], np.nan)
+df["sleep_hours"] = np.where(df["sleep_hours"].between(0, 16), df["sleep_hours"], np.nan)
+df["phq9"] = np.where(df["phq9"].between(0, 27), df["phq9"], np.nan)
+df["gad7"] = np.where(df["gad7"].between(0, 21), df["gad7"], np.nan)
+
+df[["age", "sleep_hours", "phq9", "gad7"]].describe().round(2)
+```
+
+::: callout-important
+## Outlier or error?
+Not every unusual value is wrong. Ten hours of sleep is unusual but possible, so we keep it. A **negative** sleep time or a PHQ-9 of 34 is impossible, so it is an error. When an error has an obvious correction (210 was probably meant to be 21), you may fix it, but write the change down. Here we treat all impossible values as missing.
+:::
+
+:::: {.quiz type="fill"}
+Before the validity check, the mean age is []{.blank answer="23.6|23.60" tol="0.05"} and its standard deviation is []{.blank answer="19.8|19.82" tol="0.05"}. After replacing the two impossible ages with NaN, the mean age is []{.blank answer="21.7|21.69" tol="0.05"}.
+
+::: explain
+One value of 210 pulls the mean up by about two years and makes the SD huge. Compare the two `describe()` tables.
+
+**Check it in Python:**
+
+```{python}
+print(round(df["age"].mean(), 2), round(df["age"].std(), 2), df["age"].count())
+```
+:::
+::::
+
+:::: {.quiz type="tf" answer="true"}
+`df["phq9"].between(0, 27)` returns False for a missing value, so `np.where` leaves the NaN as NaN.
+
+::: explain
+A NaN is not between 0 and 27, so the `else` value, NaN, is used. The missing value stays missing.
+
+**Check it in Python:**
+
+```{python}
+s = pd.Series([5, 34, np.nan])
+print(s.between(0, 27).tolist(), np.where(s.between(0, 27), s, np.nan))
+```
+:::
+::::
+
+# Part F — Dealing with missing data
+
+## F1. How much is missing?
+
+```{python}
+missing = pd.DataFrame({"count": df.isnull().sum(),
+                        "percent": (df.isnull().mean() * 100).round(1)})
+missing
+```
+
+## F2. Deletion: listwise or pairwise?
+
+**Listwise deletion** (complete-case analysis) keeps only students with **no** missing value at all:
+
+```{python}
+listwise_df = df.dropna()
+print(df.shape, "→", listwise_df.shape)
+```
+
+![](images/recitation10/r10-meme-listwise.png){.r8-meme fig-alt="Two-panel meme titled Listwise deletion. Panel 1, scissors: df.dropna(), I'll just remove the incomplete rows... Panel 2, a screaming face: 95 students to 71 students; 24 missing cells cost me a quarter of my sample. Footer: Listwise deletion is simple but expensive. Pairwise analysis or imputation keeps more of your data."}
+
+**Pairwise deletion** (available-case analysis) uses, for each calculation, every student who has the values **that calculation needs**. pandas does this automatically: `mean()`, `sum()` and `corr()` skip NaN.
+
+```{python}
+pairwise_df = df.copy()
+print("PHQ-9 mean, pairwise:", round(pairwise_df["phq9"].mean(), 2), "from", pairwise_df["phq9"].count(), "students")
+print("PHQ-9 mean, listwise:", round(listwise_df["phq9"].mean(), 2), "from", listwise_df["phq9"].count(), "students")
+```
+
+## F3. Dropping columns with too many missing values
+
+If a column is mostly empty (the lecture suggests thresholds such as 20% or 80%), it may be better to drop the **column** instead of rows:
+
+```{python}
+missing_percentage = df.isnull().mean()
+cols_to_drop = missing_percentage[missing_percentage > 0.2].index.tolist()
+print(f"Columns with > 20% missing values: {cols_to_drop}")
+```
+
+No column reaches 20%, so we keep all of them.
+
+## F4. Imputation
+
+**Imputation** replaces missing values with substitutes. We use the **median** for the numerical columns (robust to outliers), the **mode** for gender, and a **constant** `"Unknown"` for diagnosis and therapy, because guessing a diagnosis would be wrong.
+
+```{python}
+for col in ["age", "sleep_hours", "phq9", "gad7"]:
+    df[col] = df[col].fillna(df[col].median())
+
+df["gender"] = df["gender"].fillna(df["gender"].mode()[0])
+df = df.fillna({"diagnosis": "Unknown", "therapy": "Unknown"})
+
+df[["age", "phq9", "gad7"]] = df[["age", "phq9", "gad7"]].astype(int)   # whole numbers again
+print("Any missing?", df.isnull().values.any())
+df.dtypes
+```
+
+::: callout-warning
+## Imputation changes your data
+Every imputed value is a guess. Imputing many values with the median makes the distribution look narrower than it really is. In a real study, report how many values you imputed and how.
+:::
+
+:::: {.quiz type="fill"}
+Use the outputs of Part F. Listwise deletion keeps []{.blank answer="71"} of the 95 students, so []{.blank answer="24"} students ([]{.blank answer="25|25.3|25%" tol="0.5"}%) are lost. The pairwise mean of PHQ-9 uses []{.blank answer="91"} students.
+
+::: explain
+24 / 95 ≈ 25%: a quarter of the sample is lost, although only about 3.6% of all cells are missing. The missing cells are spread over different students, so each one removes a whole row.
+:::
+::::
+
+:::: {.quiz type="classify" options="Listwise deletion|Pairwise deletion|Imputation"}
+Classify each line.
+
+- `df.dropna()` :: Listwise deletion
+- `df["phq9"].mean()` on data with NaN :: Pairwise deletion
+- `df[["sleep_hours", "phq9"]].corr()` on data with NaN :: Pairwise deletion
+- `df["gad7"].fillna(df["gad7"].median())` :: Imputation
+- `df.fillna({"therapy": "Unknown"})` :: Imputation
+
+::: explain
+Listwise deletion removes whole rows first. Pairwise analysis lets each calculation skip only the values it needs. Imputation fills the gaps (constant, mean, median or mode).
+:::
+::::
+
+:::: {.quiz type="mc" answer="b"}
+Why is the **median** a better choice than the mean for imputing `sleep_hours` before the validity check?
+
+- The median is always larger than the mean.
+- Impossible values such as 25 and −6 pull the mean, but hardly change the median.
+- The mean cannot be computed when there are missing values.
+- The median makes the column integer.
+
+::: explain
+The median depends only on the middle of the sorted values, so extreme values hardly move it. (We still removed the impossible values first, which is the better order.)
+:::
+::::
+
+# Part G — New variables
+
+The PHQ-9 manual groups scores into severity levels: **Minimal** 0–4, **Mild** 5–9, **Moderate** 10–14, **Moderately severe** 15–19 and **Severe** 20–27. Nested `np.where` turns the score into these categories:
+
+```{python}
+df["depression_level"] = np.where(df["phq9"] >= 20, "Severe",
+                         np.where(df["phq9"] >= 15, "Moderately severe",
+                         np.where(df["phq9"] >= 10, "Moderate",
+                         np.where(df["phq9"] >= 5, "Mild", "Minimal"))))
+
+df["at_risk"] = np.where(df["phq9"] >= 10, "Yes", "No")      # 10+ is the usual screening cut-off
+
+df["sleep_group"] = np.where(df["sleep_hours"] < 6, "Less than 6 h",
+                    np.where(df["sleep_hours"] < 7, "6-7 h", "7 h or more"))
+
+df[["phq9", "depression_level", "at_risk", "sleep_hours", "sleep_group"]].head()
+```
+
+```{python}
+print(df["depression_level"].value_counts())
+print(df["at_risk"].value_counts())
+```
+
+Save the clean data with a new name, and **keep the raw file unchanged** (the lecture's key principle: always keep a backup of the original):
+
+```{python}
+df.to_csv("r10_mental_health_clean.csv")
+print(df.shape)
+```
+
+
+
+:::: {.quiz type="order"}
+Put the cleaning steps we used in a sensible order.
+
+- Read the file correctly (header, `na_values`)
+- Rename the columns
+- Remove empty rows and duplicates
+- Fix types and inconsistent categories
+- Apply validity rules (impossible values → NaN)
+- Summarise and handle missing values
+- Create new variables and save the clean file
+
+::: explain
+Validity checks come **before** imputation: otherwise an impossible value such as 210 would influence the median or mean that fills the gaps.
+:::
+::::
+
+# Part H — Plotting with pandas
+
+From here on we use the clean file.
+
+```{python}
+import matplotlib.pyplot as plt
+
+mh = pd.read_csv("r10_mental_health_clean.csv", index_col="id")
+mh.head(3)
+```
+
+pandas has a `.plot()` method on every DataFrame and Series. Choose the chart with `kind=`: `line` (default), `bar`, `barh`, `hist`, `box`, `kde`, `area`, `pie` or `scatter`.
+
+**Histogram:** the distribution of one numerical variable.
+
+```{python}
+mh["phq9"].plot(kind="hist", bins=14, figsize=(7, 3.5), title="PHQ-9 scores", edgecolor="white")
+```
+
+**Two histograms on top of each other**, made transparent with `alpha`:
+
+```{python}
+mh[["phq9", "gad7"]].plot(kind="hist", bins=14, alpha=0.5, figsize=(7, 3.5),
+                          title="Depression and anxiety scores")
+```
+
+**Bar charts** of counts: `value_counts()` first, then `plot`.
+
+```{python}
+mh["diagnosis"].value_counts().plot(kind="bar", figsize=(6, 3.5), rot=0,
+                                    title="Reported diagnosis", ylabel="Students")
+```
+
+```{python}
+mh["sleep_group"].value_counts().plot(kind="barh", figsize=(6, 2.8), title="Sleep groups")
+```
+
+**Stacked bars** from a cross-table:
+
+```{python}
+pd.crosstab(mh["gender"], mh["at_risk"]).plot(kind="bar", stacked=True, figsize=(6, 3.5), rot=0,
+                                              title="At risk of depression (PHQ-9 ≥ 10) by gender")
+```
+
+**Box plots and a scatter plot:**
+
+```{python}
+mh[["phq9", "gad7"]].plot(kind="box", vert=False, figsize=(7, 2.6))
+```
+
+```{python}
+mh.plot(kind="scatter", x="sleep_hours", y="phq9", figsize=(6, 4), color="tab:red", alpha=0.6,
+        title="Sleep and depression score")
+```
+
+**Pie chart** with percentages (`autopct`) and no legend:
+
+```{python}
+mh["therapy"].value_counts().plot.pie(autopct="%1.1f%%", legend=False, figsize=(4, 4), ylabel="")
+```
+
+**Several plots at once.** `subplots=True` draws each column in its own panel, and `scatter_matrix` draws every pair of numerical variables:
+
+```{python}
+mh[["phq9", "gad7"]].plot(kind="hist", bins=12, subplots=True, figsize=(7, 4), alpha=0.7)
+```
+
+```{python}
+from pandas.plotting import scatter_matrix
+scatter_matrix(mh[["sleep_hours", "phq9", "gad7", "age"]], alpha=0.5, figsize=(7, 7), diagonal="hist")
+```
+
+:::: {.quiz type="match"}
+Match each question with the best pandas plot.
+
+- How are the PHQ-9 scores distributed? :: `kind="hist"`
+- How many students report each diagnosis? :: `kind="bar"` on `value_counts()`
+- Is sleep related to the PHQ-9 score? :: `kind="scatter"`
+- Where are the median and the outliers of GAD-7? :: `kind="box"`
+- Which share of all students is in therapy? :: `kind="pie"`
+- How does at-risk status split within each gender? :: `kind="bar", stacked=True` on a crosstab
+
+::: explain
+One numerical variable: histogram or box plot. Counts of categories: bar chart. Two numerical variables: scatter plot. Parts of one whole: pie chart. Two categorical variables: stacked bar chart of a cross-table.
+:::
+::::
+
+:::: {.quiz type="mc" answer="c"}
+What does `alpha=0.5` do in the overlapping histograms?
+
+- It sets the number of bins to 5.
+- It sorts the bars.
+- It makes the bars half transparent, so you can see both histograms where they overlap.
+- It sets the bar width to 0.5.
+
+::: explain
+`alpha` is transparency: 0 is invisible and 1 is solid.
+:::
+::::
+
+# Part I — Matplotlib
+
+## I1. Figure, Axes and Axis
+
+- **Figure** (`fig`): the whole picture, which can hold several plots.
+- **Axes** (`ax`): one plotting area inside the figure, where the data is drawn.
+- **Axis**: the x or y scale of an Axes, with its ticks and labels.
+
+![](images/recitation10/r10-meme-axes.png){.r8-meme fig-alt="Two-panel meme titled Axes or Axis? Panel 1, a framed picture: Axes: the whole plotting area, fig, ax = plt.subplots(). Panel 2, a ruler: Axis: just the x or the y scale, ax.set_xlabel('Sleep (hours)'). Footer: One Figure can hold several Axes, and every Axes has an x-axis and a y-axis."}
+
+There are two styles. The **object-oriented (OO) style** creates the Figure and Axes explicitly and calls their methods:
+
+```{python}
+fig, ax = plt.subplots(figsize=(6, 3.5))
+ax.scatter(mh["sleep_hours"], mh["phq9"], color="tab:blue", alpha=0.6, label="students")
+ax.set_xlabel("Sleep (hours per night)")
+ax.set_ylabel("PHQ-9 score")
+ax.set_title("OO style")
+ax.legend()
+plt.show()
+```
+
+The **pyplot style** lets `plt` keep track of the current Axes:
+
+```{python}
+plt.figure(figsize=(6, 3.5))
+plt.scatter(mh["sleep_hours"], mh["phq9"], color="tab:blue", alpha=0.6)
+plt.xlabel("Sleep (hours per night)")
+plt.ylabel("PHQ-9 score")
+plt.title("pyplot style")
+plt.show()
+```
+
+## I2. Styling: colours, markers, line styles
+
+Average PHQ-9 and GAD-7 scores for each sleep group, as lines with markers:
+
+```{python}
+order = ["Less than 6 h", "6-7 h", "7 h or more"]
+means = mh.groupby("sleep_group")[["phq9", "gad7"]].mean().loc[order]
+
+fig, ax = plt.subplots(figsize=(6, 3.5))
+ax.plot(order, means["phq9"], color="tab:red", linewidth=2.5, linestyle="-", marker="o", markersize=8, label="PHQ-9")
+ax.plot(order, means["gad7"], color="tab:purple", linewidth=2, linestyle="--", marker="s", markersize=7, label="GAD-7")
+ax.set_ylabel("Mean score")
+ax.set_title("Less sleep, higher scores")
+ax.legend(loc="upper left", bbox_to_anchor=(1, 1))     # legend outside the plot
+plt.show()
+```
+
+## I3. Histograms with bins, range and annotations
+
+```{python}
+fig, ax = plt.subplots(figsize=(7, 3.5))
+ax.hist(mh["phq9"], bins=range(0, 29, 2), color="darkgrey", edgecolor="white")
+ax.axvline(10, color="tab:red", linestyle="--")
+ax.annotate("screening cut-off (10)", xy=(10, 12), xytext=(15, 15),
+            arrowprops=dict(facecolor="black", shrink=0.05), fontsize=10)
+ax.set_xlabel("PHQ-9 score", fontsize=12)
+ax.set_ylabel("Students")
+ax.set_title("Distribution of depression scores")
+plt.show()
+```
+
+`range=(a, b)` keeps only the values from a to b:
+
+```{python}
+plt.hist(mh["phq9"], bins=8, range=(10, 27), color="tab:red", edgecolor="white")
+plt.title("Only the students at risk (PHQ-9 from 10 to 27)")
+plt.show()
+```
+
+## I4. Several plots in one figure
+
+`plt.subplots(nrows, ncols)` creates a grid; `sharey=True` gives the panels the same y-axis, and `tight_layout()` adds space between them:
+
+```{python}
+fig, (ax1, ax2) = plt.subplots(nrows=1, ncols=2, sharey=True, figsize=(8, 3.5))
+counts = mh["gender"].value_counts()
+ax1.bar(counts.index, counts.values, color="tab:blue")
+ax1.set_title("Gender")
+dx = mh["diagnosis"].value_counts()
+ax2.bar(dx.index, dx.values, color="tab:green")
+ax2.set_title("Diagnosis")
+ax2.tick_params(axis="x", rotation=30)
+ax1.set_ylabel("Students")
+fig.tight_layout(pad=2)
+plt.show()
+```
+
+```{python}
+fig, axs = plt.subplots(2, 2, figsize=(8, 6))
+cols = ["age", "sleep_hours", "phq9", "gad7"]
+for ax, col in zip(axs.flat, cols):           # axs.flat goes through the 2×2 grid
+    ax.hist(mh[col], bins=12, color="tab:cyan", edgecolor="white")
+    ax.set_title(col)
+fig.tight_layout()
+plt.show()
+```
+
+To change the size of **every** figure, set it once with `plt.rcParams["figure.figsize"] = (8, 5)`.
+
+:::: {.quiz type="fill"}
+`fig, axs = plt.subplots(2, 3)` creates []{.blank answer="1|one"} Figure and []{.blank answer="6|six"} Axes. The Axes in the second row and third column is `axs[`[]{.blank answer="1"}`, `[]{.blank answer="2"}`]`.
+
+::: explain
+Rows and columns are counted from 0, so the second row is 1 and the third column is 2.
+
+**Check it in Python:**
+
+```{python}
+fig, axs = plt.subplots(2, 3, figsize=(6, 3))
+axs[1, 2].set_title("axs[1, 2]")
+for ax in axs.flat:
+    ax.set_xticks([]); ax.set_yticks([])
+print(axs.shape)
+fig.tight_layout()
+plt.show()
+```
+:::
+::::
+
+:::: {.quiz type="match"}
+Match each piece of code with what it changes.
+
+- `ax.set_xlabel("Sleep (hours)")` :: the text under the x-axis
+- `ax.set_title("…")` :: the text above the plot
+- `marker="o"` :: the symbol at each data point
+- `linestyle="--"` :: a dashed line
+- `ax.legend(loc="upper left", bbox_to_anchor=(1, 1))` :: the legend, placed outside on the right
+- `ax.annotate("…", xy=…, xytext=…)` :: a text label with an arrow to a point
+
+::: explain
+These are the "labelling" and "styling" tools from the lecture. `bbox_to_anchor=(1, 1)` puts the legend's upper-left corner at the plot's upper-right corner.
+:::
+::::
+
+# Part J — Seaborn
+
+Seaborn is built on Matplotlib. One function call makes a complete plot from a DataFrame, with labels and a legend.
+
+```{python}
+import seaborn as sns
+sns.set_theme(style="whitegrid", palette="colorblind")
+```
+
+## J1. Relationships: `relplot`
+
+`hue` (colour), `style` (marker shape), `size` and `col` (separate panels) add more variables to one scatter plot:
+
+```{python}
+sns.relplot(data=mh, x="sleep_hours", y="phq9", hue="at_risk", style="at_risk", height=3.5, aspect=1.4)
+```
+
+```{python}
+sns.relplot(data=mh, x="phq9", y="gad7", hue="sleep_hours", col="therapy",
+            col_order=["Yes", "No"], palette="crest", height=3.2)
+```
+
+A **numerical** `hue` (sleep hours) gives a continuous colour scale.
+
+## J2. Categories: `catplot`
+
+`catplot(kind=…)` shows a numerical variable across categories, with more or less detail:
+
+```{python}
+sns.catplot(data=mh, kind="swarm", x="gender", y="gad7", hue="therapy", height=3.5, aspect=1.5)
+```
+
+```{python}
+sns.catplot(data=mh, kind="strip", x="gender", y="gad7", hue="therapy", height=3.5, aspect=1.5)
+```
+
+**Strip** spreads the points randomly (jitter); **swarm** arranges them so they don't overlap.
+
+```{python}
+sns.catplot(data=mh[mh["gender"] != "Non-binary"], kind="violin", x="sleep_group", y="phq9",
+            hue="gender", split=True, order=["Less than 6 h", "6-7 h", "7 h or more"], height=3.5, aspect=1.6)
+```
+
+```{python}
+sns.catplot(data=mh[mh["gender"] != "Non-binary"], kind="bar", x="sleep_group", y="phq9", hue="gender",
+            order=["Less than 6 h", "6-7 h", "7 h or more"], height=3.5, aspect=1.6)
+```
+
+The bar plot shows the **mean** and its **confidence interval** (the black lines). We leave out the 3 non-binary students in the violin and bar plots: one or two people per group give no reliable mean or shape.
+
+## J3. `jointplot` and `pairplot`
+
+```{python}
+sns.jointplot(data=mh, x="phq9", y="gad7", hue="at_risk", height=5)
+```
+
+```{python}
+sns.pairplot(data=mh[["sleep_hours", "phq9", "gad7", "at_risk"]], hue="at_risk", height=2.2)
+```
+
+## J4. Small multiples with `FacetGrid`
+
+`FacetGrid` makes the same plot for each group; `map` draws it:
+
+```{python}
+g = sns.FacetGrid(mh, col="sleep_group", col_order=["Less than 6 h", "6-7 h", "7 h or more"], height=3)
+g.map(plt.hist, "phq9", bins=10, color="tab:red", edgecolor="white")
+```
+
+```{python}
+g = sns.FacetGrid(mh, row="at_risk", col="therapy", col_order=["Yes", "No"], margin_titles=True, height=2.6)
+g.map(sns.scatterplot, "sleep_hours", "gad7", color=".3")
+```
+
+## J5. Styles and palettes
+
+```{python}
+sns.set_style("ticks")
+ax = sns.boxplot(data=mh, x="depression_level", y="sleep_hours", palette="flare", hue="depression_level",
+                 order=["Minimal", "Mild", "Moderate", "Moderately severe", "Severe"], legend=False)
+ax.tick_params(axis="x", rotation=20)
+sns.despine(offset=10, trim=True)
+plt.show()
+sns.set_theme(style="whitegrid", palette="colorblind")
+```
+
+| Palette type | Use it for | Examples |
+|---|---|---|
+| Qualitative | Categories without order | `colorblind`, `Set2`, `tab10` |
+| Sequential | Ordered values, low → high | `rocket`, `mako`, `flare`, `crest`, `Blues` |
+| Diverging | Values above and below a midpoint | `vlag`, `icefire`, `coolwarm` |
+
+:::: {.quiz type="match"}
+Match each Seaborn function with what it shows.
+
+- `sns.relplot(x=…, y=…, hue=…)` :: a scatter plot with a third variable as colour
+- `sns.catplot(kind="violin", split=True)` :: two half-violins per category
+- `sns.catplot(kind="bar")` :: the mean of each group with a confidence interval
+- `sns.jointplot` :: one relationship plus the distribution of each variable on the margins
+- `sns.pairplot` :: every pair of variables in a grid
+- `sns.FacetGrid(…).map(…)` :: the same plot repeated for each group
+
+::: explain
+`relplot` and `catplot` are the two "figure-level" workhorses; `jointplot` focuses on one pair, `pairplot` on all pairs, and `FacetGrid` builds small multiples.
+:::
+::::
+
+:::: {.quiz type="mc" answer="b"}
+Which palette suits a heat map of PHQ-9 scores from 0 to 27?
+
+- `colorblind` (qualitative)
+- `rocket` (sequential)
+- `vlag` (diverging)
+- Any palette, it doesn't matter
+
+::: explain
+The scores go from low to high with no meaningful midpoint, so a **sequential** palette fits. Qualitative palettes are for unordered categories; diverging palettes need a centre (for example change from 0).
+:::
+::::
+
+# Part K — Research questions
+
+Now we answer questions with the clean data. For each one: choose the right plot, read it, and write an answer in plain words.
+
+## RQ1. How are depression severity levels distributed among the students?
+
+```{python}
+levels = ["Minimal", "Mild", "Moderate", "Moderately severe", "Severe"]
+ax = sns.countplot(data=mh, x="depression_level", order=levels, color="tab:red")
+ax.bar_label(ax.containers[0])
+ax.set(xlabel="Depression level (PHQ-9)", ylabel="Students", title="RQ1: Depression severity")
+ax.tick_params(axis="x", rotation=15)
+plt.show()
+print((mh["at_risk"] == "Yes").mean().round(3))
+```
+
+::: {.callout-tip collapse="true"}
+## Answer
+**Mild** is the most common level (41 students). 40 of the 95 students (42%) score **10 or more** (moderate or higher), the usual cut-off for further assessment. Only one student is in the severe range. A bar chart fits because the levels are ordered categories; the order follows severity, not frequency.
+:::
+
+## RQ2. Is sleep related to depression scores?
+
+```{python}
+ax = sns.regplot(data=mh, x="sleep_hours", y="phq9", scatter_kws={"alpha": 0.6}, line_kws={"color": "tab:red"})
+ax.set(xlabel="Sleep (hours per night)", ylabel="PHQ-9 score", title="RQ2: Sleep and depression score")
+plt.show()
+print("r =", round(mh["sleep_hours"].corr(mh["phq9"]), 2))
+print(mh.groupby("sleep_group")["phq9"].mean().round(2))
+```
+
+::: {.callout-tip collapse="true"}
+## Answer
+Yes, there is a **moderate negative** relationship (r = −0.55): students who sleep less tend to have higher depression scores. Students who sleep less than 6 hours have a mean PHQ-9 of 12.8 (above the cut-off), against 7.6 for those who sleep 7 hours or more. This is a **correlation in survey data**: it doesn't tell us whether poor sleep causes depressive symptoms, the other way round, or both.
+:::
+
+## RQ3. Do depression and anxiety scores go together?
+
+```{python}
+sns.jointplot(data=mh, x="phq9", y="gad7", kind="reg", height=5, color="tab:purple")
+plt.show()
+print("r =", round(mh["phq9"].corr(mh["gad7"]), 2))
+```
+
+::: {.callout-tip collapse="true"}
+## Answer
+Strongly: r = 0.75. Students with higher depression scores usually also have higher anxiety scores, and the margins show that both distributions are skewed to the right (most students score low, a few very high). This matches the "Both" diagnosis group: depression and anxiety often occur together.
+:::
+
+## RQ4. Do anxiety scores differ by gender?
+
+```{python}
+ax = sns.boxplot(data=mh, x="gender", y="gad7", hue="gender", order=["Female", "Male", "Non-binary"], legend=False)
+sns.stripplot(data=mh, x="gender", y="gad7", order=["Female", "Male", "Non-binary"], color=".25", size=3, ax=ax)
+ax.set(xlabel="", ylabel="GAD-7 score", title="RQ4: Anxiety by gender")
+plt.show()
+print(mh.groupby("gender")["gad7"].agg(["count", "mean", "median"]).round(2))
+```
+
+::: {.callout-tip collapse="true"}
+## Answer
+Female students have somewhat higher anxiety scores (mean 7.8, median 8) than male students (mean 6.5, median 6), but the boxes overlap a lot, so the difference is small. There are only **3** non-binary students: far too few to say anything about this group. Adding the points (strip plot) on top of the box plot makes the small group size visible.
+:::
+
+## RQ5. Are the students who are at risk receiving therapy?
+
+```{python}
+share = pd.crosstab(mh["depression_level"], mh["therapy"], normalize="index").loc[levels] * 100
+ax = share[["Yes", "No", "Unknown"]].plot(kind="barh", stacked=True, figsize=(7, 3.5),
+                                         color=["tab:green", "lightgrey", "white"], edgecolor="grey")
+ax.set(xlabel="% of students in the level", ylabel="", title="RQ5: In therapy, by depression level")
+ax.legend(title="In therapy", loc="upper left", bbox_to_anchor=(1, 1))
+plt.show()
+print(pd.crosstab(mh["at_risk"], mh["therapy"], margins=True))
+```
+
+::: {.callout-tip collapse="true"}
+## Answer
+The share in therapy grows with severity (7% of the minimal group, about half of the moderately severe group), but **most at-risk students are not in therapy**: only 15 of the 40 students with PHQ-9 ≥ 10 (38%) receive therapy, and 24 don't. This is often called a **treatment gap**. A 100% stacked bar chart fits because we compare **proportions** across groups of different sizes.
+:::
+
+## RQ6. Does the link between sleep and depression look the same for female and male students?
+
+```{python}
+two = mh[mh["gender"].isin(["Female", "Male"])]
+sns.lmplot(data=two, x="sleep_hours", y="phq9", col="gender", hue="gender", height=3.5, aspect=1.1)
+plt.show()
+for g, part in two.groupby("gender"):
+    print(g, len(part), "students, r =", round(part["sleep_hours"].corr(part["phq9"]), 2))
+```
+
+::: {.callout-tip collapse="true"}
+## Answer
+Yes. Both panels show a negative slope of similar strength (r = −0.59 for female and −0.52 for male students): less sleep goes with higher depression scores in both groups. Small multiples (one panel per group with the same axes) make this comparison easy. Non-binary students are left out, because 3 people are too few for a trend line.
+:::
+
+:::: {.quiz type="open" keywords="scatter|regplot|relplot; gad7; sleep; corr; negative"}
+<span class="pts">Your turn</span> Write a research question about **anxiety and sleep**, make a suitable plot, compute one number that supports your answer and write a two-sentence answer.
+
+::: explain
+```{python}
+ax = sns.regplot(data=mh, x="sleep_hours", y="gad7", scatter_kws={"alpha": 0.6})
+ax.set(xlabel="Sleep (hours)", ylabel="GAD-7 score", title="Is sleep related to anxiety?")
+plt.show()
+print("r =", round(mh["sleep_hours"].corr(mh["gad7"]), 2))
+```
+**RQ:** Is sleep related to anxiety scores? **Answer:** Yes: there is a moderate negative correlation (r = −0.51), so students who sleep less tend to report more anxiety symptoms. As in RQ2, this survey cannot tell us which one causes the other.
+:::
+::::
+
+:::: {.quiz type="mc" answer="d"}
+A classmate answers RQ5 with a pie chart of the `therapy` column. What is the main problem?
+
+- Pie charts cannot show percentages.
+- Pie charts need numerical data.
+- The colours would be wrong.
+- One pie shows only the overall split; it cannot show how the therapy share changes **across depression levels**.
+
+::: explain
+RQ5 compares proportions **between groups**. A 100% stacked bar chart (or one bar of "% in therapy" per level) shows that directly.
+:::
+::::
+
+```{python}
+#| echo: false
+os.chdir(_r10_home)
+```
+
+
+<p style="font-size:.85rem;color:#6c757d;margin-top:2rem">All data, examples and memes on this page were created for this recitation. The data is fictional.</p>

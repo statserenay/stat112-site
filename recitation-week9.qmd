@@ -1067,7 +1067,7 @@ Two students without a GPA are removed (24 − 2 = 22). The median study time of
 ::::
 
 :::: {.quiz type="open" keywords="groupby; commute; coffee; mean|average; Bus"}
-<span class="pts">Exam style</span> Write code that finds which commute group (Walk, Bus, Metro, Unknown) has the highest average **weekly** coffee in `clean`. Give the answer and one sentence of interpretation.
+Write code that finds which commute group (Walk, Bus, Metro, Unknown) has the highest average **weekly** coffee in `clean`. Give the answer and one sentence of interpretation.
 
 ::: explain
 ```{python}

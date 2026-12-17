@@ -40,6 +40,8 @@ website:
             href: recitation8-practice.qmd
           - text: "Recitation 9"
             href: recitation-week9.qmd
+          - text: "Recitation 10"
+            href: recitation-week10.qmd
       - text: "Homeworks"
         menu:
            - text: "Homework 1"
