@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5b247b588b09ded1e4bd8e120fb03c6c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d1aa059f83d0f7e47b8e1363e0d78d26.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -379,7 +379,6 @@ img.r8-meme { display: block; width: 100%; max-width: 560px; margin: 1.4rem auto
 </div>
 <div class="callout-body-container callout-body">
 <p>The data set is <strong>fictional</strong>: we generated it for this recitation, and no real person is in it. It imitates a campus wellbeing survey with two widely used <strong>screening questionnaires</strong>: the <strong>PHQ-9</strong> for depressive symptoms (score 0–27) and the <strong>GAD-7</strong> for anxiety symptoms (score 0–21). A screening score is not a diagnosis; only a professional can diagnose a mental illness.</p>
-<p>If any of these topics affect you personally, talking to someone helps. METU students can contact the university’s counselling service for free, and in an emergency you can call <strong>112</strong>.</p>
 </div>
 </div>
 <section id="what-we-do-today" class="level2">
@@ -504,7 +503,7 @@ img.r8-meme { display: block; width: 100%; max-width: 560px; margin: 1.4rem auto
 <h1>Part A — Screening the data</h1>
 <section id="a1.-first-look" class="level2">
 <h2 class="anchored" data-anchor-id="a1.-first-look">A1. First look</h2>
-<div id="9e25a1d1" class="cell" data-execution_count="2">
+<div id="ddce1b37" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -567,7 +566,7 @@ img.r8-meme { display: block; width: 100%; max-width: 560px; margin: 1.4rem auto
 </div>
 </div>
 <p>The column names are wrong: the first line of the file is a <strong>note</strong>, not the header. pandas used it as the header and called the empty ones <code>Unnamed: 1</code>, <code>Unnamed: 2</code>, …. Skip that line with <code>header=1</code> (the header is on line 1, counting from 0):</p>
-<div id="1b7f3d99" class="cell" data-execution_count="3">
+<div id="0c8dcb69" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"r10_mental_health_raw.csv"</span>, header<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -652,7 +651,7 @@ img.r8-meme { display: block; width: 100%; max-width: 560px; margin: 1.4rem auto
 </div>
 </div>
 </div>
-<div id="56e427f1" class="cell" data-execution_count="4">
+<div id="e660604b" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>df.info()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;class 'pandas.DataFrame'&gt;
@@ -816,7 +815,7 @@ memory usage: 6.4 KB</code></pre>
 <div class="explain">
 <p><code>header=1</code> tells pandas that the header is on line 1 (the second line), so line 0, the note, is skipped.</p>
 <p><strong>Check it in Python</strong> (press ▶ Run to try it live):</p>
-<div id="da6d8d67" class="cell" data-execution_count="5">
+<div id="09bfcced" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.read_csv(<span class="st">"r10_mental_health_raw.csv"</span>).columns[:<span class="dv">3</span>].tolist())</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.read_csv(<span class="st">"r10_mental_health_raw.csv"</span>, header<span class="op">=</span><span class="dv">1</span>).columns[:<span class="dv">3</span>].tolist())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -833,7 +832,7 @@ memory usage: 6.4 KB</code></pre>
 <section id="b1.-clear-column-names" class="level2">
 <h2 class="anchored" data-anchor-id="b1.-clear-column-names">B1. Clear column names</h2>
 <p>Column names with spaces, capitals and symbols (<code>" Student ID"</code>, <code>"In Therapy?"</code>) are hard to type. Rename them with a dictionary <code>{old: new}</code>:</p>
-<div id="59b3f116" class="cell" data-execution_count="6">
+<div id="33133596" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>new_names <span class="op">=</span> {<span class="st">" Student ID"</span>: <span class="st">"id"</span>, <span class="st">"gender"</span>: <span class="st">"gender"</span>, <span class="st">"AGE"</span>: <span class="st">"age"</span>, <span class="st">"Sleep (hrs)"</span>: <span class="st">"sleep_hours"</span>,</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>             <span class="st">"PHQ-9 Score"</span>: <span class="st">"phq9"</span>, <span class="st">"GAD-7"</span>: <span class="st">"gad7"</span>, <span class="st">"Diagnosis"</span>: <span class="st">"diagnosis"</span>, <span class="st">"In Therapy?"</span>: <span class="st">"therapy"</span>}</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.rename(columns<span class="op">=</span>new_names)</span>
@@ -846,7 +845,7 @@ memory usage: 6.4 KB</code></pre>
 <section id="b2.-empty-rows-and-duplicates" class="level2">
 <h2 class="anchored" data-anchor-id="b2.-empty-rows-and-duplicates">B2. Empty rows and duplicates</h2>
 <p>A row where <strong>every</strong> value is missing carries no information:</p>
-<div id="b2fecab9" class="cell" data-execution_count="7">
+<div id="e9e63cee" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Empty rows:"</span>, df.isnull().<span class="bu">all</span>(axis<span class="op">=</span><span class="dv">1</span>).<span class="bu">sum</span>())</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.dropna(how<span class="op">=</span><span class="st">"all"</span>)          <span class="co"># how="all": drop only rows where ALL values are missing</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -856,7 +855,7 @@ memory usage: 6.4 KB</code></pre>
 </div>
 </div>
 <p>Next, <strong>duplicates</strong>: rows that repeat an earlier row exactly.</p>
-<div id="c497dd6d" class="cell" data-execution_count="8">
+<div id="3109795c" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Duplicated rows:"</span>, df.duplicated().<span class="bu">sum</span>())</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>df[df.duplicated(keep<span class="op">=</span><span class="va">False</span>)].sort_values(<span class="st">"id"</span>)      <span class="co"># keep=False shows both copies</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -973,7 +972,7 @@ memory usage: 6.4 KB</code></pre>
 </div>
 </div>
 </div>
-<div id="d5c2064d" class="cell" data-execution_count="9">
+<div id="92532f93" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.drop_duplicates()</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -985,7 +984,7 @@ memory usage: 6.4 KB</code></pre>
 <section id="b3.-a-unique-index" class="level2">
 <h2 class="anchored" data-anchor-id="b3.-a-unique-index">B3. A unique index</h2>
 <p>The student ID is a good index if it is <strong>unique</strong>. It is float only because the empty row had a NaN; now it can become an integer:</p>
-<div id="95bc3e9f" class="cell" data-execution_count="10">
+<div id="88ea6c40" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"id"</span>].is_unique)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"id"</span>] <span class="op">=</span> df[<span class="st">"id"</span>].astype(<span class="bu">int</span>)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.set_index(<span class="st">"id"</span>)</span>
@@ -1055,7 +1054,7 @@ memory usage: 6.4 KB</code></pre>
 </div>
 </div>
 </div>
-<div id="fe0c7ea5" class="cell" data-execution_count="11">
+<div id="3751c284" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>df.loc[<span class="dv">7221</span>]          <span class="co"># select a student by their ID (a label), not by position</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
 <pre><code>gender               Male
@@ -1079,7 +1078,7 @@ Name: 7221, dtype: str</code></pre>
 <div class="explain">
 <p><code>how="all"</code> removes only rows where <strong>every</strong> value is missing. <code>dropna()</code> (<code>how="any"</code>) removes rows with <strong>at least one</strong> missing value, which is many more rows.</p>
 <p><strong>Check it in Python:</strong></p>
-<div id="a103444f" class="cell" data-execution_count="12">
+<div id="a385209d" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> pd.read_csv(<span class="st">"r10_mental_health_raw.csv"</span>, header<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t.dropna(how<span class="op">=</span><span class="st">"all"</span>).shape, t.dropna().shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1095,7 +1094,7 @@ Name: 7221, dtype: str</code></pre>
 <section id="c1.-standard-missing-values" class="level2">
 <h2 class="anchored" data-anchor-id="c1.-standard-missing-values">C1. Standard missing values</h2>
 <p>pandas recognises <strong>standard</strong> missing values automatically: empty cells and codes such as <code>NA</code> and <code>n/a</code>. They become <code>NaN</code>.</p>
-<div id="1f57e4cf" class="cell" data-execution_count="13">
+<div id="ca9d50e6" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>df.isnull().<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="13">
 <pre><code>gender         2
@@ -1112,7 +1111,7 @@ dtype: int64</code></pre>
 <section id="c2.-non-standard-missing-values" class="level2">
 <h2 class="anchored" data-anchor-id="c2.-non-standard-missing-values">C2. Non-standard missing values</h2>
 <p>Look at the actual values in a numerical column:</p>
-<div id="3e697d8e" class="cell" data-execution_count="14">
+<div id="89823b72" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"sleep_hours"</span>].unique()[:<span class="dv">15</span>])</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"phq9"</span>].unique())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1127,7 +1126,7 @@ Length: 23, dtype: str</code></pre>
 </div>
 </div>
 <p><code>"--"</code>, <code>"missing"</code> and <code>"na"</code> are also missing values, but pandas doesn’t know that, so it keeps them as text. That’s why these columns are not numeric. Put them in a <strong>list</strong> and give it to <code>read_csv</code>:</p>
-<div id="6bcd2e2e" class="cell" data-execution_count="15">
+<div id="2b15836d" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>missing_values <span class="op">=</span> [<span class="st">"na"</span>, <span class="st">"--"</span>, <span class="st">"missing"</span>]</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"r10_mental_health_raw.csv"</span>, header<span class="op">=</span><span class="dv">1</span>, na_values<span class="op">=</span>missing_values)</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1153,7 +1152,7 @@ dtype: object</code></pre>
 <section id="c3.-unexpected-missing-values" class="level2">
 <h2 class="anchored" data-anchor-id="c3.-unexpected-missing-values">C3. Unexpected missing values</h2>
 <p><strong>Wrong type in a number column.</strong> Someone wrote their age in words:</p>
-<div id="0a5b0bbc" class="cell" data-execution_count="16">
+<div id="80575a5f" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"age"</span>].unique())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;StringArray&gt;
@@ -1162,7 +1161,7 @@ Length: 15, dtype: str</code></pre>
 </div>
 </div>
 <p><code>pd.to_numeric(..., errors="coerce")</code> converts what it can and turns the rest into NaN:</p>
-<div id="601a0727" class="cell" data-execution_count="17">
+<div id="22c5cc49" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"age"</span>] <span class="op">=</span> pd.to_numeric(df[<span class="st">"age"</span>], errors<span class="op">=</span><span class="st">"coerce"</span>)</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"age"</span>].dtype, df[<span class="st">"age"</span>].isnull().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1170,7 +1169,7 @@ Length: 15, dtype: str</code></pre>
 </div>
 </div>
 <p><strong>Numbers in a Yes/No column.</strong> The therapy column should contain only text answers, but two cells contain numbers:</p>
-<div id="c8a12565" class="cell" data-execution_count="18">
+<div id="9f469494" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"therapy"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
 <pre><code>therapy
@@ -1185,7 +1184,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>The lecture’s approach: try to turn each value into an integer. If that <strong>works</strong>, the value is a number, so it can’t be a valid answer and we replace it with NaN. If it fails (<code>ValueError</code>), it’s text and we leave it.</p>
-<div id="1d1cfc71" class="cell" data-execution_count="19">
+<div id="ffaeda6b" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>cnt <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> row <span class="kw">in</span> df[<span class="st">"therapy"</span>]:</span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
@@ -1210,7 +1209,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="c4.-summarising-missing-values" class="level2">
 <h2 class="anchored" data-anchor-id="c4.-summarising-missing-values">C4. Summarising missing values</h2>
-<div id="19fe16e8" class="cell" data-execution_count="20">
+<div id="cfb5f066" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.isnull().<span class="bu">sum</span>())                     <span class="co"># per column</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Any missing?"</span>, df.isnull().values.<span class="bu">any</span>())</span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Total missing:"</span>, df.isnull().<span class="bu">sum</span>().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1240,7 +1239,7 @@ Total missing: 18</code></pre>
 <div class="explain">
 <p>Empty cells, <code>NA</code> and <code>n/a</code> are standard. <code>--</code> and <code>missing</code> need <code>na_values</code>. <code>twenty-one</code> is not a missing-value code at all: it is a wrong type, which <code>pd.to_numeric(..., errors="coerce")</code> turns into NaN.</p>
 <p><strong>Check it in Python:</strong></p>
-<div id="4bd11bfe" class="cell" data-execution_count="21">
+<div id="1249a8ed" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> io <span class="im">import</span> StringIO</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>tiny <span class="op">=</span> <span class="st">"x</span><span class="ch">\n</span><span class="st">--</span><span class="ch">\n\n</span><span class="st">NA</span><span class="ch">\n</span><span class="st">missing</span><span class="ch">\n</span><span class="st">n/a</span><span class="ch">\n</span><span class="st">5</span><span class="ch">\n</span><span class="st">"</span></span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.read_csv(StringIO(tiny), skip_blank_lines<span class="op">=</span><span class="va">False</span>)[<span class="st">"x"</span>].tolist())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1261,7 +1260,7 @@ Total missing: 18</code></pre>
 <div class="explain">
 <p>Text that cannot become an integer raises <code>ValueError</code>, and <code>pass</code> leaves it unchanged. Only values that <strong>can</strong> become integers (here <code>"12"</code> and <code>"0"</code>) are replaced.</p>
 <p><strong>Check it in Python:</strong></p>
-<div id="00719916" class="cell" data-execution_count="22">
+<div id="7c08ac11" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> v <span class="kw">in</span> [<span class="st">"Yes"</span>, <span class="st">"12"</span>, <span class="st">"0"</span>]:</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">int</span>(v)<span class="op">;</span> <span class="bu">print</span>(v, <span class="st">"-&gt; number: replace with NaN"</span>)</span>
@@ -1286,7 +1285,7 @@ Total missing: 18</code></pre>
 <section id="part-d-consistency" class="level1">
 <h1>Part D — Consistency</h1>
 <p>The same category is written in many ways:</p>
-<div id="3e7e2bf0" class="cell" data-execution_count="23">
+<div id="1890b73b" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"gender"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>gender
@@ -1305,7 +1304,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Two <code>str</code> methods solve most of it: <code>str.strip()</code> removes spaces at the start and end, and <code>str.lower()</code> makes everything lowercase. Then <code>replace</code> maps every variant to one spelling:</p>
-<div id="1d983884" class="cell" data-execution_count="24">
+<div id="cab34857" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> df[<span class="st">"gender"</span>].<span class="bu">str</span>.strip().<span class="bu">str</span>.lower()</span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"gender"</span>] <span class="op">=</span> g.replace({<span class="st">"f"</span>: <span class="st">"Female"</span>, <span class="st">"female"</span>: <span class="st">"Female"</span>,</span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"m"</span>: <span class="st">"Male"</span>, <span class="st">"male"</span>: <span class="st">"Male"</span>,</span>
@@ -1320,7 +1319,7 @@ NaN            2
 Name: count, dtype: int64</code></pre>
 </div>
 </div>
-<div id="e9e69b70" class="cell" data-execution_count="25">
+<div id="1921e1dc" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"diagnosis"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>diagnosis
@@ -1341,7 +1340,7 @@ NaN                      1
 Name: count, dtype: int64</code></pre>
 </div>
 </div>
-<div id="aa4bca9a" class="cell" data-execution_count="26">
+<div id="f8ed2b36" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> df[<span class="st">"diagnosis"</span>].<span class="bu">str</span>.strip().<span class="bu">str</span>.lower()</span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"diagnosis"</span>] <span class="op">=</span> d.replace({<span class="st">"no diagnosis"</span>: <span class="st">"No diagnosis"</span>, <span class="st">"depression"</span>: <span class="st">"Depression"</span>,</span>
 <span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>                             <span class="st">"depresion"</span>: <span class="st">"Depression"</span>,           <span class="co"># a typo</span></span>
@@ -1392,7 +1391,7 @@ Name: count, dtype: int64</code></pre>
 <div class="explain">
 <p>Hidden spaces are a common reason why a category “refuses” to merge.</p>
 <p><strong>Check it in Python:</strong></p>
-<div id="ccf421de" class="cell" data-execution_count="27">
+<div id="d1022c6f" class="cell" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Female "</span>.lower() <span class="op">==</span> <span class="st">"female"</span>, <span class="st">"Female "</span>.strip().lower() <span class="op">==</span> <span class="st">"female"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>False True</code></pre>
@@ -1404,7 +1403,7 @@ Name: count, dtype: int64</code></pre>
 <section id="part-e-validity-and-outliers" class="level1">
 <h1>Part E — Validity and outliers</h1>
 <p><code>describe()</code> is the quickest way to spot impossible values:</p>
-<div id="e7888f91" class="cell" data-execution_count="28">
+<div id="b9873676" class="cell" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"age"</span>, <span class="st">"sleep_hours"</span>, <span class="st">"phq9"</span>, <span class="st">"gad7"</span>]].describe().<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="28">
 <div>
@@ -1482,7 +1481,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>A box plot shows them at a glance:</p>
-<div id="28a0f67b" class="cell" data-execution_count="29">
+<div id="85683b46" class="cell" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"age"</span>, <span class="st">"sleep_hours"</span>, <span class="st">"phq9"</span>, <span class="st">"gad7"</span>]].plot(kind<span class="op">=</span><span class="st">"box"</span>, vert<span class="op">=</span><span class="va">False</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">3.5</span>),</span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>                                                title<span class="op">=</span><span class="st">"Before the validity check"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -1526,7 +1525,7 @@ Name: count, dtype: int64</code></pre>
 </tr>
 </tbody>
 </table>
-<div id="ebaaef5f" class="cell" data-execution_count="30">
+<div id="905d0cc3" class="cell" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"age"</span>] <span class="op">=</span> np.where(df[<span class="st">"age"</span>].between(<span class="dv">17</span>, <span class="dv">40</span>), df[<span class="st">"age"</span>], np.nan)</span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"sleep_hours"</span>] <span class="op">=</span> np.where(df[<span class="st">"sleep_hours"</span>].between(<span class="dv">0</span>, <span class="dv">16</span>), df[<span class="st">"sleep_hours"</span>], np.nan)</span>
 <span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"phq9"</span>] <span class="op">=</span> np.where(df[<span class="st">"phq9"</span>].between(<span class="dv">0</span>, <span class="dv">27</span>), df[<span class="st">"phq9"</span>], np.nan)</span>
@@ -1626,7 +1625,7 @@ Name: count, dtype: int64</code></pre>
 <div class="explain">
 <p>One value of 210 pulls the mean up by about two years and makes the SD huge. Compare the two <code>describe()</code> tables.</p>
 <p><strong>Check it in Python:</strong></p>
-<div id="455483ae" class="cell" data-execution_count="31">
+<div id="388ee29b" class="cell" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(df[<span class="st">"age"</span>].mean(), <span class="dv">2</span>), <span class="bu">round</span>(df[<span class="st">"age"</span>].std(), <span class="dv">2</span>), df[<span class="st">"age"</span>].count())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>21.69 2.24 90</code></pre>
@@ -1639,7 +1638,7 @@ Name: count, dtype: int64</code></pre>
 <div class="explain">
 <p>A NaN is not between 0 and 27, so the <code>else</code> value, NaN, is used. The missing value stays missing.</p>
 <p><strong>Check it in Python:</strong></p>
-<div id="0d7a1b75" class="cell" data-execution_count="32">
+<div id="7c567468" class="cell" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> pd.Series([<span class="dv">5</span>, <span class="dv">34</span>, np.nan])</span>
 <span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s.between(<span class="dv">0</span>, <span class="dv">27</span>).tolist(), np.where(s.between(<span class="dv">0</span>, <span class="dv">27</span>), s, np.nan))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1653,7 +1652,7 @@ Name: count, dtype: int64</code></pre>
 <h1>Part F — Dealing with missing data</h1>
 <section id="f1.-how-much-is-missing" class="level2">
 <h2 class="anchored" data-anchor-id="f1.-how-much-is-missing">F1. How much is missing?</h2>
-<div id="5059e846" class="cell" data-execution_count="33">
+<div id="65346cc4" class="cell" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>missing <span class="op">=</span> pd.DataFrame({<span class="st">"count"</span>: df.isnull().<span class="bu">sum</span>(),</span>
 <span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"percent"</span>: (df.isnull().mean() <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">1</span>)})</span>
 <span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>missing</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1713,7 +1712,7 @@ Name: count, dtype: int64</code></pre>
 <section id="f2.-deletion-listwise-or-pairwise" class="level2">
 <h2 class="anchored" data-anchor-id="f2.-deletion-listwise-or-pairwise">F2. Deletion: listwise or pairwise?</h2>
 <p><strong>Listwise deletion</strong> (complete-case analysis) keeps only students with <strong>no</strong> missing value at all:</p>
-<div id="f284195c" class="cell" data-execution_count="34">
+<div id="8349a6f8" class="cell" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>listwise_df <span class="op">=</span> df.dropna()</span>
 <span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape, <span class="st">"→"</span>, listwise_df.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1722,7 +1721,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p><img src="images/recitation10/r10-meme-listwise.png" class="r8-meme img-fluid" alt="Two-panel meme titled Listwise deletion. Panel 1, scissors: df.dropna(), I'll just remove the incomplete rows... Panel 2, a screaming face: 95 students to 71 students; 24 missing cells cost me a quarter of my sample. Footer: Listwise deletion is simple but expensive. Pairwise analysis or imputation keeps more of your data."></p>
 <p><strong>Pairwise deletion</strong> (available-case analysis) uses, for each calculation, every student who has the values <strong>that calculation needs</strong>. pandas does this automatically: <code>mean()</code>, <code>sum()</code> and <code>corr()</code> skip NaN.</p>
-<div id="688af554" class="cell" data-execution_count="35">
+<div id="b1b3378c" class="cell" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>pairwise_df <span class="op">=</span> df.copy()</span>
 <span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"PHQ-9 mean, pairwise:"</span>, <span class="bu">round</span>(pairwise_df[<span class="st">"phq9"</span>].mean(), <span class="dv">2</span>), <span class="st">"from"</span>, pairwise_df[<span class="st">"phq9"</span>].count(), <span class="st">"students"</span>)</span>
 <span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"PHQ-9 mean, listwise:"</span>, <span class="bu">round</span>(listwise_df[<span class="st">"phq9"</span>].mean(), <span class="dv">2</span>), <span class="st">"from"</span>, listwise_df[<span class="st">"phq9"</span>].count(), <span class="st">"students"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1735,7 +1734,7 @@ PHQ-9 mean, listwise: 8.89 from 71 students</code></pre>
 <section id="f3.-dropping-columns-with-too-many-missing-values" class="level2">
 <h2 class="anchored" data-anchor-id="f3.-dropping-columns-with-too-many-missing-values">F3. Dropping columns with too many missing values</h2>
 <p>If a column is mostly empty (the lecture suggests thresholds such as 20% or 80%), it may be better to drop the <strong>column</strong> instead of rows:</p>
-<div id="53c3cce5" class="cell" data-execution_count="36">
+<div id="959b7908" class="cell" data-execution_count="36">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>missing_percentage <span class="op">=</span> df.isnull().mean()</span>
 <span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>cols_to_drop <span class="op">=</span> missing_percentage[missing_percentage <span class="op">&gt;</span> <span class="fl">0.2</span>].index.tolist()</span>
 <span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Columns with &gt; 20% missing values: </span><span class="sc">{</span>cols_to_drop<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1748,7 +1747,7 @@ PHQ-9 mean, listwise: 8.89 from 71 students</code></pre>
 <section id="f4.-imputation" class="level2">
 <h2 class="anchored" data-anchor-id="f4.-imputation">F4. Imputation</h2>
 <p><strong>Imputation</strong> replaces missing values with substitutes. We use the <strong>median</strong> for the numerical columns (robust to outliers), the <strong>mode</strong> for gender, and a <strong>constant</strong> <code>"Unknown"</code> for diagnosis and therapy, because guessing a diagnosis would be wrong.</p>
-<div id="4f789ab5" class="cell" data-execution_count="37">
+<div id="bb43a493" class="cell" data-execution_count="37">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col <span class="kw">in</span> [<span class="st">"age"</span>, <span class="st">"sleep_hours"</span>, <span class="st">"phq9"</span>, <span class="st">"gad7"</span>]:</span>
 <span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>    df[col] <span class="op">=</span> df[col].fillna(df[col].median())</span>
 <span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1821,7 +1820,7 @@ dtype: object</code></pre>
 <section id="part-g-new-variables" class="level1">
 <h1>Part G — New variables</h1>
 <p>The PHQ-9 manual groups scores into severity levels: <strong>Minimal</strong> 0–4, <strong>Mild</strong> 5–9, <strong>Moderate</strong> 10–14, <strong>Moderately severe</strong> 15–19 and <strong>Severe</strong> 20–27. Nested <code>np.where</code> turns the score into these categories:</p>
-<div id="a648b566" class="cell" data-execution_count="38">
+<div id="f4fcb622" class="cell" data-execution_count="38">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"depression_level"</span>] <span class="op">=</span> np.where(df[<span class="st">"phq9"</span>] <span class="op">&gt;=</span> <span class="dv">20</span>, <span class="st">"Severe"</span>,</span>
 <span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>                         np.where(df[<span class="st">"phq9"</span>] <span class="op">&gt;=</span> <span class="dv">15</span>, <span class="st">"Moderately severe"</span>,</span>
 <span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a>                         np.where(df[<span class="st">"phq9"</span>] <span class="op">&gt;=</span> <span class="dv">10</span>, <span class="st">"Moderate"</span>,</span>
@@ -1901,7 +1900,7 @@ dtype: object</code></pre>
 </div>
 </div>
 </div>
-<div id="423b795c" class="cell" data-execution_count="39">
+<div id="a348574c" class="cell" data-execution_count="39">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"depression_level"</span>].value_counts())</span>
 <span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"at_risk"</span>].value_counts())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1919,7 +1918,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Save the clean data with a new name, and <strong>keep the raw file unchanged</strong> (the lecture’s key principle: always keep a backup of the original):</p>
-<div id="35203b12" class="cell" data-execution_count="40">
+<div id="8906f323" class="cell" data-execution_count="40">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>df.to_csv(<span class="st">"r10_mental_health_clean.csv"</span>)</span>
 <span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1945,7 +1944,7 @@ Name: count, dtype: int64</code></pre>
 <section id="part-h-plotting-with-pandas" class="level1">
 <h1>Part H — Plotting with pandas</h1>
 <p>From here on we use the clean file.</p>
-<div id="07dc542b" class="cell" data-execution_count="41">
+<div id="2fe61ad0" class="cell" data-execution_count="41">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>mh <span class="op">=</span> pd.read_csv(<span class="st">"r10_mental_health_clean.csv"</span>, index_col<span class="op">=</span><span class="st">"id"</span>)</span>
@@ -2029,7 +2028,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p>pandas has a <code>.plot()</code> method on every DataFrame and Series. Choose the chart with <code>kind=</code>: <code>line</code> (default), <code>bar</code>, <code>barh</code>, <code>hist</code>, <code>box</code>, <code>kde</code>, <code>area</code>, <code>pie</code> or <code>scatter</code>.</p>
 <p><strong>Histogram:</strong> the distribution of one numerical variable.</p>
-<div id="246b0f1c" class="cell" data-execution_count="42">
+<div id="df6591d3" class="cell" data-execution_count="42">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>mh[<span class="st">"phq9"</span>].plot(kind<span class="op">=</span><span class="st">"hist"</span>, bins<span class="op">=</span><span class="dv">14</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>), title<span class="op">=</span><span class="st">"PHQ-9 scores"</span>, edgecolor<span class="op">=</span><span class="st">"white"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -2040,7 +2039,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p><strong>Two histograms on top of each other</strong>, made transparent with <code>alpha</code>:</p>
-<div id="a7e9b6e0" class="cell" data-execution_count="43">
+<div id="a79eba25" class="cell" data-execution_count="43">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>mh[[<span class="st">"phq9"</span>, <span class="st">"gad7"</span>]].plot(kind<span class="op">=</span><span class="st">"hist"</span>, bins<span class="op">=</span><span class="dv">14</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>),</span>
 <span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>                          title<span class="op">=</span><span class="st">"Depression and anxiety scores"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -2052,7 +2051,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p><strong>Bar charts</strong> of counts: <code>value_counts()</code> first, then <code>plot</code>.</p>
-<div id="3fed5639" class="cell" data-execution_count="44">
+<div id="acba039b" class="cell" data-execution_count="44">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>mh[<span class="st">"diagnosis"</span>].value_counts().plot(kind<span class="op">=</span><span class="st">"bar"</span>, figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), rot<span class="op">=</span><span class="dv">0</span>,</span>
 <span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>                                    title<span class="op">=</span><span class="st">"Reported diagnosis"</span>, ylabel<span class="op">=</span><span class="st">"Students"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -2063,7 +2062,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="4b3b6a33" class="cell" data-execution_count="45">
+<div id="5ccff57f" class="cell" data-execution_count="45">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>mh[<span class="st">"sleep_group"</span>].value_counts().plot(kind<span class="op">=</span><span class="st">"barh"</span>, figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">2.8</span>), title<span class="op">=</span><span class="st">"Sleep groups"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -2074,7 +2073,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p><strong>Stacked bars</strong> from a cross-table:</p>
-<div id="9fa084fd" class="cell" data-execution_count="46">
+<div id="9ea9de1b" class="cell" data-execution_count="46">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>pd.crosstab(mh[<span class="st">"gender"</span>], mh[<span class="st">"at_risk"</span>]).plot(kind<span class="op">=</span><span class="st">"bar"</span>, stacked<span class="op">=</span><span class="va">True</span>, figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), rot<span class="op">=</span><span class="dv">0</span>,</span>
 <span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>                                              title<span class="op">=</span><span class="st">"At risk of depression (PHQ-9 ≥ 10) by gender"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -2086,7 +2085,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p><strong>Box plots and a scatter plot:</strong></p>
-<div id="ca16acf7" class="cell" data-execution_count="47">
+<div id="d94f6050" class="cell" data-execution_count="47">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>mh[[<span class="st">"phq9"</span>, <span class="st">"gad7"</span>]].plot(kind<span class="op">=</span><span class="st">"box"</span>, vert<span class="op">=</span><span class="va">False</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">2.6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -2096,7 +2095,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="1b1e2af7" class="cell" data-execution_count="48">
+<div id="b7169c3d" class="cell" data-execution_count="48">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>mh.plot(kind<span class="op">=</span><span class="st">"scatter"</span>, x<span class="op">=</span><span class="st">"sleep_hours"</span>, y<span class="op">=</span><span class="st">"phq9"</span>, figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>), color<span class="op">=</span><span class="st">"tab:red"</span>, alpha<span class="op">=</span><span class="fl">0.6</span>,</span>
 <span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>        title<span class="op">=</span><span class="st">"Sleep and depression score"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -2108,7 +2107,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p><strong>Pie chart</strong> with percentages (<code>autopct</code>) and no legend:</p>
-<div id="0a2c451f" class="cell" data-execution_count="49">
+<div id="1f41f1ab" class="cell" data-execution_count="49">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a>mh[<span class="st">"therapy"</span>].value_counts().plot.pie(autopct<span class="op">=</span><span class="st">"</span><span class="sc">%1.1f%%</span><span class="st">"</span>, legend<span class="op">=</span><span class="va">False</span>, figsize<span class="op">=</span>(<span class="dv">4</span>, <span class="dv">4</span>), ylabel<span class="op">=</span><span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -2119,7 +2118,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p><strong>Several plots at once.</strong> <code>subplots=True</code> draws each column in its own panel, and <code>scatter_matrix</code> draws every pair of numerical variables:</p>
-<div id="713df2da" class="cell" data-execution_count="50">
+<div id="9472dc6a" class="cell" data-execution_count="50">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>mh[[<span class="st">"phq9"</span>, <span class="st">"gad7"</span>]].plot(kind<span class="op">=</span><span class="st">"hist"</span>, bins<span class="op">=</span><span class="dv">12</span>, subplots<span class="op">=</span><span class="va">True</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>), alpha<span class="op">=</span><span class="fl">0.7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="50">
 <pre><code>array([&lt;Axes: ylabel='Frequency'&gt;, &lt;Axes: ylabel='Frequency'&gt;],
@@ -2133,7 +2132,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="9f65c7b7" class="cell" data-execution_count="51">
+<div id="98697b1f" class="cell" data-execution_count="51">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pandas.plotting <span class="im">import</span> scatter_matrix</span>
 <span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a>scatter_matrix(mh[[<span class="st">"sleep_hours"</span>, <span class="st">"phq9"</span>, <span class="st">"gad7"</span>, <span class="st">"age"</span>]], alpha<span class="op">=</span><span class="fl">0.5</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">7</span>), diagonal<span class="op">=</span><span class="st">"hist"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="51">
@@ -2200,7 +2199,7 @@ Name: count, dtype: int64</code></pre>
 </ul>
 <p><img src="images/recitation10/r10-meme-axes.png" class="r8-meme img-fluid" alt="Two-panel meme titled Axes or Axis? Panel 1, a framed picture: Axes: the whole plotting area, fig, ax = plt.subplots(). Panel 2, a ruler: Axis: just the x or the y scale, ax.set_xlabel('Sleep (hours)'). Footer: One Figure can hold several Axes, and every Axes has an x-axis and a y-axis."></p>
 <p>There are two styles. The <strong>object-oriented (OO) style</strong> creates the Figure and Axes explicitly and calls their methods:</p>
-<div id="b1d24c7e" class="cell" data-execution_count="52">
+<div id="b78cd20e" class="cell" data-execution_count="52">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
 <span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a>ax.scatter(mh[<span class="st">"sleep_hours"</span>], mh[<span class="st">"phq9"</span>], color<span class="op">=</span><span class="st">"tab:blue"</span>, alpha<span class="op">=</span><span class="fl">0.6</span>, label<span class="op">=</span><span class="st">"students"</span>)</span>
 <span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Sleep (hours per night)"</span>)</span>
@@ -2217,7 +2216,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>The <strong>pyplot style</strong> lets <code>plt</code> keep track of the current Axes:</p>
-<div id="7caa0602" class="cell" data-execution_count="53">
+<div id="96a48229" class="cell" data-execution_count="53">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
 <span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a>plt.scatter(mh[<span class="st">"sleep_hours"</span>], mh[<span class="st">"phq9"</span>], color<span class="op">=</span><span class="st">"tab:blue"</span>, alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
 <span id="cb88-3"><a href="#cb88-3" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Sleep (hours per night)"</span>)</span>
@@ -2236,7 +2235,7 @@ Name: count, dtype: int64</code></pre>
 <section id="i2.-styling-colours-markers-line-styles" class="level2">
 <h2 class="anchored" data-anchor-id="i2.-styling-colours-markers-line-styles">I2. Styling: colours, markers, line styles</h2>
 <p>Average PHQ-9 and GAD-7 scores for each sleep group, as lines with markers:</p>
-<div id="57c8a5c2" class="cell" data-execution_count="54">
+<div id="5ed0a697" class="cell" data-execution_count="54">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> [<span class="st">"Less than 6 h"</span>, <span class="st">"6-7 h"</span>, <span class="st">"7 h or more"</span>]</span>
 <span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>means <span class="op">=</span> mh.groupby(<span class="st">"sleep_group"</span>)[[<span class="st">"phq9"</span>, <span class="st">"gad7"</span>]].mean().loc[order]</span>
 <span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2258,7 +2257,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="i3.-histograms-with-bins-range-and-annotations" class="level2">
 <h2 class="anchored" data-anchor-id="i3.-histograms-with-bins-range-and-annotations">I3. Histograms with bins, range and annotations</h2>
-<div id="951d2949" class="cell" data-execution_count="55">
+<div id="2e5cca81" class="cell" data-execution_count="55">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>))</span>
 <span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>ax.hist(mh[<span class="st">"phq9"</span>], bins<span class="op">=</span><span class="bu">range</span>(<span class="dv">0</span>, <span class="dv">29</span>, <span class="dv">2</span>), color<span class="op">=</span><span class="st">"darkgrey"</span>, edgecolor<span class="op">=</span><span class="st">"white"</span>)</span>
 <span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="dv">10</span>, color<span class="op">=</span><span class="st">"tab:red"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
@@ -2277,7 +2276,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p><code>range=(a, b)</code> keeps only the values from a to b:</p>
-<div id="6de4ebcb" class="cell" data-execution_count="56">
+<div id="67e13862" class="cell" data-execution_count="56">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a>plt.hist(mh[<span class="st">"phq9"</span>], bins<span class="op">=</span><span class="dv">8</span>, <span class="bu">range</span><span class="op">=</span>(<span class="dv">10</span>, <span class="dv">27</span>), color<span class="op">=</span><span class="st">"tab:red"</span>, edgecolor<span class="op">=</span><span class="st">"white"</span>)</span>
 <span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Only the students at risk (PHQ-9 from 10 to 27)"</span>)</span>
 <span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2293,7 +2292,7 @@ Name: count, dtype: int64</code></pre>
 <section id="i4.-several-plots-in-one-figure" class="level2">
 <h2 class="anchored" data-anchor-id="i4.-several-plots-in-one-figure">I4. Several plots in one figure</h2>
 <p><code>plt.subplots(nrows, ncols)</code> creates a grid; <code>sharey=True</code> gives the panels the same y-axis, and <code>tight_layout()</code> adds space between them:</p>
-<div id="c6ed1a22" class="cell" data-execution_count="57">
+<div id="324b0b59" class="cell" data-execution_count="57">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(nrows<span class="op">=</span><span class="dv">1</span>, ncols<span class="op">=</span><span class="dv">2</span>, sharey<span class="op">=</span><span class="va">True</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">3.5</span>))</span>
 <span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> mh[<span class="st">"gender"</span>].value_counts()</span>
 <span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a>ax1.bar(counts.index, counts.values, color<span class="op">=</span><span class="st">"tab:blue"</span>)</span>
@@ -2313,7 +2312,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="79d663b4" class="cell" data-execution_count="58">
+<div id="9c6a3eeb" class="cell" data-execution_count="58">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
 <span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> [<span class="st">"age"</span>, <span class="st">"sleep_hours"</span>, <span class="st">"phq9"</span>, <span class="st">"gad7"</span>]</span>
 <span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, col <span class="kw">in</span> <span class="bu">zip</span>(axs.flat, cols):           <span class="co"># axs.flat goes through the 2×2 grid</span></span>
@@ -2335,7 +2334,7 @@ Name: count, dtype: int64</code></pre>
 <div class="explain">
 <p>Rows and columns are counted from 0, so the second row is 1 and the third column is 2.</p>
 <p><strong>Check it in Python:</strong></p>
-<div id="8f3e9494" class="cell" data-execution_count="59">
+<div id="7780031d" class="cell" data-execution_count="59">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>))</span>
 <span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">1</span>, <span class="dv">2</span>].set_title(<span class="st">"axs[1, 2]"</span>)</span>
 <span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axs.flat:</span>
@@ -2375,14 +2374,14 @@ Name: count, dtype: int64</code></pre>
 <section id="part-j-seaborn" class="level1">
 <h1>Part J — Seaborn</h1>
 <p>Seaborn is built on Matplotlib. One function call makes a complete plot from a DataFrame, with labels and a legend.</p>
-<div id="7e857933" class="cell" data-execution_count="60">
+<div id="62c85c9e" class="cell" data-execution_count="60">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
 <span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a>sns.set_theme(style<span class="op">=</span><span class="st">"whitegrid"</span>, palette<span class="op">=</span><span class="st">"colorblind"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="j1.-relationships-relplot" class="level2">
 <h2 class="anchored" data-anchor-id="j1.-relationships-relplot">J1. Relationships: <code>relplot</code></h2>
 <p><code>hue</code> (colour), <code>style</code> (marker shape), <code>size</code> and <code>col</code> (separate panels) add more variables to one scatter plot:</p>
-<div id="dca154ea" class="cell" data-execution_count="61">
+<div id="bca38152" class="cell" data-execution_count="61">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a>sns.relplot(data<span class="op">=</span>mh, x<span class="op">=</span><span class="st">"sleep_hours"</span>, y<span class="op">=</span><span class="st">"phq9"</span>, hue<span class="op">=</span><span class="st">"at_risk"</span>, style<span class="op">=</span><span class="st">"at_risk"</span>, height<span class="op">=</span><span class="fl">3.5</span>, aspect<span class="op">=</span><span class="fl">1.4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -2392,7 +2391,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="06e213ea" class="cell" data-execution_count="62">
+<div id="b96b367c" class="cell" data-execution_count="62">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>sns.relplot(data<span class="op">=</span>mh, x<span class="op">=</span><span class="st">"phq9"</span>, y<span class="op">=</span><span class="st">"gad7"</span>, hue<span class="op">=</span><span class="st">"sleep_hours"</span>, col<span class="op">=</span><span class="st">"therapy"</span>,</span>
 <span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>            col_order<span class="op">=</span>[<span class="st">"Yes"</span>, <span class="st">"No"</span>], palette<span class="op">=</span><span class="st">"crest"</span>, height<span class="op">=</span><span class="fl">3.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -2408,7 +2407,7 @@ Name: count, dtype: int64</code></pre>
 <section id="j2.-categories-catplot" class="level2">
 <h2 class="anchored" data-anchor-id="j2.-categories-catplot">J2. Categories: <code>catplot</code></h2>
 <p><code>catplot(kind=…)</code> shows a numerical variable across categories, with more or less detail:</p>
-<div id="5a7abe59" class="cell" data-execution_count="63">
+<div id="bf2c9d52" class="cell" data-execution_count="63">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a>sns.catplot(data<span class="op">=</span>mh, kind<span class="op">=</span><span class="st">"swarm"</span>, x<span class="op">=</span><span class="st">"gender"</span>, y<span class="op">=</span><span class="st">"gad7"</span>, hue<span class="op">=</span><span class="st">"therapy"</span>, height<span class="op">=</span><span class="fl">3.5</span>, aspect<span class="op">=</span><span class="fl">1.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -2418,7 +2417,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="393cd724" class="cell" data-execution_count="64">
+<div id="109cba21" class="cell" data-execution_count="64">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>sns.catplot(data<span class="op">=</span>mh, kind<span class="op">=</span><span class="st">"strip"</span>, x<span class="op">=</span><span class="st">"gender"</span>, y<span class="op">=</span><span class="st">"gad7"</span>, hue<span class="op">=</span><span class="st">"therapy"</span>, height<span class="op">=</span><span class="fl">3.5</span>, aspect<span class="op">=</span><span class="fl">1.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -2429,7 +2428,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p><strong>Strip</strong> spreads the points randomly (jitter); <strong>swarm</strong> arranges them so they don’t overlap.</p>
-<div id="7bf101ce" class="cell" data-execution_count="65">
+<div id="3958eb34" class="cell" data-execution_count="65">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a>sns.catplot(data<span class="op">=</span>mh[mh[<span class="st">"gender"</span>] <span class="op">!=</span> <span class="st">"Non-binary"</span>], kind<span class="op">=</span><span class="st">"violin"</span>, x<span class="op">=</span><span class="st">"sleep_group"</span>, y<span class="op">=</span><span class="st">"phq9"</span>,</span>
 <span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a>            hue<span class="op">=</span><span class="st">"gender"</span>, split<span class="op">=</span><span class="va">True</span>, order<span class="op">=</span>[<span class="st">"Less than 6 h"</span>, <span class="st">"6-7 h"</span>, <span class="st">"7 h or more"</span>], height<span class="op">=</span><span class="fl">3.5</span>, aspect<span class="op">=</span><span class="fl">1.6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -2440,13 +2439,13 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="3c5269b8" class="cell" data-execution_count="66">
+<div id="01c93d50" class="cell" data-execution_count="66">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>sns.catplot(data<span class="op">=</span>mh[mh[<span class="st">"gender"</span>] <span class="op">!=</span> <span class="st">"Non-binary"</span>], kind<span class="op">=</span><span class="st">"bar"</span>, x<span class="op">=</span><span class="st">"sleep_group"</span>, y<span class="op">=</span><span class="st">"phq9"</span>, hue<span class="op">=</span><span class="st">"gender"</span>,</span>
 <span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a>            order<span class="op">=</span>[<span class="st">"Less than 6 h"</span>, <span class="st">"6-7 h"</span>, <span class="st">"7 h or more"</span>], height<span class="op">=</span><span class="fl">3.5</span>, aspect<span class="op">=</span><span class="fl">1.6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="recitation-week10_files/figure-html/cell-67-output-1.png" width="726" height="364" class="figure-img"></p>
+<p><img src="recitation-week10_files/figure-html/cell-67-output-1.png" width="712" height="367" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -2455,7 +2454,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="j3.-jointplot-and-pairplot" class="level2">
 <h2 class="anchored" data-anchor-id="j3.-jointplot-and-pairplot">J3. <code>jointplot</code> and <code>pairplot</code></h2>
-<div id="609b0e05" class="cell" data-execution_count="67">
+<div id="9b97ef3e" class="cell" data-execution_count="67">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>sns.jointplot(data<span class="op">=</span>mh, x<span class="op">=</span><span class="st">"phq9"</span>, y<span class="op">=</span><span class="st">"gad7"</span>, hue<span class="op">=</span><span class="st">"at_risk"</span>, height<span class="op">=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -2465,7 +2464,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="0bdd99b9" class="cell" data-execution_count="68">
+<div id="ead1d46b" class="cell" data-execution_count="68">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>sns.pairplot(data<span class="op">=</span>mh[[<span class="st">"sleep_hours"</span>, <span class="st">"phq9"</span>, <span class="st">"gad7"</span>, <span class="st">"at_risk"</span>]], hue<span class="op">=</span><span class="st">"at_risk"</span>, height<span class="op">=</span><span class="fl">2.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -2479,7 +2478,7 @@ Name: count, dtype: int64</code></pre>
 <section id="j4.-small-multiples-with-facetgrid" class="level2">
 <h2 class="anchored" data-anchor-id="j4.-small-multiples-with-facetgrid">J4. Small multiples with <code>FacetGrid</code></h2>
 <p><code>FacetGrid</code> makes the same plot for each group; <code>map</code> draws it:</p>
-<div id="fac68935" class="cell" data-execution_count="69">
+<div id="cc3615a4" class="cell" data-execution_count="69">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> sns.FacetGrid(mh, col<span class="op">=</span><span class="st">"sleep_group"</span>, col_order<span class="op">=</span>[<span class="st">"Less than 6 h"</span>, <span class="st">"6-7 h"</span>, <span class="st">"7 h or more"</span>], height<span class="op">=</span><span class="dv">3</span>)</span>
 <span id="cb105-2"><a href="#cb105-2" aria-hidden="true" tabindex="-1"></a>g.<span class="bu">map</span>(plt.hist, <span class="st">"phq9"</span>, bins<span class="op">=</span><span class="dv">10</span>, color<span class="op">=</span><span class="st">"tab:red"</span>, edgecolor<span class="op">=</span><span class="st">"white"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -2490,7 +2489,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="06396072" class="cell" data-execution_count="70">
+<div id="e0881a42" class="cell" data-execution_count="70">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> sns.FacetGrid(mh, row<span class="op">=</span><span class="st">"at_risk"</span>, col<span class="op">=</span><span class="st">"therapy"</span>, col_order<span class="op">=</span>[<span class="st">"Yes"</span>, <span class="st">"No"</span>], margin_titles<span class="op">=</span><span class="va">True</span>, height<span class="op">=</span><span class="fl">2.6</span>)</span>
 <span id="cb106-2"><a href="#cb106-2" aria-hidden="true" tabindex="-1"></a>g.<span class="bu">map</span>(sns.scatterplot, <span class="st">"sleep_hours"</span>, <span class="st">"gad7"</span>, color<span class="op">=</span><span class="st">".3"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -2504,7 +2503,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="j5.-styles-and-palettes" class="level2">
 <h2 class="anchored" data-anchor-id="j5.-styles-and-palettes">J5. Styles and palettes</h2>
-<div id="866d5ac6" class="cell" data-execution_count="71">
+<div id="644b5f9f" class="cell" data-execution_count="71">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a>sns.set_style(<span class="st">"ticks"</span>)</span>
 <span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> sns.boxplot(data<span class="op">=</span>mh, x<span class="op">=</span><span class="st">"depression_level"</span>, y<span class="op">=</span><span class="st">"sleep_hours"</span>, palette<span class="op">=</span><span class="st">"flare"</span>, hue<span class="op">=</span><span class="st">"depression_level"</span>,</span>
 <span id="cb107-3"><a href="#cb107-3" aria-hidden="true" tabindex="-1"></a>                 order<span class="op">=</span>[<span class="st">"Minimal"</span>, <span class="st">"Mild"</span>, <span class="st">"Moderate"</span>, <span class="st">"Moderately severe"</span>, <span class="st">"Severe"</span>], legend<span class="op">=</span><span class="va">False</span>)</span>
@@ -2584,7 +2583,7 @@ Name: count, dtype: int64</code></pre>
 <p>Now we answer questions with the clean data. For each one: choose the right plot, read it, and write an answer in plain words.</p>
 <section id="rq1.-how-are-depression-severity-levels-distributed-among-the-students" class="level2">
 <h2 class="anchored" data-anchor-id="rq1.-how-are-depression-severity-levels-distributed-among-the-students">RQ1. How are depression severity levels distributed among the students?</h2>
-<div id="2ec28791" class="cell" data-execution_count="72">
+<div id="fd41f03b" class="cell" data-execution_count="72">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>levels <span class="op">=</span> [<span class="st">"Minimal"</span>, <span class="st">"Mild"</span>, <span class="st">"Moderate"</span>, <span class="st">"Moderately severe"</span>, <span class="st">"Severe"</span>]</span>
 <span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> sns.countplot(data<span class="op">=</span>mh, x<span class="op">=</span><span class="st">"depression_level"</span>, order<span class="op">=</span>levels, color<span class="op">=</span><span class="st">"tab:red"</span>)</span>
 <span id="cb108-3"><a href="#cb108-3" aria-hidden="true" tabindex="-1"></a>ax.bar_label(ax.containers[<span class="dv">0</span>])</span>
@@ -2622,7 +2621,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="rq2.-is-sleep-related-to-depression-scores" class="level2">
 <h2 class="anchored" data-anchor-id="rq2.-is-sleep-related-to-depression-scores">RQ2. Is sleep related to depression scores?</h2>
-<div id="46fa2674" class="cell" data-execution_count="73">
+<div id="e2b984e4" class="cell" data-execution_count="73">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> sns.regplot(data<span class="op">=</span>mh, x<span class="op">=</span><span class="st">"sleep_hours"</span>, y<span class="op">=</span><span class="st">"phq9"</span>, scatter_kws<span class="op">=</span>{<span class="st">"alpha"</span>: <span class="fl">0.6</span>}, line_kws<span class="op">=</span>{<span class="st">"color"</span>: <span class="st">"tab:red"</span>})</span>
 <span id="cb110-2"><a href="#cb110-2" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"Sleep (hours per night)"</span>, ylabel<span class="op">=</span><span class="st">"PHQ-9 score"</span>, title<span class="op">=</span><span class="st">"RQ2: Sleep and depression score"</span>)</span>
 <span id="cb110-3"><a href="#cb110-3" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
@@ -2663,7 +2662,7 @@ Name: phq9, dtype: float64</code></pre>
 </section>
 <section id="rq3.-do-depression-and-anxiety-scores-go-together" class="level2">
 <h2 class="anchored" data-anchor-id="rq3.-do-depression-and-anxiety-scores-go-together">RQ3. Do depression and anxiety scores go together?</h2>
-<div id="dbab80c7" class="cell" data-execution_count="74">
+<div id="514757bb" class="cell" data-execution_count="74">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a>sns.jointplot(data<span class="op">=</span>mh, x<span class="op">=</span><span class="st">"phq9"</span>, y<span class="op">=</span><span class="st">"gad7"</span>, kind<span class="op">=</span><span class="st">"reg"</span>, height<span class="op">=</span><span class="dv">5</span>, color<span class="op">=</span><span class="st">"tab:purple"</span>)</span>
 <span id="cb112-2"><a href="#cb112-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
 <span id="cb112-3"><a href="#cb112-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"r ="</span>, <span class="bu">round</span>(mh[<span class="st">"phq9"</span>].corr(mh[<span class="st">"gad7"</span>]), <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2697,7 +2696,7 @@ Name: phq9, dtype: float64</code></pre>
 </section>
 <section id="rq4.-do-anxiety-scores-differ-by-gender" class="level2">
 <h2 class="anchored" data-anchor-id="rq4.-do-anxiety-scores-differ-by-gender">RQ4. Do anxiety scores differ by gender?</h2>
-<div id="fa787068" class="cell" data-execution_count="75">
+<div id="fb5f5a5c" class="cell" data-execution_count="75">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> sns.boxplot(data<span class="op">=</span>mh, x<span class="op">=</span><span class="st">"gender"</span>, y<span class="op">=</span><span class="st">"gad7"</span>, hue<span class="op">=</span><span class="st">"gender"</span>, order<span class="op">=</span>[<span class="st">"Female"</span>, <span class="st">"Male"</span>, <span class="st">"Non-binary"</span>], legend<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a>sns.stripplot(data<span class="op">=</span>mh, x<span class="op">=</span><span class="st">"gender"</span>, y<span class="op">=</span><span class="st">"gad7"</span>, order<span class="op">=</span>[<span class="st">"Female"</span>, <span class="st">"Male"</span>, <span class="st">"Non-binary"</span>], color<span class="op">=</span><span class="st">".25"</span>, size<span class="op">=</span><span class="dv">3</span>, ax<span class="op">=</span>ax)</span>
 <span id="cb114-3"><a href="#cb114-3" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">""</span>, ylabel<span class="op">=</span><span class="st">"GAD-7 score"</span>, title<span class="op">=</span><span class="st">"RQ4: Anxiety by gender"</span>)</span>
@@ -2737,7 +2736,7 @@ Non-binary      3  8.00     7.0</code></pre>
 </section>
 <section id="rq5.-are-the-students-who-are-at-risk-receiving-therapy" class="level2">
 <h2 class="anchored" data-anchor-id="rq5.-are-the-students-who-are-at-risk-receiving-therapy">RQ5. Are the students who are at risk receiving therapy?</h2>
-<div id="112bc839" class="cell" data-execution_count="76">
+<div id="aa28b6ad" class="cell" data-execution_count="76">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb116"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a>share <span class="op">=</span> pd.crosstab(mh[<span class="st">"depression_level"</span>], mh[<span class="st">"therapy"</span>], normalize<span class="op">=</span><span class="st">"index"</span>).loc[levels] <span class="op">*</span> <span class="dv">100</span></span>
 <span id="cb116-2"><a href="#cb116-2" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> share[[<span class="st">"Yes"</span>, <span class="st">"No"</span>, <span class="st">"Unknown"</span>]].plot(kind<span class="op">=</span><span class="st">"barh"</span>, stacked<span class="op">=</span><span class="va">True</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>),</span>
 <span id="cb116-3"><a href="#cb116-3" aria-hidden="true" tabindex="-1"></a>                                         color<span class="op">=</span>[<span class="st">"tab:green"</span>, <span class="st">"lightgrey"</span>, <span class="st">"white"</span>], edgecolor<span class="op">=</span><span class="st">"grey"</span>)</span>
@@ -2779,7 +2778,7 @@ All      69        2   24   95</code></pre>
 </section>
 <section id="rq6.-does-the-link-between-sleep-and-depression-look-the-same-for-female-and-male-students" class="level2">
 <h2 class="anchored" data-anchor-id="rq6.-does-the-link-between-sleep-and-depression-look-the-same-for-female-and-male-students">RQ6. Does the link between sleep and depression look the same for female and male students?</h2>
-<div id="b7f82cdb" class="cell" data-execution_count="77">
+<div id="e3753fa5" class="cell" data-execution_count="77">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a>two <span class="op">=</span> mh[mh[<span class="st">"gender"</span>].isin([<span class="st">"Female"</span>, <span class="st">"Male"</span>])]</span>
 <span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a>sns.lmplot(data<span class="op">=</span>two, x<span class="op">=</span><span class="st">"sleep_hours"</span>, y<span class="op">=</span><span class="st">"phq9"</span>, col<span class="op">=</span><span class="st">"gender"</span>, hue<span class="op">=</span><span class="st">"gender"</span>, height<span class="op">=</span><span class="fl">3.5</span>, aspect<span class="op">=</span><span class="fl">1.1</span>)</span>
 <span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
@@ -2816,7 +2815,7 @@ Male 49 students, r = -0.52</code></pre>
 <div class="quiz" type="open" data-keywords="scatter|regplot|relplot; gad7; sleep; corr; negative">
 <p><span class="pts">Your turn</span> Write a research question about <strong>anxiety and sleep</strong>, make a suitable plot, compute one number that supports your answer and write a two-sentence answer.</p>
 <div class="explain">
-<div id="d529d149" class="cell" data-execution_count="78">
+<div id="2115e302" class="cell" data-execution_count="78">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> sns.regplot(data<span class="op">=</span>mh, x<span class="op">=</span><span class="st">"sleep_hours"</span>, y<span class="op">=</span><span class="st">"gad7"</span>, scatter_kws<span class="op">=</span>{<span class="st">"alpha"</span>: <span class="fl">0.6</span>})</span>
 <span id="cb120-2"><a href="#cb120-2" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"Sleep (hours)"</span>, ylabel<span class="op">=</span><span class="st">"GAD-7 score"</span>, title<span class="op">=</span><span class="st">"Is sleep related to anxiety?"</span>)</span>
 <span id="cb120-3"><a href="#cb120-3" aria-hidden="true" tabindex="-1"></a>plt.show()</span>

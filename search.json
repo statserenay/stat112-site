@@ -417,7 +417,7 @@
     "href": "recitation-week10.html",
     "title": "Recitation 10: Data Cleaning & Visualization with Python",
     "section": "",
-    "text": "NoteAbout today’s data\n\n\n\nThe data set is fictional: we generated it for this recitation, and no real person is in it. It imitates a campus wellbeing survey with two widely used screening questionnaires: the PHQ-9 for depressive symptoms (score 0–27) and the GAD-7 for anxiety symptoms (score 0–21). A screening score is not a diagnosis; only a professional can diagnose a mental illness.\nIf any of these topics affect you personally, talking to someone helps. METU students can contact the university’s counselling service for free, and in an emergency you can call 112."
+    "text": "NoteAbout today’s data\n\n\n\nThe data set is fictional: we generated it for this recitation, and no real person is in it. It imitates a campus wellbeing survey with two widely used screening questionnaires: the PHQ-9 for depressive symptoms (score 0–27) and the GAD-7 for anxiety symptoms (score 0–21). A screening score is not a diagnosis; only a professional can diagnose a mental illness."
   },
   {
     "objectID": "recitation-week10.html#what-we-do-today",
